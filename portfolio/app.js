@@ -155,3 +155,68 @@
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
   });
 })();
+
+/* Scroll halus: putaran roda mouse / trackpad tidak langsung melompat, tapi meluncur lalu melambat.
+   Hanya untuk perangkat dengan mouse. Di HP, scroll bawaan sudah punya momentum jadi dibiarkan.
+   Mati otomatis kalau pengunjung memilih "kurangi gerakan" di perangkatnya. */
+(function(){
+  const HALUS=7; /* makin KECIL makin panjang luncurannya (disarankan 5 - 12) */
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+
+  const root=document.documentElement;
+  root.style.scrollBehavior='auto'; /* supaya tidak bentrok dengan scroll-behavior:smooth di style.css */
+  let pos=0,target=0,seen=0,raf=0,last=0;
+  const max=()=>root.scrollHeight-root.clientHeight;
+  const clamp=v=>Math.min(max(),Math.max(0,v));
+  const stop=()=>{cancelAnimationFrame(raf);raf=0};
+
+  function frame(now){
+    /* berhenti kalau pop-up terbuka, atau posisi diubah hal lain (menarik scrollbar, dsb.) */
+    if(document.body.classList.contains('lock')||Math.abs(scrollY-seen)>2){raf=0;return}
+    const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
+    target=clamp(target);
+    pos+=(target-pos)*(1-Math.exp(-HALUS*dt));
+    const done=Math.abs(target-pos)<.5;
+    if(done)pos=target;
+    scrollTo(0,pos);seen=scrollY;
+    raf=done?0:requestAnimationFrame(frame);
+  }
+  function glide(to){
+    if(!raf){pos=seen=scrollY;last=performance.now();raf=requestAnimationFrame(frame)}
+    target=clamp(to);
+  }
+  /* area yang punya scroll sendiri (kotak teks, pop-up) tetap digulir seperti biasa */
+  function ownScroll(el){
+    for(;el&&el!==document.body&&el!==root;el=el.parentElement){
+      if(el.scrollHeight>el.clientHeight+1&&/auto|scroll/.test(getComputedStyle(el).overflowY))return true;
+    }
+    return false;
+  }
+
+  addEventListener('wheel',e=>{
+    if(e.defaultPrevented||!e.cancelable||e.ctrlKey||e.shiftKey)return; /* zoom & geser samping */
+    if(!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+    if(document.body.classList.contains('lock')||ownScroll(e.target))return;
+    e.preventDefault();
+    const unit=e.deltaMode===1?40:e.deltaMode===2?innerHeight:1;
+    glide((raf?target:scrollY)+e.deltaY*unit);
+  },{passive:false});
+
+  /* tombol keyboard, klik, dan sentuhan mengambil alih */
+  addEventListener('keydown',stop);
+  addEventListener('mousedown',stop);
+  addEventListener('touchstart',stop,{passive:true});
+
+  /* link menu ke bagian di halaman yang sama (Home, Connect!) ikut meluncur */
+  document.addEventListener('click',e=>{
+    if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!e.detail)return;
+    const a=e.target.closest('a[href^="#"]');if(!a)return;
+    const hash=a.getAttribute('href'),el=hash.length>1&&document.getElementById(hash.slice(1));
+    if(!el)return;
+    e.preventDefault();
+    if(location.hash!==hash)history.pushState(null,'',hash);
+    stop();
+    glide(el.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(el).scrollMarginTop)||0));
+  });
+})();
