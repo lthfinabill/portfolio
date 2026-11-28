@@ -6,5 +6,5 @@
 window.CMS_CONFIG = {
   SUPABASE_URL: 'https://ykwxagtrrxdzfcfxbajl.supabase.co',
   SUPABASE_KEY: 'sb_publishable_1A45bdYBazbXUjedTpG5hQ_1WYf8GKm',
-  USERNAME_DOMAIN: 'luthfinabilramadhan@gmail.com'
+  USERNAME_DOMAIN: 'gmail.com'
 };
