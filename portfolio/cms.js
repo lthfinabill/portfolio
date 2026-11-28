@@ -14,8 +14,6 @@
   st.textContent = '.cms-wait main,.cms-wait footer{visibility:hidden}[hidden]{display:none!important}';
   document.head.appendChild(st);
   root.classList.add('cms-wait');
-  /* pasang tema gelap sejak awal supaya tidak berkedip saat pindah halaman */
-  try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; else if (matchMedia('(prefers-color-scheme: dark)').matches) root.dataset.theme = 'dark'; } catch (e) {}
   const reveal = () => root.classList.remove('cms-wait');
   setTimeout(reveal, 8000);
 
@@ -132,7 +130,7 @@
         b.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:200;background:#b4540a;color:#fff;padding:8px 14px;border-radius:999px;font:600 13px system-ui';
         document.body.appendChild(b);
         document.querySelectorAll('a[href]').forEach(a => {
-          const m = a.getAttribute('href').match(/^((?:index|me|project|journey)\.html)(#.*)?$/);
+          const m = a.getAttribute('href').match(/^((?:index|project|journey)\.html)(#.*)?$/);
           if (m) a.setAttribute('href', m[1] + '?preview=1' + (m[2] || ''));
         });
       }

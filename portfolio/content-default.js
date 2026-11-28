@@ -471,36 +471,5 @@ window.CMS_DEFAULT = {
         "ph": false
       }
     ]
-  },
-  "me": {
-    "label": "Get to know me",
-    "title": "This is *me*",
-    "photo": "",
-    "name": "Luthfi Nabil Ramadhan",
-    "role": "Graphic Designer & Branding Specialist · Bogor, Indonesia",
-    "story": [
-      "Hi, I’m Luthfi, a graphic designer based in Bogor, Indonesia, with 7+ years of experience in design and content creation. I’m also studying Landscape Architecture at IPB University.",
-      "My work covers logo and brand identity, social media design, layout, copywriting, motion graphics, and visual & content strategy. I combine creative thinking and visual communication to turn ideas into engaging designs and meaningful stories."
-    ],
-    "facts": [
-      { "label": "Based in", "value": "Bogor, Indonesia" },
-      { "label": "Experience", "value": "7+ years" },
-      { "label": "Studying", "value": "Landscape Architecture, IPB University" },
-      { "label": "Focus", "value": "Branding & visual design" }
-    ],
-    "journeyLabel": "View my Journey",
-    "contactLabel": "Work with me",
-    "processTitle": "How I *work*",
-    "processNote": "From first chat to final files",
-    "steps": [
-      { "title": "Brief", "desc": "We talk about your goals, audience, style references, and deadline." },
-      { "title": "Concept", "desc": "I gather references and turn the brief into a clear creative direction." },
-      { "title": "Design", "desc": "The chosen direction is developed into real visuals." },
-      { "title": "Revision", "desc": "You share feedback and I refine the details." },
-      { "title": "Delivery", "desc": "You receive the final files, ready to use." }
-    ],
-    "testimonialsTitle": "Kind *words*",
-    "testimonialsNote": "What clients say",
-    "testimonials": []
   }
 };

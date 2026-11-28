@@ -220,26 +220,3 @@
     glide(el.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(el).scrollMarginTop)||0));
   });
 })();
-
-/* Transisi antarhalaman: isi halaman memudar dulu, baru pindah. Halaman baru muncul pelan (lihat style.css). */
-(function(){
-  const root=document.documentElement;
-  const calm=matchMedia('(prefers-reduced-motion: reduce)');
-  let timer;
-  const reset=()=>{clearTimeout(timer);root.classList.remove('pg-leave')};
-  addEventListener('pageshow',reset); /* kembali lewat tombol back */
-  const samePage=p=>p.replace(/\/index\.html$/,'/');
-
-  addEventListener('click',e=>{
-    if(calm.matches||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    const a=e.target.closest&&e.target.closest('a[href]');
-    if(!a||a.hasAttribute('download')||(a.target&&a.target!=='_self'))return;
-    const to=new URL(a.href,location.href);
-    if(to.origin!==location.origin||!/(\/|\.html)$/.test(to.pathname)||/^\/admin\//.test(to.pathname))return;
-    if(to.hash&&samePage(to.pathname)===samePage(location.pathname)&&to.search===location.search)return; /* masih di halaman yang sama */
-    e.preventDefault();
-    reset();
-    root.classList.add('pg-leave');
-    timer=setTimeout(()=>{location.href=to.href;timer=setTimeout(reset,5000)},180); /* kalau gagal pindah, isi dimunculkan lagi */
-  });
-})();
