@@ -249,43 +249,121 @@ CMS.start(function(C){
     </article>`;
   const slides=$$('.slide');
   const total=slides.length;
-  let idx=0,dx=0,moved=false;
-  function layout(){
-    const w=slides[0].offsetWidth,gap=parseFloat(getComputedStyle(track).columnGap)||24;
-    const off=(vp.clientWidth-w)/2-idx*(w+gap)+dx;
-    track.style.transform=`translateX(${off}px)`;
+  const bar=$('#bar');
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* pos = posisi yang terlihat, target = tujuan. Satuannya "slide". */
+  let pos=0,target=0,idx=0,moved=false;
+  let w=0,step=0,loop=false,raf=0,last=0,drag=null,wheelTimer=0;
+  const mod=(a,n)=>((a%n)+n)%n;
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+  function measure(){
+    w=slides[0].offsetWidth;
+    step=w+(parseFloat(getComputedStyle(track).columnGap)||24);
+    /* berputar tanpa ujung hanya kalau slide cukup banyak, supaya perpindahannya tidak terlihat */
+    loop=total*step/2-w/2>=vp.clientWidth/2;
+    if(!loop){target=clamp(target,0,total-1);pos=clamp(pos,0,total-1)}
+    draw();wake();
+  }
+  function draw(){
+    const mid=(vp.clientWidth-w)/2;
+    slides.forEach((s,i)=>{
+      let o=i-pos;
+      if(loop)o=mod(o+total/2,total)-total/2;
+      const d=Math.min(1,Math.abs(o));
+      s.style.transform=`translate3d(${mid+(o-i)*step}px,0,0) scale(${1-.12*d})`;
+      s.style.opacity=1-.55*d;
+      s.style.setProperty('--px',(clamp(o,-1,1)*-5).toFixed(3)+'%'); /* parallax gambar */
+    });
+    const at=loop?mod(pos,total):clamp(pos,0,total-1);
+    bar.style.width=(100/total)+'%';bar.style.marginLeft=(at*100/total)+'%';
+  }
+  function label(){
+    idx=mod(Math.round(target),total);
     slides.forEach((s,i)=>s.classList.toggle('active',i===idx));
     $('#count').textContent=idx===total-1?'All':`${pad(idx+1)} / ${pad(works.length)}`;
-    const bar=$('#bar');bar.style.width=(100/total)+'%';bar.style.marginLeft=(idx*100/total)+'%';
   }
-  function go(i){idx=(i+total)%total;dx=0;layout()}
-  $('#prev').onclick=()=>go(idx-1);
-  $('#next').onclick=()=>go(idx+1);
-  addEventListener('resize',layout);
-  window.addEventListener('load',layout);
-  layout();
-  vp.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(idx-1);if(e.key==='ArrowRight')go(idx+1);if(e.key==='Enter'){if(idx===total-1)location.href='project.html';else openProject(idx)}});
+  /* animasi hanya berjalan selama ada yang bergerak (hemat baterai) */
+  function frame(now){
+    const dt=Math.min(.05,(now-last)/1000||.016);last=now;
+    const speed=drag&&drag.on?16:7.5;
+    pos=calm?target:pos+(target-pos)*(1-Math.exp(-speed*dt));
+    const done=Math.abs(target-pos)<.0006;
+    if(done)pos=target;
+    draw();
+    raf=done?0:requestAnimationFrame(frame);
+  }
+  function wake(){if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}}
+  function move(t){target=t;label();wake()}
+  /* pindah ke slide i lewat jalan terdekat */
+  function go(i){
+    i=mod(i,total);
+    if(!loop)return move(i);
+    const base=Math.round(target);
+    let d=i-mod(base,total);
+    d=mod(d+Math.floor(total/2),total)-Math.floor(total/2);
+    move(base+d);
+  }
+  function nudge(d){loop?move(Math.round(target)+d):go(idx+d)}
 
-  let sx=0,drag=false;
-  vp.addEventListener('pointerdown',e=>{if(e.button&&e.button!==0)return;drag=true;moved=false;sx=e.clientX;dx=0;vp.classList.add('drag')});
-  addEventListener('pointermove',e=>{if(!drag)return;dx=e.clientX-sx;if(Math.abs(dx)>6)moved=true;layout()});
-  addEventListener('pointerup',()=>{
-    if(!drag)return;drag=false;vp.classList.remove('drag');
-    const d=dx;dx=0;
-    if(d<-60)go(idx+1);else if(d>60)go(idx-1);else layout();
+  $('#prev').onclick=()=>nudge(-1);
+  $('#next').onclick=()=>nudge(1);
+  addEventListener('resize',measure);
+  window.addEventListener('load',measure);
+  label();measure();
+  vp.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')nudge(-1);if(e.key==='ArrowRight')nudge(1);if(e.key==='Enter'){if(idx===total-1)location.href='project.html';else openProject(idx)}});
+
+  /* geser dengan jari / mouse, ada momentum saat dilepas */
+  vp.addEventListener('pointerdown',e=>{
+    if(e.button&&e.button!==0)return;
+    moved=false;
+    drag={id:e.pointerId,x:e.clientX,from:pos,on:false,trail:[[e.clientX,e.timeStamp]]};
   });
+  addEventListener('pointermove',e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    const dx=e.clientX-drag.x;
+    if(!drag.on){
+      if(Math.abs(dx)<=6)return;
+      drag.on=moved=true;vp.classList.add('drag');
+    }
+    drag.trail.push([e.clientX,e.timeStamp]);
+    while(drag.trail.length>2&&e.timeStamp-drag.trail[0][1]>100)drag.trail.shift();
+    let t=drag.from-dx/step*1.15;
+    if(!loop){if(t<0)t*=.35;if(t>total-1)t=total-1+(t-total+1)*.35} /* tahanan di ujung */
+    move(t);
+  });
+  function release(e){
+    if(!drag||e.pointerId!==drag.id)return;
+    const g=drag;drag=null;
+    if(!g.on)return;
+    vp.classList.remove('drag');
+    const a=g.trail[0],b=g.trail[g.trail.length-1];
+    const v=e.timeStamp-b[1]>80?0:(b[0]-a[0])/Math.max(16,b[1]-a[1]); /* px per ms */
+    const start=Math.round(g.from);
+    let end=Math.round(target-v*220/step);
+    const dx=b[0]-g.x;
+    if(end===start&&Math.abs(dx)>40)end=start+(dx<0?1:-1);
+    end=clamp(end,start-2,start+2);
+    if(!loop)end=clamp(end,0,total-1);
+    move(end);
+  }
+  addEventListener('pointerup',release);
+  addEventListener('pointercancel',release); /* halaman di-scroll vertikal di HP */
   vp.addEventListener('click',e=>{
     if(moved){moved=false;return}
     const s=e.target.closest('.slide');if(!s)return;
     const i=+s.dataset.i;
     if(i===idx){if(s.dataset.cta)location.href='project.html';else openProject(i)}else go(i);
   });
-  /* wheel: horizontal trackpad swipes */
-  let wl=0;
+  /* trackpad: geser kiri-kanan mengikuti jari, lalu menempel ke slide terdekat */
   vp.addEventListener('wheel',e=>{
-    if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math.abs(e.deltaX)>30&&Date.now()-wl>600){
-      e.preventDefault();wl=Date.now();go(idx+(e.deltaX>0?1:-1));
-    }
+    if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
+    e.preventDefault();
+    let t=target+e.deltaX/step;
+    if(!loop)t=clamp(t,0,total-1);
+    move(t);
+    clearTimeout(wheelTimer);
+    wheelTimer=setTimeout(()=>move(Math.round(target)),140);
   },{passive:false});
 
   /* ====== PROJECT POP UP ====== */

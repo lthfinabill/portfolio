@@ -410,3 +410,13 @@ em{font-style:normal}
 
 /* ---------- Baris berjalan: tampil diam dulu, bergerak setelah gambar siap (lihat app.js) ---------- */
 .marquee-track:not(.run),.cl-track:not(.run){animation:none}
+
+/* ---------- Slider halus (posisi diatur frame demi frame oleh script di index.html) ---------- */
+.track{transition:none}
+.slide,.slide.active{transition:none;will-change:transform}
+.slide.active{transform:none}
+.slide img,.slide.active:hover img{transform:none}
+.slide img{translate:var(--px,0%) 0;scale:1.12;transition:scale 1.2s cubic-bezier(.2,.8,.2,1)}
+.slide.active:hover img{scale:1.16}
+.s-bar i{transition:none}
+
