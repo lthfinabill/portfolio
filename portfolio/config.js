@@ -4,7 +4,7 @@
    JANGAN memakai "secret key" / "service_role" di sini.
    ===================================================================== */
 window.CMS_CONFIG = {
-  SUPABASE_URL: '',   // contoh: 'https://abcdefgh.supabase.co'
-  SUPABASE_KEY: '',   // "Publishable key", diawali sb_publishable_
-  USERNAME_DOMAIN: 'gmail.com'  // harus sama dengan email akun admin
+  SUPABASE_URL: 'https://ykwxagtrrxdzfcfxbajl.supabase.co',
+  SUPABASE_KEY: 'sb_publishable_1A45bdYBazbXUjedTpG5hQ_1WYf8GKm',
+  USERNAME_DOMAIN: 'luthfinabilramadhan@gmail.com'
 };
