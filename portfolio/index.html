@@ -32,13 +32,16 @@
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
 <script defer src="/<unique-path>/script.js"></script>
+<script src="config.js"></script>
+<script src="content-default.js"></script>
+<script src="cms.js"></script>
 </head>
 <body>
 <div class="progress" id="progress"></div>
 <div class="cur" id="cur"></div>
 
 <!-- bookmark logo -->
-<div class="bookmark-wrap"><a class="bookmark" href="index.html#home" aria-label="Home"><img src="assets/logobook.png" alt="Luthfi Nabil Ramadhan logo" onerror="this.onerror=null;this.src='assets/favicon.png'"></a></div>
+<div class="bookmark-wrap"><a class="bookmark" href="index.html#home" aria-label="Home"><img data-cms-src="site.logo" src="assets/logobook.png" alt="Luthfi Nabil Ramadhan logo" onerror="this.onerror=null;this.src='assets/favicon.png'"></a></div>
 
 <header class="nav" id="nav">
   <ul>
@@ -59,20 +62,20 @@
 <!-- HERO -->
 <section class="hero wrap" id="home">
   <div class="badge-wrap" aria-hidden="true">
-    <svg class="badge" viewBox="0 0 100 100"><defs><path id="c" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#c">Available for projects • Available for projects •</textPath></text></svg>
+    <svg class="badge" viewBox="0 0 100 100"><defs><path id="c" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath id="badgeText" href="#c">Available for projects • Available for projects •</textPath></text></svg>
     <div class="dot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
   </div>
-  <div class="eyebrow mono"><span class="pulse"></span> Graphic Designer · Bogor, Indonesia</div>
+  <div class="eyebrow mono"><span class="pulse"></span> <span data-cms="home.eyebrow">Graphic Designer · Bogor, Indonesia</span></div>
   <h1>
-    <span class="line"><span>Luthfi</span></span>
-    <span class="line"><span>Nabil <em>Ramadhan</em></span></span>
+    <span class="line"><span data-cms="home.name1">Luthfi</span></span>
+    <span class="line"><span data-cms="home.name2">Nabil <em>Ramadhan</em></span></span>
   </h1>
   <div class="hero-foot">
-    <p>Your creative buddy for standout graphic design! From logos and brand identities to social media visuals, let's bring your ideas to life in style.</p>
+    <p data-cms="home.intro">Your creative buddy for standout graphic design! From logos and brand identities to social media visuals, let's bring your ideas to life in style.</p>
     <div class="hero-cta">
-      <a class="btn" href="https://www.behance.net/gallery/251208569/Luthfi-Nabil-Ramadhan-2026-Graphic-Design-Portofolio" target="_blank" rel="noopener"><span>See my portfolio</span>
+      <a class="btn" data-cms-href="home.btn1.url" href="https://www.behance.net/gallery/251208569/Luthfi-Nabil-Ramadhan-2026-Graphic-Design-Portofolio" target="_blank" rel="noopener"><span data-cms="home.btn1.label">See my portfolio</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      <a class="btn ghost" href="journey.html"><span>View Journey</span>
+      <a class="btn ghost" href="journey.html"><span data-cms="home.btn2Label">View Journey</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
   </div>
@@ -83,23 +86,23 @@
 <!-- ABOUT -->
 <section id="about">
   <div class="wrap">
-    <div class="sec-head rv"><h2>About <em>me</em></h2><span class="mono">( 01 )</span></div>
+    <div class="sec-head rv"><h2 data-cms="home.aboutTitle">About <em>me</em></h2><span class="mono">( 01 )</span></div>
     <div class="about-grid">
       <div class="portrait rv">
-        <img src="assets/personalphoto.png" alt="Luthfi Nabil Ramadhan" loading="lazy">
-        <span class="tag mono">@pesscreasy</span>
+        <img data-cms-src="home.photo" src="assets/personalphoto.png" alt="Luthfi Nabil Ramadhan" loading="lazy">
+        <span class="tag mono" data-cms="home.photoTag">@pesscreasy</span>
       </div>
       <div class="about-text">
-        <p class="lead rv">I’m a creative professional based in Bogor, Indonesia, with <strong>7+ years of experience</strong> in design and content creation.</p>
-        <p class="sub rv">I specialize in graphic design, logo and brand identity, illustration, social media design, merchandise, layout design, and motion graphics, delivering creative and cohesive visual solutions for clients across various industries.</p>
-        <p class="sub rv">In addition to design, I develop content strategies and craft engaging copy for websites, blogs, social media, and digital platforms, turning ideas into compelling visuals and meaningful stories.</p>
-        <div class="stats rv">
+        <p class="lead rv" data-cms="home.lead">I’m a creative professional based in Bogor, Indonesia, with <strong>7+ years of experience</strong> in design and content creation.</p>
+        <p class="sub rv" data-cms-paras="home.paragraphs">I specialize in graphic design, logo and brand identity, illustration, social media design, merchandise, layout design, and motion graphics, delivering creative and cohesive visual solutions for clients across various industries.</p>
+        <p class="sub rv" data-cms-extra="home.paragraphs">In addition to design, I develop content strategies and craft engaging copy for websites, blogs, social media, and digital platforms, turning ideas into compelling visuals and meaningful stories.</p>
+        <div class="stats rv" id="stats">
           <div class="stat"><b data-count="7" data-suffix="+">0</b><span class="mono">Years exp.</span></div>
           <div class="stat"><b data-count="6">0</b><span class="mono">Services</span></div>
           <div class="stat"><b data-count="45" data-suffix="+">0</b><span class="mono">Featured brands</span></div>
         </div>
         <div class="skills rv" id="skills"></div>
-        <div class="about-cta rv"><a class="btn" href="journey.html"><span>View my Journey</span>
+        <div class="about-cta rv"><a class="btn" href="journey.html"><span data-cms="home.aboutBtn">View my Journey</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
       </div>
     </div>
@@ -109,7 +112,7 @@
 <!-- SERVICES -->
 <section class="services" id="services">
   <div class="wrap">
-    <div class="sec-head rv"><h2>What I <em>do</em></h2><span class="mono">( 02 )</span></div>
+    <div class="sec-head rv"><h2 data-cms="home.servicesTitle">What I <em>do</em></h2><span class="mono">( 02 )</span></div>
     <div id="svc-list"></div>
   </div>
 </section>
@@ -117,7 +120,7 @@
 <!-- PORTFOLIO / SLIDER -->
 <section class="work" id="portfolio">
   <div class="wrap">
-    <div class="sec-head rv"><h2>Selected <em>works</em></h2><span class="mono">( 03 ) — Drag, swipe or use arrows</span></div>
+    <div class="sec-head rv"><h2 data-cms="home.worksTitle">Selected <em>works</em></h2><span class="mono">( 03 ) — Drag, swipe or use arrows</span></div>
     <div class="slider rv">
       <div class="vp" id="vp" tabindex="0" aria-label="Selected works slider"><div class="track" id="track"></div></div>
       <div class="s-ctrl">
@@ -129,14 +132,14 @@
         </div>
       </div>
     </div>
-    <div class="more rv"><a class="btn ghost" href="https://www.behance.net/lthfinabill" target="_blank" rel="noopener"><span>See more on Behance</span>
+    <div class="more rv"><a class="btn ghost" data-cms-href="home.worksMore.url" href="https://www.behance.net/lthfinabill" target="_blank" rel="noopener"><span data-cms="home.worksMore.label">See more on Behance</span>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
   </div>
 </section>
 
 <!-- CLIENTS -->
 <section class="clients" id="clients">
-  <div class="wrap"><div class="sec-head rv"><h2>Trusted <em>by</em></h2><span class="mono">( 04 ) — Clients &amp; brands I’ve worked with</span></div></div>
+  <div class="wrap"><div class="sec-head rv"><h2 data-cms="home.clientsTitle">Trusted <em>by</em></h2><span class="mono">( 04 ) — <span data-cms="home.clientsNote">Clients &amp; brands I’ve worked with</span></span></div></div>
   <div class="cl-mask" aria-label="Client logos"><div class="cl-track" id="cl"></div></div>
 </section>
 
@@ -153,7 +156,7 @@
       <li><a href="https://wa.me/6281362685290" target="_blank" rel="noopener">WhatsApp</a></li>
     </ul>
   </div>
-  <p class="conn-copy">© <span data-year>2026</span> Luthfi Nabil Ramadhan. All rights reserved.</p>
+  <p class="conn-copy">© <span data-year>2026</span> <span data-cms="site.copyright">Luthfi Nabil Ramadhan. All rights reserved.</span></p>
 </footer>
 
 
@@ -168,8 +171,8 @@
         <span class="idx mono" id="pjIdx"></span>
         <h3 id="pjTitle"></h3>
         <div class="tags mono" id="pjTags"></div>
-        <p>Brand identity and logo design. Open the full case study on Behance to see the complete process and every application.</p>
-        <a class="btn" id="pjLink" href="#" target="_blank" rel="noopener"><span>View on Behance</span>
+        <p id="pjDesc"></p>
+        <a class="btn" id="pjLink" href="#" target="_blank" rel="noopener"><span data-cms="projectPage.buttonLabel">View on Behance</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         <div class="pj-nav">
           <span class="mono" style="color:var(--muted)">Browse projects</span>
@@ -187,53 +190,18 @@
 
 <script src="app.js"></script>
 <script>
-(function(){
-  const A='assets/project/';
+CMS.start(function(C){
   const arrow='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 
-  /* ====== EDIT HERE ====== */
-  const skills=['Adobe Photoshop','Adobe After Effects','Figma','Procreate','CapCut','Graphic Design','Publication Design','Social Media Design','Poster Design','Merchandising Design','Event Branding','Brand Identity','Visual Branding','Layouting','Vector Art','Digital Illustration','Typography','Content Creation','Campaign Strategy','Motion Graphics','Creative Direction','Video Editing','Presentation Design','Visual Storytelling'];
-  const services=[
-    ['Logo & Brand Identity','Logos and complete identity systems that make a brand instantly recognisable.'],
-    ['Social Media Design','Engaging social media graphics and visual assets designed to boost audience interaction.'],
-    ['Layout Design','Clean, structured layouts and visual hierarchies for publications, posters, and print media.'],
-    ['Copywriting','Compelling taglines and persuasive messaging crafted to amplify visual storytelling.'],
-    ['Motion Graphics','Dynamic motion visuals and video animations that bring static designs to life.'],
-    ['Visual & Content Strategy','Strategic visual directions and campaign concepts tailored to achieve high engagement.']
-  ];
-  const works=[
-    ['Niskala.Co','Branding, Logo Design','1.jpeg','https://www.behance.net/gallery/204715249/Niskalacoo-BEM-FH-USK-Logo-design-Brand-identity'],
-    ['Luthfi Graphic','Branding, Logo Design','2.jpeg','https://www.behance.net/gallery/195153187/Luthfi-Graphic-Logo-design-Brand-identity'],
-    ['Nerds Films','Branding, Logo Design','3.jpeg','https://www.behance.net/gallery/195237717/Nerds-Films-Logo-design-Brand-identity'],
-    ['FearTheDeer.Id','Branding, Logo Design','4.jpeg','https://www.behance.net/gallery/195165855/FearTheDeerId-Logo-design-Brand-identity']
-  ];
-  /* Client logos: upload each logo to assets/trusted/ as .svg or .png (transparent background).
-     Write the file name WITHOUT the extension. Add or remove rows freely. */
-  const clients=[
-    ['Danone','assets/trusted/DANONE'],
-    ['AIESEC','assets/trusted/AIESEC'],
-    ['Narasi','assets/trusted/Narasi'],
-    ['Ormawa Eksekutif PKU IPB','assets/trusted/Ormawa Eksekutif'],
-    ['IPB Prestasi','assets/trusted/IPB Prestasi'],
-    ['7 PRIDE CODM','assets/trusted/7PRIDE'],
-    ['Foxers Basketball','assets/trusted/FOXERS'],
-    ['Kariawan','assets/trusted/KARIAWAN'],
-    ['Stealth Veda eSport','assets/trusted/Stealth Veda'],
-    ['TSA IPB','assets/trusted/TSA IPB'],
-    ['PASSION X FESMA 2026','assets/trusted/PASSION FESMA 2026'],
-    ['Labshoops','assets/trusted/Labshoops'],
-    ['AGSN','assets/trusted/AGSN'],
-    ['FEAR THE DEER','assets/trusted/FEAR THE DEER'],
-    ['HEYOUTH','assets/trusted/HEYOUTH'],
-  ];
-  /* ======================= */
-
+  const H=C.home, esc=CMS.esc;
+  const skills=H.marquee.map(esc);
+  const works=C.projects.filter(p=>p.showHome);
   const pad=n=>String(n).padStart(2,'0');
 
   /* simple renders */
   /* running skills: each word is followed by your logo (assets/logo.svg, else assets/logo.png, else a star) */
   const SEP='<span class="mq-sep" aria-hidden="true">✦</span>';
-  const mk=skills.slice(0,11).map(s=>`<span class="mq-t">${s}</span>${SEP}`).join('');
+  const mk=skills.map(s=>`<span class="mq-t">${s}</span>${SEP}`).join('');
   const mq=$('#marq');
   /* build only as many copies as needed to fill the screen (x2 for the seamless loop) */
   mq.innerHTML=mk;
@@ -241,31 +209,36 @@
   /* logo separator: check .svg and .png at the same time, use whichever exists (svg first) */
   (function(){
     const c=['assets/logo.svg','assets/logo.png'];
+    if(H.separatorLogo)c.unshift(H.separatorLogo);
     const probe=u=>new Promise(r=>{const im=new Image();im.onload=()=>r(u);im.onerror=()=>r(null);im.src=u});
     Promise.all(c.map(probe)).then(rs=>{
       const u=rs.find(Boolean);if(!u)return;
-      $$('.mq-sep').forEach(e=>{e.innerHTML='<span class="mq-logo" style="--logo:url('+u+')"><img src="'+u+'" alt=""></span>';e.classList.add('logo')});
+      const cu=esc(encodeURI(decodeURI(u)).replace(/[()']/g,c=>'%'+c.charCodeAt(0).toString(16)));
+      $$('.mq-sep').forEach(e=>{e.innerHTML='<span class="mq-logo" style="--logo:url('+cu+')"><img src="'+cu+'" alt=""></span>';e.classList.add('logo')});
     });
   })();
-  $('#skills').innerHTML=skills.slice(0,10).map(s=>`<span class="chip">${s}</span>`).join('')+'<span class="chip chip-more">and more</span>';
-  $('#svc-list').innerHTML=services.map((s,i)=>`<div class="svc rv"><span class="n mono">0${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p><span class="arr">${arrow}</span></div>`).join('');
+  $('#skills').innerHTML=H.skills.map(s=>`<span class="chip">${esc(s)}</span>`).join('')+(H.skillsMore?`<span class="chip chip-more">${esc(H.skillsMore)}</span>`:'');
+  $('#stats').innerHTML=H.stats.map(s=>{const n=String(s.number).trim(),num=/^\d+$/.test(n);
+    return `<div class="stat"><b ${num?`data-count="${n}" data-suffix="${esc(s.suffix)}"`:''}>${num?'0':esc(n+(s.suffix||''))}</b><span class="mono">${esc(s.label)}</span></div>`}).join('');
+  $('#svc-list').innerHTML=H.services.map((s,i)=>`<div class="svc rv"><span class="n mono">${pad(i+1)}</span><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p><span class="arr">${arrow}</span></div>`).join('');
+  $('#services').hidden=!H.services.length;
+  $('#badgeText').textContent=`${H.badge} • ${H.badge} •`;
 
   /* clients: white boxes, running */
   const PH='<svg class="ph-ico" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>';
-  const boxes=clients.map(c=>`<div class="logo-box" title="${c[0]}"><img data-base="${c[1]}" src="${c[1]}.svg" alt="${c[0]} logo">${PH}</div>`).join('');
-  const reps=Math.max(2,Math.ceil(12/clients.length))*2;
+  const clients=H.clients;
+  const boxes=clients.map(c=>`<div class="logo-box" title="${esc(c.name)}"><img data-base="${esc(c.logo)}" alt="${esc(c.name)} logo">${PH}</div>`).join('');
+  const reps=Math.max(2,Math.ceil(12/(clients.length||1)))*2;
   $('#cl').innerHTML=boxes.repeat(reps);
-  $$('.logo-box img').forEach(im=>{
-    const exts=['svg','png'];let k=0;
-    im.addEventListener('error',()=>{k++;if(k<exts.length)im.src=im.dataset.base+'.'+exts[k];else im.parentElement.classList.add('noimg')});
-  });
+  $('#clients').hidden=!clients.length;
+  $$('.logo-box img').forEach(im=>CMS.logoFallback(im,()=>im.parentElement.classList.add('noimg')));
 
   /* ====== SLIDER ====== */
   const track=$('#track'),vp=$('#vp');
   track.innerHTML=works.map((w,i)=>`
-    <article class="slide" data-i="${i}" aria-label="${w[0]}">
-      <img src="${A+w[2]}" alt="${w[0]} — ${w[1]}" draggable="false">
-      <div class="cap"><div><span class="i mono">${pad(i+1)} / ${pad(works.length)}</span><h3>${w[0]}</h3><small class="mono">${w[1]}</small></div><span class="open">View<br>project</span></div>
+    <article class="slide" data-i="${i}" aria-label="${esc(w.title)}">
+      <img src="${esc(w.cover)}" alt="${esc(w.title)} — ${esc(w.tags)}" draggable="false">
+      <div class="cap"><div><span class="i mono">${pad(i+1)} / ${pad(works.length)}</span><h3>${esc(w.title)}</h3><small class="mono">${esc(w.tags)}</small></div><span class="open">View<br>project</span></div>
     </article>`).join('')+`
     <article class="slide cta" data-i="${works.length}" data-cta="1" aria-label="See all my works">
       <div class="cta-in"><span class="mono">That’s the highlights</span><h3>See all<br>my works</h3><span class="cta-btn">All works ${arrow}</span></div>
@@ -314,12 +287,14 @@
   /* ====== PROJECT POP UP ====== */
   let cur=0;
   function fillProject(i){
+    if(!works.length)return;
     cur=(i+works.length)%works.length;const w=works[cur];
-    $('#pjImg').src=A+w[2];$('#pjImg').alt=w[0];
+    $('#pjImg').src=w.cover;$('#pjImg').alt=w.title;
     $('#pjIdx').textContent=`${pad(cur+1)} / ${pad(works.length)}`;
-    $('#pjTitle').textContent=w[0];
-    $('#pjTags').innerHTML=w[1].split(', ').map(t=>`<span>${t}</span>`).join('');
-    $('#pjLink').href=w[3];
+    $('#pjTitle').textContent=w.title;
+    $('#pjTags').innerHTML=String(w.tags).split(',').map(t=>t.trim()).filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('');
+    $('#pjDesc').textContent=w.desc||'';
+    $('#pjLink').href=CMS.safeUrl(w.link)||'#';$('#pjLink').hidden=!w.link;
     go(cur);
   }
   window.openProject=i=>{fillProject(i);openModal('projModal')};
@@ -348,7 +323,7 @@
   addEventListener('scroll',act,{passive:true});act();
 
   observeReveal();
-})();
+});
 </script>
 </body>
 </html>

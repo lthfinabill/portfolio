@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel Admin | Luthfi Nabil Ramadhan</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+
+<div id="login" class="login">
+  <form id="loginForm" class="login-card">
+    <h1>Panel Admin</h1>
+    <p class="muted">Masuk untuk mengedit website.</p>
+    <label>Username
+      <input id="user" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    </label>
+    <label>Password
+      <input id="pass" type="password" autocomplete="current-password" required>
+    </label>
+    <p id="loginMsg" class="err" role="alert"></p>
+    <button class="btn primary" type="submit">Masuk</button>
+    <a href="/" class="muted small">← Kembali ke website</a>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="top">
+    <strong>Panel Admin</strong>
+    <span id="status" class="status" role="status"></span>
+    <div class="top-acts">
+      <button class="btn" id="btnPreview" type="button">Pratinjau</button>
+      <a class="btn" href="/" target="_blank">Lihat website</a>
+      <button class="btn primary" id="btnSave" type="button">Simpan &amp; publikasikan</button>
+      <button class="btn" id="btnLogout" type="button">Keluar</button>
+    </div>
+  </header>
+  <div class="body">
+    <nav id="tabs" class="tabs"></nav>
+    <main id="main"></main>
+  </div>
+</div>
+
+<dialog id="picker">
+  <div class="dlg-head"><strong>Pilih dari Media</strong><button class="btn" type="button" id="pickerClose">Tutup</button></div>
+  <div id="pickerBody"></div>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+
+<script src="/config.js"></script>
+<script src="/content-default.js"></script>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

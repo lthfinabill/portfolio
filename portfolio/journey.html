@@ -23,12 +23,15 @@
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
 <script defer src="/<unique-path>/script.js"></script>
+<script src="config.js"></script>
+<script src="content-default.js"></script>
+<script src="cms.js"></script>
 </head>
 <body>
 <div class="progress" id="progress"></div>
 <div class="cur" id="cur"></div>
 
-<div class="bookmark-wrap"><a class="bookmark" href="index.html#home" aria-label="Back to home"><img src="assets/logobook.png" alt="Luthfi Nabil Ramadhan logo" onerror="this.onerror=null;this.src='assets/favicon.png'"></a></div>
+<div class="bookmark-wrap"><a class="bookmark" href="index.html#home" aria-label="Back to home"><img data-cms-src="site.logo" src="assets/logobook.png" alt="Luthfi Nabil Ramadhan logo" onerror="this.onerror=null;this.src='assets/favicon.png'"></a></div>
 
 <header class="nav" id="nav">
   <ul>
@@ -47,27 +50,20 @@
 
 <main class="wrap">
   <header class="cv-hero">
-    <span class="mono" style="color:var(--muted)">Curriculum Vitae</span>
-    <h1>Luthfi Nabil <em>Ramadhan</em></h1>
-    <p class="role">Graphic Designer &amp; Branding Specialist · Bogor, Indonesia</p>
+    <span class="mono" style="color:var(--muted)" data-cms="journey.label">Curriculum Vitae</span>
+    <h1 data-cms="journey.title">Luthfi Nabil <em>Ramadhan</em></h1>
+    <p class="role" data-cms="journey.role">Graphic Designer &amp; Branding Specialist · Bogor, Indonesia</p>
     <div class="acts">
-      <a class="btn" href="assets/portofolio-luthfi.pdf" download="portofolio-luthfi.pdf"><span>Download PDF</span>
+      <a class="btn" id="cv" href="assets/portofolio-luthfi.pdf" download="portofolio-luthfi.pdf"><span data-cms="journey.cvLabel">Download PDF</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
-      <a class="btn ghost" href="#connect"><span>Hire me</span></a>
+      <a class="btn ghost" href="#connect"><span data-cms="journey.hireLabel">Hire me</span></a>
     </div>
   </header>
 
   <div class="cv-grid">
     <aside class="cv-side">
       <div class="cv-block rv"><h2>Contact</h2>
-        <ul>
-          <li><a href="mailto:luthfinabilramadhan@gmail.com">luthfinabilramadhan@gmail.com</a></li>
-          <li><a href="https://wa.me/6281362685290" target="_blank" rel="noopener">+62 813 6268 5290</a></li>
-          <li>Bogor, Indonesia</li>
-          <li><a href="https://www.behance.net/lthfinabill" target="_blank" rel="noopener">behance.net/lthfinabill</a></li>
-          <li><a href="https://www.linkedin.com/in/luthfinabilramadhan/" target="_blank" rel="noopener">linkedin.com/in/luthfinabilramadhan</a></li>
-          <li><a href="https://www.instagram.com/lthfinabill/" target="_blank" rel="noopener">@lthfinabill</a></li>
-        </ul>
+        <ul id="contacts"></ul>
       </div>
       <div class="cv-block rv"><h2>Tools &amp; Skills</h2><div class="skills" id="skills"></div></div>
       <div class="cv-block rv"><h2>Expertise</h2><ul id="expertise"></ul></div>
@@ -76,22 +72,21 @@
     <div class="cv-main">
       <section class="rv">
         <h2 class="t">Profile</h2>
-        <p class="profile-t">Creative professional based in Bogor, Indonesia, with 7+ years of experience in design and content creation.</p>
-        <p class="profile-t">Specializing in logo and brand identity, social media design, layout design, copywriting, motion graphics, and visual & content strategy. Combining creative thinking and visual communication to develop engaging designs and meaningful content across various platforms.</p>
+        <p class="profile-t" data-cms-paras="journey.profile">Creative professional based in Bogor, Indonesia, with 7+ years of experience in design and content creation.</p>
       </section>
 
       <section class="rv">
-        <h2 class="t">Work <em>experience</em></h2>
+        <h2 class="t" data-cms="journey.expTitle">Work <em>experience</em></h2>
         <div class="tl" id="exp"></div>
       </section>
 
       <section class="rv">
-        <h2 class="t">Education &amp; <em>training</em></h2>
+        <h2 class="t" data-cms="journey.eduTitle">Education &amp; <em>training</em></h2>
         <div class="tl" id="edu"></div>
       </section>
 
       <section class="rv">
-        <h2 class="t">Selected <em>projects</em></h2>
+        <h2 class="t" data-cms="journey.projectsTitle">Selected <em>projects</em></h2>
         <div class="pj-list" id="projects"></div>
       </section>
     </div>
@@ -110,7 +105,7 @@
       <li><a href="https://wa.me/6281362685290" target="_blank" rel="noopener">WhatsApp</a></li>
     </ul>
   </div>
-  <p class="conn-copy">© <span data-year>2026</span> Luthfi Nabil Ramadhan. All rights reserved.</p>
+  <p class="conn-copy">© <span data-year>2026</span> <span data-cms="site.copyright">Luthfi Nabil Ramadhan. All rights reserved.</span></p>
 </footer>
 
 
@@ -118,68 +113,38 @@
 
 <script src="app.js"></script>
 <script>
-(function(){
+CMS.start(function(C){
   const arrow='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-  /* ======================================================================
-     EDIT YOUR JOURNEY HERE.
-     Each entry: period, role, org, logo. (points[] is optional.)
-     LOGO: put the file in  assets/journey/  as .svg or .png (transparent
-     background), and write its name WITHOUT the extension in `logo`.
-     Example: logo:'danone'  ->  assets/journey/danone.svg (or danone.png).
-     If the file is missing, the first letter of the org is shown instead.
-     Entries with ph:true show a dashed "Placeholder" frame.
-     ====================================================================== */
-  const experience=[
-    {period:'Jul 2026 – Present',role:'OC Brand Marketing, Region Bogor, GESID 2026',org:'Danone',logo:'danone'},
-    {period:'Feb 2026 – Present',role:'Member Experience Marketing Specialist',org:'AIESEC in IPB',logo:'aiesec'},
-    {period:'Jan 2026 – Present',role:'TELADAN Scholarship Awardee',org:'Tanoto Foundation',logo:'tanoto'},
-    {period:'Oct 2026',role:'Design Poster Successor, PIMNAS 39',org:'IPB Prestasi',logo:'ipb-prestasi'},
-    {period:'Jun 2026 – Oct 2026',role:'Design Division, ARTSCAPE 8 2026',org:'Himaskap IPB',logo:'himaskap'},
-    {period:'Feb 2026 – Jul 2026',role:'Head of the Design Subdivision',org:'Passion x Fesma',logo:'passion-fesma'},
-    {period:'Oct 2025',role:'Creative Department Intern',org:'Narasi.tv',logo:'narasi'},
-    {period:'Apr 2025 – Oct 2025',role:'Graphic Designer Volunteer',org:'Hey Youth',logo:'heyouth'},
-    {period:'Aug 2025 – Sep 2025',role:'Media Branding Staff, Design Division',org:'Agrisymphony IPB',logo:'agrisymphony'},
-    {period:'May 2025 – Jun 2025',role:'Participants & Contestants "Seni Rupa Berbasis Digital Aceh"',org:'Disbudpar Aceh',logo:'disbudpar-aceh'},
-    {period:'Jun 2022 – Jun 2025',role:'Head of Graphic Design',org:'LabsHoops',logo:'labshoops'},
-    {period:'Nov 2023 – Nov 2024',role:'Head of Publication and Documentation',org:'Labschool Unsyiah',logo:'labschool-unsyiah'},
-    {period:'Jan 2022 – Jul 2024',role:'Graphic Designer',org:'Fear The Deer.id',logo:'fear-the-deer'}
-  ];
-  const education=[
-    {period:'2025 – Present',role:'Bachelors Deegree, Landscape Architecture',org:'IPB University · Bogor',logo:'education-1',points:[]},
-    {period:'2025',role:'Course, Graphic Design',org:'University of Colorado Boulder · Online',logo:'education-2',points:[]}
-  ];
-  const skills=['Adobe Photoshop','Adobe After Effects','Figma','Procreate','CapCut','Graphic Design','Publication Design','Social Media Design','Poster Design','Merchandise Design','and more']
-  const expertise=['Logo & Brand Identity','Social Media Design','Layout Design','Copywriting','Motion Graphics','Visual & Content Strategy']
-  const projects=[
-    ['Niskala.Co','Branding, Logo Design','https://www.behance.net/gallery/204715249/Niskalacoo-BEM-FH-USK-Logo-design-Brand-identity'],
-    ['Luthfi Graphic','Branding, Logo Design','https://www.behance.net/gallery/195153187/Luthfi-Graphic-Logo-design-Brand-identity'],
-    ['Nerds Films','Branding, Logo Design','https://www.behance.net/gallery/195237717/Nerds-Films-Logo-design-Brand-identity'],
-    ['FearTheDeer.Id','Branding, Logo Design','https://www.behance.net/gallery/195165855/FearTheDeerId-Logo-design-Brand-identity']
-  ];
-  /* ====================================================================== */
+  const esc=CMS.esc, J=C.journey, pad=n=>String(n).padStart(2,'0');
+  const ext=u=>/^https?:/i.test(u)?' target="_blank" rel="noopener"':'';
 
   const item=e=>`<div class="tl-item${e.ph?' ph':''}">
-      <div class="tl-logo"><img data-base="assets/journey/${esc(e.logo)}" src="assets/journey/${esc(e.logo)}.svg" alt="${esc(e.org)} logo" loading="lazy"><span class="mono-l">${esc(e.org.charAt(0))}</span></div>
+      <div class="tl-logo"><img data-base="${esc(e.logo)}" alt="${esc(e.org)} logo" loading="lazy"><span class="mono-l">${esc(String(e.org||'').charAt(0))}</span></div>
       <div class="tl-body">
         <span class="per mono">${esc(e.period)}${e.ph?'<span class="ph-tag">Placeholder</span>':''}</span>
         <h3>${esc(e.role)}</h3><div class="org">${esc(e.org)}</div>
         ${e.points&&e.points.length?'<ul>'+e.points.map(p=>`<li>${esc(p)}</li>`).join('')+'</ul>':''}
       </div>
     </div>`;
-  $('#exp').innerHTML=experience.map(item).join('');
-  $('#edu').innerHTML=education.map(item).join('');
-  $('#skills').innerHTML=skills.map(s=>`<span class="chip">${s}</span>`).join('');
-  $('#expertise').innerHTML=expertise.map(s=>`<li>${s}</li>`).join('');
-  $('#projects').innerHTML=projects.map((p,i)=>`<a class="pj-row" href="${p[2]}" target="_blank" rel="noopener"><span class="mono">0${i+1}</span><b>${p[0]}</b><span class="mono">${p[1]}</span>${arrow}</a>`).join('');
+  $('#exp').innerHTML=J.experience.map(item).join('');
+  $('#edu').innerHTML=J.education.map(item).join('');
+  $('#skills').innerHTML=J.skills.map(s=>`<span class="chip">${esc(s)}</span>`).join('');
+  $('#expertise').innerHTML=J.expertise.map(s=>`<li>${esc(s)}</li>`).join('');
+  $('#contacts').innerHTML=J.contacts.map(c=>{const u=CMS.safeUrl(c.url);
+    return u?`<li><a href="${esc(u)}"${ext(u)}>${esc(c.label)}</a></li>`:`<li>${esc(c.label)}</li>`}).join('');
+  $('#projects').innerHTML=C.projects.filter(p=>p.showJourney).map((p,i)=>`<a class="pj-row" href="${esc(CMS.safeUrl(p.link)||'project.html')}" target="_blank" rel="noopener"><span class="mono">${pad(i+1)}</span><b>${esc(p.title)}</b><span class="mono">${esc(p.tags)}</span>${arrow}</a>`).join('');
+  /* sembunyikan bagian yang kosong */
+  [['#exp',J.experience],['#edu',J.education],['#projects',C.projects.filter(p=>p.showJourney)]].forEach(([id,l])=>$(id).closest('section').hidden=!l.length);
+
+  /* tombol download CV */
+  const cv=$('#cv'), file=CMS.safeUrl(J.cv);
+  cv.hidden=!file;if(!file)cv.style.display='none';
+  cv.href=/\/storage\/v1\/object\/public\//.test(file)?file+'?download=portofolio-luthfi.pdf':file;
 
   /* logos: try .svg, then .png, else show the first letter */
-  $$('.tl-logo img').forEach(im=>{
-    const exts=['svg','png'];let k=0;
-    im.addEventListener('error',()=>{k++;if(k<exts.length)im.src=im.dataset.base+'.'+exts[k];else im.parentElement.classList.add('noimg')});
-  });
-})();
+  $$('.tl-logo img').forEach(im=>CMS.logoFallback(im,()=>im.parentElement.classList.add('noimg')));
+  observeReveal();
+});
 </script>
 </body>
 </html>
