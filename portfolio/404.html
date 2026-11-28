@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Page not found | Luthfi Nabil Ramadhan</title>
+<meta name="robots" content="noindex">
+<!-- semua alamat diawali "/" karena halaman ini bisa muncul di alamat mana pun -->
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&family=Outfit:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .nf{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:130px var(--pad) 60px}
+  .nf .mono{color:var(--muted)}
+  .nf-num{display:flex;align-items:center;justify-content:center;gap:.06em;margin:14px 0 22px;font-family:var(--display);font-size:clamp(9rem,34vw,22rem);line-height:.9}
+  .nf-zero{display:grid;place-items:center;min-width:.5em}
+  .nf-face{display:block;background:var(--ink);-webkit-mask:url(/assets/logo.svg) center/contain no-repeat;mask:url(/assets/logo.svg) center/contain no-repeat;animation:nf-look 4s ease-in-out infinite}
+  .nf-face img{height:.82em;width:auto;opacity:0}
+  @keyframes nf-look{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+  .nf h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(2.2rem,7vw,4.8rem);line-height:.95}
+  .nf h1 em{color:var(--accent)}
+  .nf p{color:var(--muted);max-width:42ch;margin-top:16px;font-size:clamp(1rem,1.5vw,1.2rem)}
+  .nf-acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:32px}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="cur" id="cur"></div>
+
+<div class="bookmark-wrap"><a class="bookmark" href="/" aria-label="Back to home"><img src="/assets/logobook.png" alt="Luthfi Nabil Ramadhan logo" onerror="this.onerror=null;this.src='/assets/favicon.png'"></a></div>
+
+<header class="nav" id="nav">
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/project.html">Project</a></li>
+    <li><a href="/journey.html">Journey</a></li>
+    <li><a href="/#connect">Connect!</a></li>
+  </ul>
+  <button class="icon-btn" id="theme" aria-label="Toggle dark mode">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+  <button class="icon-btn burger" id="burger" aria-label="Menu">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+  </button>
+</header>
+
+<main class="nf">
+  <span class="mono">Error 404</span>
+  <div class="nf-num" aria-hidden="true">
+    <span>4</span>
+    <span class="nf-zero" id="zero">0</span>
+    <span>4</span>
+  </div>
+  <h1>Page <em>not found</em></h1>
+  <p>Looks like this page wandered off the artboard. It may have been moved, removed, or never existed.</p>
+  <div class="nf-acts">
+    <a class="btn" href="/"><span>Back to home</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    <a class="btn ghost" href="/project.html"><span>See my works</span></a>
+  </div>
+</main>
+
+<script src="/app.js"></script>
+<script>
+/* angka 0 diganti logo wajah; kalau logonya gagal dimuat, angka 0 tetap tampil */
+(function(){
+  var im=new Image();
+  im.onload=function(){
+    var face=document.createElement('span');face.className='nf-face';
+    im.alt='';face.appendChild(im);
+    var z=document.getElementById('zero');z.textContent='';z.appendChild(face);
+  };
+  im.src='/assets/logo.svg';
+})();
+</script>
+</body>
+</html>
