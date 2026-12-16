@@ -1,4 +1,4 @@
-# Luthfi Nabil Ramadhan — Portfolio
+# Luthfi Nabil Ramadhan Portfolio
 
 Personal portfolio website of **Luthfi Nabil Ramadhan**, Graphic Designer & Branding Specialist based in Bogor, Indonesia.
 
