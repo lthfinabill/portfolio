@@ -52,7 +52,7 @@ portfolio/
 
 ## Loading animation
 
-`preloader.js` shows the logo on first load: the outline is drawn, filled in, and then a circle opens to reveal the page. It loads the logo from `assets/logo.svg` and is added to the `<head>` of `index.html`, `project.html`, and `journey.html`:
+`preloader.js` shows the logo on the Home page: the outline is drawn, filled in, and then a circle opens to reveal the page. It loads the logo from `assets/logo.svg` and is added to the `<head>` of `index.html` only:
 
 ```html
 <script src="preloader.js"></script>
@@ -64,8 +64,10 @@ portfolio/
 | Light | `#ECDCCC` | `#171717` |
 
 - **Theme:** follows the saved theme first, then the `data-theme` attribute, then the device setting.
-- **Shown once per tab session.** Set `once: false` in `CFG` (top of `preloader.js`) to show it on every page.
-- **Testing:** open any page with `?preloader=1` (for example `/?preloader=1`) to force it, even if it already played in that tab.
+- **Plays every time Home opens:** on a new visit, on reload, when coming back from Project or Journey, and when the Home link or logo is clicked while already on Home (the page reloads from the top).
+- **No animation** on Project and Journey, and when a link opens a section directly (for example `/#connect`).
+- **Settings** are in `CFG` at the top of `preloader.js`: `homeOnly` (default `true`) and `once` (default `false`; `true` plays it once per tab session).
+- **Testing:** open `/?preloader=1` to force it, for example when a link would normally skip it.
 - **Skipped** when the device uses reduced motion, to respect accessibility settings.
 - **Logo not showing?** Open the browser console. A failed load logs a `[preloader]` message with the path it tried. File names are case-sensitive on Vercel, so use `assets/logo.svg` in lowercase.
 - To change the logo, replace `assets/logo.svg`. Use a single-color shape made of paths, because text elements are not drawn.
