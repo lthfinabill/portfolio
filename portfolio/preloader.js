@@ -1,5 +1,8 @@
 /*!
- * preloader.js v6 — loading logo SVG untuk luthfinabilramadhan.my.id
+ * preloader.js v7 — loading logo SVG untuk luthfinabilramadhan.my.id
+ *
+ * Kapan tampil: saat web dikunjungi (dibuka dari alamat/link luar) dan saat halaman
+ *   mana pun di-refresh. Pindah antarhalaman lewat menu web tidak memutar animasi.
  *
  * Urutan animasi:
  *   1) garis logo digambar
@@ -26,42 +29,26 @@
     light: { bg: '#ECDCCC', ink: '#171717' },
     size: 'min(56vh, 400px)',   // tinggi logo (lebarnya mengikuti bentuk logo)
     drawMs: 1500,               // lama menggambar garis
-    homeOnly: true,             // true = hanya di halaman Home (Project, Journey, dll. tanpa animasi)
-    once: false                 // false = tampil setiap kali Home dibuka atau di-reload; true = sekali per sesi tab
+    progress: true              // tampilkan bar progres 0-100% di bawah logo
   };
   // =====================================================
 
   var doc = document, root = doc.documentElement;
   var force = /[?&]preloader=1(&|$)/.test(location.search);   // uji: buka halaman dengan ?preloader=1
 
-  // hanya di halaman Home ("/", "/index", "/index.html")
-  var isHome = /^\/(index(\.html)?)?\/?$/.test(location.pathname);
-  if (CFG.homeOnly && !isHome) return;
-
-  // tombol Home / logo saat sudah di Home: muat ulang dari atas, jadi animasi diputar lagi
-  doc.addEventListener('click', function (e) {
-    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
-    var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (x) { return; }
-    var toHome = u.origin === location.origin && /^\/(index(\.html)?)?\/?$/.test(u.pathname) && (!u.hash || u.hash === '#home');
-    if (!toHome) return;
-    e.preventDefault();
-    try { history.scrollRestoration = 'manual'; } catch (x) {}
-    try { history.replaceState(null, '', '/'); } catch (x) {}
-    scrollTo(0, 0);
-    location.reload();
-  }, true);
-
-  // dibuka langsung ke bagian lain (mis. /#connect): lewati animasi
-  if (location.hash && location.hash !== '#home' && !force) return;
+  // tampil hanya saat dikunjungi atau di-refresh (bukan saat pindah halaman lewat menu web)
+  var navType = '';
+  try { var ne = performance.getEntriesByType('navigation')[0]; navType = ne ? ne.type : ''; } catch (x) {}
+  var internal = false;
+  try { internal = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (x) {}
+  var show = navType === 'reload' || (navType === 'navigate' && !internal) || (navType === '' && !internal);
+  if (!show && !force) return;
 
   try {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       if (force) console.info('[preloader] dilewati: perangkat memakai "kurangi gerakan" (prefers-reduced-motion).');
       return;
     }
-    if (CFG.once && !force && sessionStorage.getItem('pl_done')) return;
   } catch (e) {}
 
   // ---------- deteksi tema ----------
@@ -109,6 +96,11 @@
     '#pl .pl-bg{position:absolute;inset:0;background:' + P.bg + '}' +
     '#pl .pl-logo{position:relative;height:' + CFG.size + ';max-width:80vw;aspect-ratio:1/1;transition:transform .9s cubic-bezier(.7,0,.2,1),opacity .6s ease}' +
     '#pl.wipe .pl-logo{transform:scale(1.12);opacity:0}' +
+    '#pl .pl-prog{position:absolute;left:50%;top:calc(50% + (' + CFG.size + ') / 2 + 26px);transform:translateX(-50%);width:min(220px,60vw);text-align:center;transition:opacity .4s ease}' +
+    '#pl.wipe .pl-prog{opacity:0}' +
+    '#pl .pl-track{height:3px;border-radius:3px;background:' + DIM + ';overflow:hidden}' +
+    '#pl .pl-fill{height:100%;width:0;border-radius:3px;background:' + P.ink + '}' +
+    '#pl .pl-pct{margin-top:10px;font:500 13px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;color:' + P.ink + ';font-variant-numeric:tabular-nums}' +
     '#pl .pl-logo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}' +
     '#pl .pl-sh{fill:transparent!important;stroke:' + P.ink + '!important;stroke-dasharray:1!important;stroke-dashoffset:1;' +
       'transition:stroke-dashoffset ' + CFG.drawMs + 'ms cubic-bezier(.6,0,.3,1),fill .35s ease}' +
@@ -126,12 +118,27 @@
   el.id = 'pl';
   el.setAttribute('role', 'status');
   el.setAttribute('aria-label', 'Memuat halaman');
-  el.innerHTML = '<div class="pl-bg"></div><div class="pl-logo"></div>';
+  el.innerHTML = '<div class="pl-bg"></div><div class="pl-logo"></div>' +
+    (CFG.progress ? '<div class="pl-prog"><div class="pl-track"><div class="pl-fill"></div></div><div class="pl-pct">0%</div></div>' : '');
   root.appendChild(el);
   root.classList.add('pl-lock');
 
   var box = el.querySelector('.pl-logo'), bgEl = el.querySelector('.pl-bg');
   var loaded = false, finished = false, ready = false, wiped = false;
+
+  // bar progres: mengikuti waktu animasi, tertahan di 90% sampai halaman benar-benar selesai dimuat
+  var fillEl = el.querySelector('.pl-fill'), pctEl = el.querySelector('.pl-pct');
+  var plStart = performance.now(), plTotal = CFG.drawMs + 1500, shown = 0;
+  function paint() {
+    if (finished) return;
+    var t = Math.min(1, (performance.now() - plStart) / plTotal);
+    var target = Math.min(t * 100, loaded ? 100 : 90);
+    if (target > shown) shown = target;
+    if (wiped) shown = 100;
+    if (fillEl) { fillEl.style.width = shown.toFixed(1) + '%'; pctEl.textContent = Math.floor(shown) + '%'; }
+    requestAnimationFrame(paint);
+  }
+  if (CFG.progress) requestAnimationFrame(paint);
 
   function onLoaded() { loaded = true; tryWipe(); }
   if (doc.readyState === 'complete') loaded = true;
@@ -141,7 +148,6 @@
     if (finished) return;
     finished = true;
     el.classList.add('out');
-    if (completed === true) { try { sessionStorage.setItem('pl_done', '1'); } catch (e) {} }
     setTimeout(function () {
       root.classList.remove('pl-lock');
       if (el.parentNode) el.parentNode.removeChild(el);
