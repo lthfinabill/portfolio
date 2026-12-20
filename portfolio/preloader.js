@@ -26,12 +26,36 @@
     light: { bg: '#ECDCCC', ink: '#171717' },
     size: 'min(56vh, 400px)',   // tinggi logo (lebarnya mengikuti bentuk logo)
     drawMs: 1500,               // lama menggambar garis
-    once: true                  // true = hanya sekali per sesi tab
+    homeOnly: true,             // true = hanya di halaman Home (Project, Journey, dll. tanpa animasi)
+    once: false                 // false = tampil setiap kali Home dibuka atau di-reload; true = sekali per sesi tab
   };
   // =====================================================
 
   var doc = document, root = doc.documentElement;
   var force = /[?&]preloader=1(&|$)/.test(location.search);   // uji: buka halaman dengan ?preloader=1
+
+  // hanya di halaman Home ("/", "/index", "/index.html")
+  var isHome = /^\/(index(\.html)?)?\/?$/.test(location.pathname);
+  if (CFG.homeOnly && !isHome) return;
+
+  // tombol Home / logo saat sudah di Home: muat ulang dari atas, jadi animasi diputar lagi
+  doc.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+    var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (x) { return; }
+    var toHome = u.origin === location.origin && /^\/(index(\.html)?)?\/?$/.test(u.pathname) && (!u.hash || u.hash === '#home');
+    if (!toHome) return;
+    e.preventDefault();
+    try { history.scrollRestoration = 'manual'; } catch (x) {}
+    try { history.replaceState(null, '', '/'); } catch (x) {}
+    scrollTo(0, 0);
+    location.reload();
+  }, true);
+
+  // dibuka langsung ke bagian lain (mis. /#connect): lewati animasi
+  if (location.hash && location.hash !== '#home' && !force) return;
+
   try {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       if (force) console.info('[preloader] dilewati: perangkat memakai "kurangi gerakan" (prefers-reduced-motion).');
