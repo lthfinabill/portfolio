@@ -18,6 +18,8 @@ Personal portfolio website of **Luthfi Nabil Ramadhan**, Graphic Designer & Bran
 - Responsive layout for desktop and mobile
 - Light and dark mode
 - Animated skill and client marquees
+- Logo loading animation that follows light and dark mode (see [Loading animation](#loading-animation))
+- Clean URLs without `.html` (`/project`, `/journey`)
 - Private admin panel for updating text, projects, journey entries, and media without editing code
 
 ## Built with
@@ -36,12 +38,41 @@ portfolio/
 ├── 404.html             Not found page
 ├── style.css            Styles
 ├── app.js               Shared interactions
+├── preloader.js         Logo loading animation
 ├── cms.js               Loads published content
 ├── content-default.js   Fallback content
 ├── config.js            Public connection settings
+├── vercel.json          Hosting settings (clean URLs)
+├── sitemap.xml          Sitemap for search engines
+├── robots.txt           Crawler rules
+├── og-image.jpg         Preview image for shared links
 ├── admin/               Admin panel
 └── assets/              Images, logos, and PDF
 ```
+
+## Loading animation
+
+`preloader.js` shows the logo on first load: the outline is drawn, filled in, and then a circle opens to reveal the page. It loads the logo from `assets/logo.svg` and is added to the `<head>` of `index.html`, `project.html`, and `journey.html`:
+
+```html
+<script src="preloader.js"></script>
+```
+
+| Mode | Background | Logo |
+|---|---|---|
+| Dark | `#171717` | `#ECDCCC` |
+| Light | `#ECDCCC` | `#171717` |
+
+- **Theme:** follows the saved theme first, then the `data-theme` attribute, then the device setting.
+- **Shown once per tab session.** Set `once: false` in `CFG` (top of `preloader.js`) to show it on every page.
+- **Testing:** open any page with `?preloader=1` (for example `/?preloader=1`) to force it, even if it already played in that tab.
+- **Skipped** when the device uses reduced motion, to respect accessibility settings.
+- **Logo not showing?** Open the browser console. A failed load logs a `[preloader]` message with the path it tried. File names are case-sensitive on Vercel, so use `assets/logo.svg` in lowercase.
+- To change the logo, replace `assets/logo.svg`. Use a single-color shape made of paths, because text elements are not drawn.
+
+## Deployment
+
+The site is hosted on Vercel with the `portfolio/` folder as the project's Root Directory. `vercel.json` turns on clean URLs, so `/project.html` redirects to `/project` and `/index.html` redirects to `/`. Internal links to `.html` files keep working.
 
 ## License
 
