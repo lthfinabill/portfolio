@@ -19,7 +19,7 @@
 (function () {
   // ========== PENGATURAN (ubah di sini saja) ==========
   var CFG = {
-    logo: '/assets/Logo.svg',   // path file logo SVG
+    logo: '/assets/logo.svg',   // path file logo SVG
     inline: '',                 // ATAU tempel kode <svg>...</svg> langsung di sini (tanpa fetch)
     theme: 'auto',              // 'auto' (ikuti web), 'dark', atau 'light'
     dark:  { bg: '#171717', ink: '#ECDCCC' },
@@ -39,26 +39,29 @@
   // ---------- deteksi tema ----------
   function detectTheme() {
     if (CFG.theme === 'dark' || CFG.theme === 'light') return CFG.theme;
-    var nodes = [root, doc.body], attrs = ['data-theme', 'data-mode', 'data-bs-theme', 'data-color-scheme', 'color-scheme'];
-    for (var i = 0; i < nodes.length; i++) {
-      var n = nodes[i]; if (!n) continue;
-      for (var j = 0; j < attrs.length; j++) {
-        var v = (n.getAttribute(attrs[j]) || '').toLowerCase();
-        if (v.indexOf('dark') > -1) return 'dark';
-        if (v.indexOf('light') > -1) return 'light';
+    function read(v) {
+      v = String(v || '').toLowerCase();
+      if (v.indexOf('dark') > -1 || v === 'true') return 'dark';
+      if (v.indexOf('light') > -1 || v === 'false') return 'light';
+      return '';
+    }
+    // 1) pilihan tema yang tersimpan (tombol tema di webmu): cek semua key yang mirip "theme/dark/mode/scheme"
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (/theme|dark|mode|scheme/i.test(k)) { var r = read(localStorage.getItem(k)); if (r) return r; }
       }
+    } catch (e) {}
+    // 2) atribut atau class di <html> / <body>
+    var nodes = [root, doc.body], attrs = ['data-theme', 'data-mode', 'data-bs-theme', 'data-color-scheme'];
+    for (var a = 0; a < nodes.length; a++) {
+      var n = nodes[a]; if (!n) continue;
+      for (var j = 0; j < attrs.length; j++) { var t = read(n.getAttribute(attrs[j])); if (t) return t; }
       var c = ' ' + (n.className || '') + ' ';
       if (/\s(dark|dark-mode|theme-dark)\s/.test(c)) return 'dark';
       if (/\s(light|light-mode|theme-light)\s/.test(c)) return 'light';
     }
-    try {
-      var keys = ['theme', 'color-theme', 'color-scheme', 'colorScheme', 'darkMode', 'mode'];
-      for (var k = 0; k < keys.length; k++) {
-        var s = (localStorage.getItem(keys[k]) || '').toLowerCase();
-        if (s === 'dark' || s === 'true') return 'dark';
-        if (s === 'light' || s === 'false') return 'light';
-      }
-    } catch (e) {}
+    // 3) pengaturan mode perangkat
     try { return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) {}
     return 'dark';
   }
