@@ -29,7 +29,7 @@
     light: { bg: '#ECDCCC', ink: '#171717' },
     size: 'min(56vh, 400px)',   // tinggi logo (lebarnya mengikuti bentuk logo)
     drawMs: 1500,               // lama menggambar garis
-    progress: true              // tampilkan bar progres 0-100% di bawah logo
+    progress: false             // tampilkan bar progres 0-100% di bawah logo
   };
   // =====================================================
 
