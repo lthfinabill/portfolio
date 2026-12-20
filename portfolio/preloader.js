@@ -1,5 +1,5 @@
 /*!
- * preloader.js v4 — loading logo SVG untuk luthfinabilramadhan.my.id
+ * preloader.js v6 — loading logo SVG untuk luthfinabilramadhan.my.id
  *
  * Urutan animasi:
  *   1) garis logo digambar
@@ -31,9 +31,13 @@
   // =====================================================
 
   var doc = document, root = doc.documentElement;
+  var force = /[?&]preloader=1(&|$)/.test(location.search);   // uji: buka halaman dengan ?preloader=1
   try {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (CFG.once && sessionStorage.getItem('pl_done')) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (force) console.info('[preloader] dilewati: perangkat memakai "kurangi gerakan" (prefers-reduced-motion).');
+      return;
+    }
+    if (CFG.once && !force && sessionStorage.getItem('pl_done')) return;
   } catch (e) {}
 
   // ---------- deteksi tema ----------
@@ -109,11 +113,11 @@
   if (doc.readyState === 'complete') loaded = true;
   else window.addEventListener('load', onLoaded);
 
-  function finish() {
+  function finish(completed) {
     if (finished) return;
     finished = true;
     el.classList.add('out');
-    try { sessionStorage.setItem('pl_done', '1'); } catch (e) {}
+    if (completed === true) { try { sessionStorage.setItem('pl_done', '1'); } catch (e) {} }
     setTimeout(function () {
       root.classList.remove('pl-lock');
       if (el.parentNode) el.parentNode.removeChild(el);
@@ -139,8 +143,8 @@
     if (wiped || !ready || !loaded || finished) return;
     wiped = true;
     el.classList.add('wipe');
-    iris(finish);
-    setTimeout(finish, 1700); // pengaman jika animasi tertahan
+    iris(function () { finish(true); });
+    setTimeout(function () { finish(true); }, 1700); // pengaman jika animasi tertahan
   }
 
   // ---- siapkan SVG ----
@@ -191,17 +195,20 @@
     setTimeout(function () { ready = true; tryWipe(); }, CFG.drawMs + 1500);
   }
 
-  function fail() { finish(); }
+  function fail(why) {
+    try { console.warn('[preloader] logo tidak bisa dimuat dari "' + CFG.logo + '" (' + (why && why.message || why) + '). Cek path dan huruf besar-kecil nama file.'); } catch (e) {}
+    finish(false);
+  }
 
   if (CFG.inline) {
-    try { prepare(CFG.inline); start(); } catch (e) { fail(); }
+    try { prepare(CFG.inline); start(); } catch (e) { fail(e); }
   } else {
-    fetch(CFG.logo, { cache: 'force-cache' })
+    fetch(CFG.logo)
       .then(function (r) { if (!r.ok) throw new Error('http'); return r.text(); })
       .then(function (t) { prepare(t); start(); })
       .catch(fail);
   }
 
   // pengaman: jangan pernah terjebak di layar loading
-  setTimeout(finish, 10000);
+  setTimeout(function () { finish(false); }, 10000);
 })();
