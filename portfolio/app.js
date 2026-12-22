@@ -22,29 +22,47 @@
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sd=[];let sdRaf=0;
   const ease=t=>1-Math.pow(1-t,3);
+  /* satu model gerak per jenis elemen (x, y = jarak awal dalam px, s = skala awal) */
+  const TYPES={
+    title :{x:-80,y:0, s:1  },   /* judul: masuk dari kiri */
+    label :{x:50, y:0, s:1  },   /* label kecil: masuk dari kanan */
+    text  :{x:0,  y:36,s:1  },   /* paragraf: naik pelan */
+    media :{x:0,  y:28,s:.88},   /* foto/kartu: membesar sambil naik */
+    item  :{x:0,  y:64,s:.97},   /* baris layanan, statistik, timeline: naik lebih jauh */
+    pop   :{x:0,  y:0, s:.8 }    /* tombol & chip: muncul membesar */
+  };
   function sdUpdate(){
     sdRaf=0;
     const vh=innerHeight;
     sd.forEach(o=>{
       const r=o.el.getBoundingClientRect();
       if(!r.width&&!r.height)return;                    /* tersembunyi (mis. disaring) */
-      const top=r.top-o.ty;                             /* posisi tanpa efek */
+      const top=r.top-o.ty-(1-o.sc)*(r.height/o.sc)/2;  /* posisi tanpa efek */
       if(top>vh+160&&o.p===0)return;                    /* jauh di bawah, belum perlu dihitung */
       const p=ease(Math.min(1,Math.max(0,(vh*.97-top-o.i*16)/(vh*.28))));
       if(p===o.p)return;
-      o.p=p;o.ty=(1-p)*48;
+      o.p=p;
+      const t=o.t,k=1-p;
+      o.ty=t.y*k;o.sc=1-(1-t.s)*k;
       o.el.style.opacity=p.toFixed(3);
-      o.el.style.translate=p>=1?'':'0 '+o.ty.toFixed(1)+'px';
-      if(p>=1)o.ty=0;
+      if(p>=1){o.el.style.translate='';o.el.style.scale='';o.ty=0;o.sc=1}
+      else{o.el.style.translate=(t.x*k).toFixed(1)+'px '+o.ty.toFixed(1)+'px';o.el.style.scale=o.sc.toFixed(3)}
     });
   }
   function sdKick(){if(!sdRaf)sdRaf=requestAnimationFrame(sdUpdate)}
   window.observeReveal=(scope=document)=>{
     if(calm)return;
     root.classList.add('sd');
-    const add=(el,i)=>{if(el._sd)return;el._sd=1;sd.push({el,i,p:-1,ty:0})};
-    $$('.rv',scope).forEach(el=>add(el,0));
-    $$('.rvg',scope).forEach(g=>[...g.children].forEach((c,i)=>add(c,Math.min(i,10))));
+    const add=(el,i,type)=>{if(!el||el._sd)return;el._sd=1;el.style.opacity='0';sd.push({el,i,t:TYPES[type],p:-1,ty:0,sc:1})};
+    $$('.rv',scope).forEach(el=>{
+      if(el.matches('.marquee,.cl-mask'))return;        /* teks/logo yang berjalan tidak diberi efek scroll */
+      if(el.matches('.sec-head')){add(el.querySelector('h2'),0,'title');add(el.querySelector('.mono'),1,'label');el.classList.remove('rv');return}
+      const type=el.matches('.portrait,.wcard,.fan')?'media'
+        :el.matches('.svc,.tl-item')?'item'
+        :el.matches('.more,.about-cta')?'pop':'text';
+      add(el,0,type);
+    });
+    $$('.rvg',scope).forEach(g=>[...g.children].forEach((c,i)=>add(c,Math.min(i,10),g.matches('.skills')?'pop':'item')));
     sdKick();
   };
   if(!calm){

@@ -77,7 +77,15 @@ portfolio/
 Scrolling uses two things only:
 
 - **Smooth scrolling:** on desktop the mouse wheel glides and slows down (`app.js`; the `HALUS` value sets how long it glides). On phones the browser's own scrolling is used.
-- **Scroll-driven animation:** elements fade in and rise as they move into the screen, tied to the scroll position. Scrolling down shows them, scrolling up hides them again. Use class `rv` for a single element and `rvg` for a group whose children follow one after another (set up in `app.js` and `style.css`). The scroll progress bar at the top and the stretching "Connect!" word in the footer also follow the scroll position.
+- **Scroll-driven animation:** elements fade in as they move into the screen, tied to the scroll position (scroll down shows them, scroll up hides them again). Each kind of element has its own motion, and every element of that kind moves the same way on all pages:
+  - titles slide in from the left, small labels from the right
+  - paragraphs rise gently
+  - photos and cards grow while rising
+  - service rows, stats and timeline items rise further
+  - buttons and skill chips pop in
+  - the moving text (skills marquee) and client logos have no scroll effect
+
+  The motions are listed in `TYPES` in `app.js`. Use class `rv` for a single element and `rvg` for a group. The scroll progress bar at the top and the stretching "Connect!" word in the footer also follow the scroll position.
 
 Other details:
 
