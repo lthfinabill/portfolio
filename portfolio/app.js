@@ -16,7 +16,17 @@
   $$('#nav ul a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
 
   /* reveal */
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -5% 0px'});
+  /* satu gaya animasi untuk semua halaman: muncul naik pelan. Elemen yang muncul bersamaan diberi jeda 80 ms berurutan. */
+  const io=new IntersectionObserver(es=>{
+    let k=0;
+    es.forEach(e=>{
+      if(!e.isIntersecting)return;
+      const el=e.target;io.unobserve(el);
+      el.style.transitionDelay=Math.min(k++,5)*80+'ms';
+      el.classList.add('in');
+      setTimeout(()=>{el.style.transitionDelay=''},1400);
+    });
+  },{threshold:.1,rootMargin:'0px 0px -5% 0px'});
   window.observeReveal=(scope=document)=>$$('.rv',scope).forEach(el=>io.observe(el));
   observeReveal();
 

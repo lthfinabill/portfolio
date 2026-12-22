@@ -33,7 +33,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&family=Outfit:wght@300..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="motion.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
@@ -122,19 +121,25 @@
   </div>
 </section>
 
-<!-- PORTFOLIO / GALERI HORIZONTAL (bergerak mengikuti scroll) -->
+<!-- PORTFOLIO / KIPAS -->
 <section class="work" id="portfolio">
-  <div class="work-pin" id="workPin">
-    <div class="work-stick" id="workStick">
-      <div class="wrap" style="width:100%"><div class="sec-head rv"><h2 data-cms="home.worksTitle">Selected <em>works</em></h2><span class="mono">( 03 ) — Scroll to explore</span></div></div>
-      <div class="wk-track" id="wkTrack" aria-label="Selected works"></div>
-      <div class="wrap wk-foot" style="width:100%">
-        <span class="wk-count mono" id="wkCount">01 / 04</span>
-        <div class="wk-bar" id="wkBar"><i></i></div>
-        <a class="btn ghost" data-cms-href="home.worksMore.url" href="https://www.behance.net/lthfinabill" target="_blank" rel="noopener"><span data-cms="home.worksMore.label">See more on Behance</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  <div class="wrap">
+    <div class="sec-head rv"><h2 data-cms="home.worksTitle">Selected <em>works</em></h2><span class="mono">( 03 ) — Swipe or use arrows</span></div>
+    <div class="fan rv" id="fan">
+      <div class="fan-vp" id="fanVp" tabindex="0" aria-label="Selected works"><div class="fan-stage" id="fanStage"></div></div>
+      <div class="fan-info" id="fanInfo" aria-live="polite">
+        <h3 id="fanTitle"></h3>
+        <p id="fanDesc"></p>
+        <span class="mono" id="fanMeta"></span>
+        <button class="fan-link" id="fanLink" type="button"></button>
+        <div class="s-btns">
+          <button class="icon-btn" id="fanPrev" aria-label="Previous project"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button class="icon-btn" id="fanNext" aria-label="Next project"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
       </div>
     </div>
+    <div class="more rv"><a class="btn ghost" data-cms-href="home.worksMore.url" href="https://www.behance.net/lthfinabill" target="_blank" rel="noopener"><span data-cms="home.worksMore.label">See more on Behance</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
   </div>
 </section>
 
@@ -190,7 +195,6 @@
 <div class="toast" id="toast"></div>
 
 <script src="app.js"></script>
-<script src="motion.js"></script>
 <script>
 CMS.start(function(C){
   const arrow='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
@@ -235,22 +239,107 @@ CMS.start(function(C){
   $('#clients').hidden=!clients.length;
   $$('.logo-box img').forEach(im=>CMS.logoFallback(im,()=>im.parentElement.classList.add('noimg')));
 
-  /* ====== SELECTED WORKS: galeri horizontal (gerakannya diatur motion.js) ====== */
-  const wkTrack=$('#wkTrack');
-  wkTrack.innerHTML=works.map((w,i)=>`
-    <article class="wk-card" data-i="${i}" tabindex="0" role="button" aria-label="${esc(w.title)}">
-      <div class="wk-img"><span class="wk-num" aria-hidden="true">${pad(i+1)}</span>
-        <img src="${esc(w.cover)}" alt="${esc(w.title)} — ${esc(w.tags)}" draggable="false" decoding="async"${i<2?'':' loading="lazy"'}>
-        <span class="wk-open">View<br>project</span></div>
-      <div class="wk-cap"><h3>${esc(w.title)}</h3><small class="mono">${esc(w.tags)}</small></div>
+  /* ====== SELECTED WORKS: kipas kartu (geser, tarik, atau pakai panah) ====== */
+  const stage=$('#fanStage'),vp=$('#fanVp'),info=$('#fanInfo');
+  stage.innerHTML=works.map((w,i)=>`
+    <article class="fan-card" data-i="${i}" aria-label="${esc(w.title)}">
+      <img src="${esc(w.cover)}" alt="${esc(w.title)} — ${esc(w.tags)}" draggable="false" decoding="async"${i<3?'':' loading="lazy"'}>
+      <span class="fan-num" aria-hidden="true">${pad(i+1)}</span>
     </article>`).join('')+`
-    <article class="wk-card cta" data-cta="1" tabindex="0" role="link" aria-label="See all my works">
-      <div class="wk-img"><div><span class="mono">That’s the highlights</span><h3>See all<br>my works</h3><span class="cta-btn">All works ${arrow}</span></div></div>
+    <article class="fan-card cta" data-i="${works.length}" data-cta="1" aria-label="See all my works">
+      <div><span class="mono">That’s the highlights</span><h4>See all<br>my works</h4></div>
     </article>`;
-  function go(){} /* dipakai pop-up; galeri tidak perlu pindah posisi */
-  function openCard(c){if(!c)return;if(c.dataset.cta)location.href='project.html';else openProject(+c.dataset.i)}
-  wkTrack.addEventListener('click',e=>openCard(e.target.closest('.wk-card')));
-  wkTrack.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard(e.target.closest('.wk-card'))}});
+  const cards=$$('.fan-card',stage),total=cards.length;
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  let pos=0,target=0,idx=-1,W=300,raf=0,last=0,drag=null,moved=false,wheelTimer=0,swapTimer=0;
+
+  function draw(){
+    cards.forEach((c,i)=>{
+      const o=i-pos,a=Math.abs(o);
+      c.style.transform=`translate3d(${(o*W*.8).toFixed(1)}px,${(Math.pow(Math.min(a,3),1.6)*W*.09).toFixed(1)}px,0) rotate(${(o*12).toFixed(2)}deg) scale(${(1-.05*Math.min(a,2)).toFixed(3)})`;
+      c.style.opacity=clamp(3-a,0,1).toFixed(2);
+      c.style.zIndex=100-Math.round(a*10);
+      c.style.pointerEvents=a>2.6?'none':'auto';
+    });
+  }
+  function fill(){
+    const last=idx===total-1,w=works[idx];
+    $('#fanTitle').innerHTML=last?'All works.':`${esc(w.title)}.<sup>(${pad(works.length)})</sup>`;
+    $('#fanDesc').textContent=last?'Browse the full collection of projects.':(w.desc||'');
+    $('#fanMeta').textContent=last?'All':`${pad(idx+1)} / ${pad(works.length)} — ${w.tags}`;
+    $('#fanLink').innerHTML=(last?'Browse projects':'View project')+' ↗';
+  }
+  function label(){
+    const n=clamp(Math.round(target),0,total-1);
+    if(n===idx)return;
+    const first=idx<0;idx=n;
+    cards.forEach((c,i)=>c.classList.toggle('active',i===idx));
+    if(first)return fill();
+    info.classList.add('swap');clearTimeout(swapTimer);
+    swapTimer=setTimeout(()=>{fill();info.classList.remove('swap')},180);
+  }
+  function frame(now){
+    const dt=Math.min(.05,(now-last)/1000||.016);last=now;
+    pos=calm?target:pos+(target-pos)*(1-Math.exp(-(drag&&drag.on?16:8)*dt));
+    const done=Math.abs(target-pos)<.0006;
+    if(done)pos=target;
+    draw();
+    raf=done?0:requestAnimationFrame(frame);
+  }
+  function wake(){if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}}
+  function move(t){target=clamp(t,0,total-1);label();wake()}
+  function go(i){move(i)}
+  function open(i){if(i===total-1)location.href='project.html';else openProject(i)}
+  function measure(){W=cards[0].offsetWidth||300;draw()}
+
+  $('#fanPrev').onclick=()=>move(Math.round(target)-1);
+  $('#fanNext').onclick=()=>move(Math.round(target)+1);
+  $('#fanLink').onclick=()=>open(idx);
+  addEventListener('resize',measure);addEventListener('load',measure);
+  label();measure();
+  vp.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft')move(Math.round(target)-1);
+    if(e.key==='ArrowRight')move(Math.round(target)+1);
+    if(e.key==='Enter')open(idx);
+  });
+
+  /* geser dengan jari / mouse, lepas = menempel ke kartu terdekat */
+  vp.addEventListener('pointerdown',e=>{
+    if(e.button&&e.button!==0)return;
+    moved=false;drag={id:e.pointerId,x:e.clientX,from:pos,on:false,trail:[[e.clientX,e.timeStamp]]};
+  });
+  addEventListener('pointermove',e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    const dx=e.clientX-drag.x;
+    if(!drag.on){if(Math.abs(dx)<=6)return;drag.on=moved=true;vp.classList.add('drag')}
+    drag.trail.push([e.clientX,e.timeStamp]);
+    while(drag.trail.length>2&&e.timeStamp-drag.trail[0][1]>100)drag.trail.shift();
+    target=clamp(drag.from-dx/(W*.8)*1.1,-.35,total-.65);label();wake();
+  });
+  function release(e){
+    if(!drag||e.pointerId!==drag.id)return;
+    const g=drag;drag=null;if(!g.on)return;
+    vp.classList.remove('drag');
+    const a=g.trail[0],b=g.trail[g.trail.length-1];
+    const v=e.timeStamp-b[1]>80?0:(b[0]-a[0])/Math.max(16,b[1]-a[1]);
+    const start=Math.round(g.from);
+    let end=Math.round(target-v*200/(W*.8));
+    if(end===start&&Math.abs(b[0]-g.x)>40)end=start+(b[0]<g.x?1:-1);
+    move(clamp(end,start-2,start+2));
+  }
+  addEventListener('pointerup',release);addEventListener('pointercancel',release);
+  vp.addEventListener('click',e=>{
+    if(moved){moved=false;return}
+    const c=e.target.closest('.fan-card');if(!c)return;
+    const i=+c.dataset.i;
+    if(i===idx)open(i);else go(i);
+  });
+  vp.addEventListener('wheel',e=>{
+    if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
+    e.preventDefault();target=clamp(target+e.deltaX/(W*.8),0,total-1);label();wake();
+    clearTimeout(wheelTimer);wheelTimer=setTimeout(()=>move(Math.round(target)),140);
+  },{passive:false});
 
   /* ====== PROJECT POP UP ====== */
   let cur=0;
@@ -291,7 +380,6 @@ CMS.start(function(C){
   addEventListener('scroll',act,{passive:true});act();
 
   observeReveal();
-  if(window.Motion)Motion.init();
 });
 </script>
 </body>

@@ -126,7 +126,7 @@ CMS.start(function(C){
   grid.innerHTML=works.map((w,i)=>`
     <button class="wcard rv" data-i="${i}" data-tags="${esc(tagsOf(w).join('|'))}" aria-label="Open ${esc(w.title)}">
       <div class="im"><img src="${esc(w.cover)}" alt="${esc(w.title)} — ${esc(w.tags)}" loading="lazy"><span class="view">View<br>project</span></div>
-      <div class="meta"><h3>${esc(w.title)}</h3><span class="mono">${esc(w.tags)}</span></div>
+      <div class="meta"><h3><span class="no mono">${pad(i+1)}</span>${esc(w.title)}</h3><span class="mono">${esc(w.tags)}</span></div>
     </button>`).join('');
 
   /* filters built from the tags in the data */
