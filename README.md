@@ -39,7 +39,6 @@ portfolio/
 ├── style.css            Styles
 ├── app.js               Shared interactions
 ├── preloader.js         Logo loading animation
-├── motion.js / motion.css  Scroll animations on Home
 ├── cms.js               Loads published content
 ├── content-default.js   Fallback content
 ├── config.js            Public connection settings
@@ -73,15 +72,13 @@ portfolio/
 - **Logo not showing?** Open the browser console. A failed load logs a `[preloader]` message with the path it tried. File names are case-sensitive on Vercel, so use `assets/logo.svg` in lowercase.
 - To change the logo, replace `assets/logo.svg`. Use a single-color shape made of paths, because text elements are not drawn.
 
-## Scroll animations (Home)
+## Animations
 
-`motion.js` and `motion.css` add the scroll effects, and `index.html` calls `Motion.init()` once the content is rendered.
+All pages use one scroll animation: elements fade in and rise slightly when they come into view (class `rv`, set up in `app.js` and `style.css`). Elements that appear together are delayed by 80 ms each. To change the style, edit the `.rv` rule in `style.css`.
 
-- **Scroll-triggered:** section titles rise word by word, the photo opens from the bottom, and stats, skill chips and service rows appear one after another.
-- **Scroll-driven:** the name in the hero slides apart, the intro text lights up word by word, the photo moves with a parallax effect, the marquee speeds up with scroll speed, and Selected works is a horizontal gallery that moves as you scroll down.
-- **Interactive:** buttons follow the cursor slightly (mouse only).
-- **Smooth scrolling:** mouse wheel scrolling glides (in `app.js`).
-- **Reduced motion:** all of this is skipped and Selected works becomes a normal swipeable row.
+- **Selected works (Home):** a fan of cards. Swipe, drag, use the arrows or the keyboard. The title, description and link below change with the active card. Card shape is set by `--fw` and `aspect-ratio` in the `.fan` rules in `style.css`.
+- **Project page:** two staggered columns of cards with number, title and category under each image.
+- **Reduced motion:** animations are skipped for visitors who turn on "reduce motion" on their device.
 
 ## Deployment
 
