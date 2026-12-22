@@ -151,7 +151,7 @@
 
 <footer class="connect" id="connect">
   <div class="conn-word" id="connWord"><span id="connText" aria-label="Connect">Connect!</span></div>
-  <div class="conn-links rv">
+  <div class="conn-links">
     <a class="conn-mail" href="mailto:luthfinabilramadhan@gmail.com">luthfinabilramadhan@gmail.com</a>
     <ul>
       <li><a href="https://www.behance.net/lthfinabill" target="_blank" rel="noopener">Behance</a></li>
@@ -237,7 +237,7 @@ CMS.start(function(C){
   $('#clients').hidden=!clients.length;
   $$('.logo-box img').forEach(im=>CMS.logoFallback(im,()=>im.parentElement.classList.add('noimg')));
 
-  /* ====== SELECTED WORKS: kipas kartu (geser, tarik, atau pakai panah) ====== */
+  /* ====== SELECTED WORKS: kipas kartu, berputar tanpa ujung (geser, tarik, atau pakai panah) ====== */
   const stage=$('#fanStage'),vp=$('#fanVp'),info=$('#fanInfo');
   stage.innerHTML=works.map((w,i)=>`
     <article class="fan-card" data-i="${i}" aria-label="${esc(w.title)}">
@@ -252,11 +252,14 @@ CMS.start(function(C){
   const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
   let pos=0,target=0,idx=-1,W=300,raf=0,last=0,drag=null,moved=false,wheelTimer=0,swapTimer=0;
 
+  /* putaran tanpa ujung: jarak tiap kartu ke posisi sekarang dibungkus ke rentang -total/2 .. total/2 */
+  const mod=(v,m)=>((v%m)+m)%m;
+  const wrap=v=>{const m=mod(v,total);return m>total/2?m-total:m};
   function draw(){
     cards.forEach((c,i)=>{
-      const o=i-pos,a=Math.abs(o);
+      const o=wrap(i-pos),a=Math.abs(o);
       c.style.transform=`translate3d(${(o*W*.8).toFixed(1)}px,${(Math.pow(Math.min(a,3),1.6)*W*.09).toFixed(1)}px,0) rotate(${(o*12).toFixed(2)}deg) scale(${(1-.05*Math.min(a,2)).toFixed(3)})`;
-      c.style.opacity=clamp(3-a,0,1).toFixed(2);
+      c.style.opacity=clamp(Math.min(3-a,(total/2-a)*2),0,1).toFixed(2);
       c.style.zIndex=100-Math.round(a*10);
       c.style.pointerEvents=a>2.6?'none':'auto';
     });
@@ -267,7 +270,7 @@ CMS.start(function(C){
     $('#fanLink').innerHTML=(last?'Browse projects':'View project')+' ↗';
   }
   function label(){
-    const n=clamp(Math.round(target),0,total-1);
+    const n=mod(Math.round(target),total);
     if(n===idx)return;
     const first=idx<0;idx=n;
     cards.forEach((c,i)=>c.classList.toggle('active',i===idx));
@@ -279,13 +282,13 @@ CMS.start(function(C){
     const dt=Math.min(.05,(now-last)/1000||.016);last=now;
     pos=calm?target:pos+(target-pos)*(1-Math.exp(-(drag&&drag.on?16:8)*dt));
     const done=Math.abs(target-pos)<.0006;
-    if(done)pos=target;
+    if(done){pos=target;const k=drag?0:Math.floor(target/total)*total;if(k){pos-=k;target-=k}}  /* jaga angka tetap kecil */
     draw();
     raf=done?0:requestAnimationFrame(frame);
   }
   function wake(){if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}}
-  function move(t){target=clamp(t,0,total-1);label();wake()}
-  function go(i){move(i)}
+  function move(t){target=t;label();wake()}
+  function go(i){const base=Math.round(target),d=mod(i-base,total);move(base+(d>total/2?d-total:d))}
   function open(i){if(i===total-1)location.href='project.html';else openProject(i)}
   function measure(){W=cards[0].offsetWidth||300;draw()}
 
@@ -311,7 +314,7 @@ CMS.start(function(C){
     if(!drag.on){if(Math.abs(dx)<=6)return;drag.on=moved=true;vp.classList.add('drag')}
     drag.trail.push([e.clientX,e.timeStamp]);
     while(drag.trail.length>2&&e.timeStamp-drag.trail[0][1]>100)drag.trail.shift();
-    target=clamp(drag.from-dx/(W*.8)*1.1,-.35,total-.65);label();wake();
+    target=drag.from-dx/(W*.8)*1.1;label();wake();
   });
   function release(e){
     if(!drag||e.pointerId!==drag.id)return;
@@ -333,7 +336,7 @@ CMS.start(function(C){
   });
   vp.addEventListener('wheel',e=>{
     if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
-    e.preventDefault();target=clamp(target+e.deltaX/(W*.8),0,total-1);label();wake();
+    e.preventDefault();target+=e.deltaX/(W*.8);label();wake();
     clearTimeout(wheelTimer);wheelTimer=setTimeout(()=>move(Math.round(target)),140);
   },{passive:false});
 
