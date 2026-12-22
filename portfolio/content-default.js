@@ -37,7 +37,7 @@ window.CMS_DEFAULT = {
     },
     "btn2Label": "View Journey",
     "aboutTitle": "About *me*",
-    "photo": "assets/personalphoto.png",
+    "photo": "assets/personalphoto.jpg",
     "photoTag": "@pesscreasy",
     "lead": "I’m a creative professional based in Bogor, Indonesia, with **7+ years of experience** in design and content creation.",
     "paragraphs": [
