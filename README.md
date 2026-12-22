@@ -39,6 +39,7 @@ portfolio/
 ├── style.css            Styles
 ├── app.js               Shared interactions
 ├── preloader.js         Logo loading animation
+├── motion.js / motion.css  Scroll animations on Home
 ├── cms.js               Loads published content
 ├── content-default.js   Fallback content
 ├── config.js            Public connection settings
@@ -71,6 +72,16 @@ portfolio/
 - **Skipped** when the device uses reduced motion, to respect accessibility settings.
 - **Logo not showing?** Open the browser console. A failed load logs a `[preloader]` message with the path it tried. File names are case-sensitive on Vercel, so use `assets/logo.svg` in lowercase.
 - To change the logo, replace `assets/logo.svg`. Use a single-color shape made of paths, because text elements are not drawn.
+
+## Scroll animations (Home)
+
+`motion.js` and `motion.css` add the scroll effects, and `index.html` calls `Motion.init()` once the content is rendered.
+
+- **Scroll-triggered:** section titles rise word by word, the photo opens from the bottom, and stats, skill chips and service rows appear one after another.
+- **Scroll-driven:** the name in the hero slides apart, the intro text lights up word by word, the photo moves with a parallax effect, the marquee speeds up with scroll speed, and Selected works is a horizontal gallery that moves as you scroll down.
+- **Interactive:** buttons follow the cursor slightly (mouse only).
+- **Smooth scrolling:** mouse wheel scrolling glides (in `app.js`).
+- **Reduced motion:** all of this is skipped and Selected works becomes a normal swipeable row.
 
 ## Deployment
 
