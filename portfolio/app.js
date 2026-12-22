@@ -16,21 +16,41 @@
   $$('#nav ul a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
 
   /* reveal */
-  /* satu gaya animasi untuk semua halaman: muncul naik saat terlihat (lihat .rv / .rvg di style.css).
-     Elemen yang muncul bersamaan diberi jeda 90 ms berurutan. */
-  const io=new IntersectionObserver(es=>{
-    let k=0;
-    es.forEach(e=>{
-      if(!e.isIntersecting)return;
-      const el=e.target;io.unobserve(el);
-      el.style.setProperty('--d',Math.min(k++,4)*90+'ms');
-      el.classList.add('in');
+  /* Scroll-driven animation (satu gaya untuk semua halaman):
+     muncul naik dan memudar masuk mengikuti posisi scroll. Scroll turun = muncul, scroll naik = kembali.
+     .rv = satu elemen, .rvg = grup (anak-anaknya menyusul satu per satu). */
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sd=[];let sdRaf=0;
+  const ease=t=>1-Math.pow(1-t,3);
+  function sdUpdate(){
+    sdRaf=0;
+    const vh=innerHeight;
+    sd.forEach(o=>{
+      const r=o.el.getBoundingClientRect();
+      if(!r.width&&!r.height)return;                    /* tersembunyi (mis. disaring) */
+      const top=r.top-o.ty;                             /* posisi tanpa efek */
+      if(top>vh+160&&o.p===0)return;                    /* jauh di bawah, belum perlu dihitung */
+      const p=ease(Math.min(1,Math.max(0,(vh*.97-top-o.i*16)/(vh*.28))));
+      if(p===o.p)return;
+      o.p=p;o.ty=(1-p)*48;
+      o.el.style.opacity=p.toFixed(3);
+      o.el.style.translate=p>=1?'':'0 '+o.ty.toFixed(1)+'px';
+      if(p>=1)o.ty=0;
     });
-  },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  }
+  function sdKick(){if(!sdRaf)sdRaf=requestAnimationFrame(sdUpdate)}
   window.observeReveal=(scope=document)=>{
-    $$('.rvg',scope).forEach(g=>{[...g.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,10)))});
-    $$('.rv,.rvg',scope).forEach(el=>{if(!el.classList.contains('in'))io.observe(el)});
+    if(calm)return;
+    root.classList.add('sd');
+    const add=(el,i)=>{if(el._sd)return;el._sd=1;sd.push({el,i,p:-1,ty:0})};
+    $$('.rv',scope).forEach(el=>add(el,0));
+    $$('.rvg',scope).forEach(g=>[...g.children].forEach((c,i)=>add(c,Math.min(i,10))));
+    sdKick();
   };
+  if(!calm){
+    addEventListener('scroll',sdKick,{passive:true});addEventListener('resize',sdKick);addEventListener('load',sdKick);
+    document.addEventListener('click',()=>setTimeout(sdKick,60));
+  }
   observeReveal();
 
   /* progress bar */
@@ -216,27 +236,6 @@
     glide((raf?target:scrollY)+e.deltaY*unit);
   },{passive:false});
 
-  /* snap di desktop: saat roda berhenti, tempel ke awal/akhir bagian terdekat (jika sudah dekat) */
-  let idle=0;
-  function snapPoints(){
-    const vh=innerHeight,pts=[];
-    document.querySelectorAll('[data-snap]').forEach(el=>{
-      const t=el.getBoundingClientRect().top+scrollY,h=el.offsetHeight;
-      pts.push(t);
-      if(h>vh*1.05)pts.push(t+h-vh);   /* bagian tinggi: akhirnya juga jadi titik snap */
-    });
-    return pts.map(p=>clamp(p));
-  }
-  function snapNow(){
-    if(document.body.classList.contains('lock'))return;
-    const cur=raf?target:scrollY,pts=snapPoints();
-    if(!pts.length)return;
-    let best=null,bd=1e9;
-    pts.forEach(p=>{const d=Math.abs(p-cur);if(d<bd){bd=d;best=p}});
-    if(best!==null&&bd>4&&bd<innerHeight*.45)glide(best);
-  }
-  addEventListener('wheel',()=>{clearTimeout(idle);idle=setTimeout(snapNow,170)},{passive:true});
-
   /* tombol keyboard, klik, dan sentuhan mengambil alih */
   addEventListener('keydown',stop);
   addEventListener('mousedown',stop);
@@ -255,45 +254,3 @@
   });
 })();
 
-
-/* Scroll snapping + parallax.
-   Snap: bagian besar halaman (hero, About, Services, Works, Clients, Connect) "menempel" ke atas layar.
-         HP memakai CSS scroll-snap; desktop memakai scroll halus di atas, lalu menempel saat roda berhenti.
-   Parallax: elemen tertentu bergerak dengan kecepatan berbeda dari halaman saat di-scroll.
-   Keduanya mati kalau pengunjung memilih "kurangi gerakan". */
-(function(){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const root=document.documentElement;
-  const $$=(s,r=document)=>[...r.querySelectorAll(s)];
-  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-
-  /* ---- bagian yang jadi titik snap ---- */
-  const snaps=$$('#home,#about,#services,#portfolio,#clients,.works-hero,.cv-hero,#connect');
-  snaps.forEach(el=>el.setAttribute('data-snap',''));
-  if(snaps.length)root.classList.add('snap');
-
-  /* ---- parallax ---- */
-  const top=[['.hero h1',.22],['.hero .badge-wrap',.4],['.hero-foot',.1],['.works-hero h1',.2],['.cv-hero h1',.2]];
-  const view=[['.sec-head h2',.09],['.sec-head .mono',-.07],['.fan-stage',.08],['.fan-info',-.05],['.wgrid .wcard:nth-child(even)',.07],['.conn-links',-.06]];
-  const imgs=[['.portrait img',.12],['.wcard .im img',.08]];
-  const items=[];
-  top.forEach(([s,k])=>$$(s).forEach(el=>items.push({el,k,mode:'top',ty:0})));
-  view.forEach(([s,k])=>$$(s).forEach(el=>items.push({el,k,mode:'view',ty:0})));
-  imgs.forEach(([s,k])=>$$(s).forEach(el=>{el.style.scale='1.16';items.push({el,k,mode:'img',ty:0})}));
-  let raf=0;
-  function update(){
-    raf=0;
-    const y=scrollY,vh=innerHeight;
-    items.forEach(it=>{
-      let ty=0;
-      if(it.mode==='top'){ty=Math.min(y,vh*1.2)*it.k;it.el.style.translate='0 '+ty.toFixed(1)+'px';return}
-      const r=(it.mode==='img'?it.el.parentElement:it.el).getBoundingClientRect();
-      if(r.bottom<-200||r.top>vh+200)return;
-      const off=(r.top+r.height/2-it.ty)-vh/2;           /* jarak dari tengah layar tanpa efek parallax */
-      if(it.mode==='view'){ty=off*it.k;it.ty=ty;it.el.style.translate='0 '+ty.toFixed(1)+'px'}
-      else{const p=clamp(off/vh,-1,1)*it.k*100;it.el.style.translate='0 '+p.toFixed(2)+'%'}
-    });
-  }
-  function kick(){if(!raf)raf=requestAnimationFrame(update)}
-  if(items.length){addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);addEventListener('load',kick);kick()}
-})();
