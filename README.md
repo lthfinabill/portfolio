@@ -76,8 +76,10 @@ portfolio/
 
 All pages use one scroll-triggered animation: elements fade in and rise when they come into view. Use class `rv` for a single element and `rvg` for a group whose children appear one after another (set up in `app.js` and `style.css`). Elements that appear together are delayed by 90 ms each. To change the style, edit the `.rv` rule in `style.css`.
 
-- **Selected works (Home):** a fan of cards. Swipe, drag, use the arrows or the keyboard. The title, description and link below change with the active card. Card shape is set by `--fw` and `aspect-ratio` in the `.fan` rules in `style.css`.
+- **Selected works (Home):** a fan of cards. Swipe, drag, use the arrows or the keyboard. The project title and link below change with the active card. Card shape is set by `--fw` and `aspect-ratio` in the `.fan` rules in `style.css`.
 - **Project page:** two staggered columns of cards with number, title and category under each image.
+- **Scroll snapping:** the main sections (hero, About, Services, Works, Clients, Connect) snap to the top of the screen. On phones this is CSS `scroll-snap`; on desktop `app.js` snaps when the mouse wheel stops. The list of sections is the `snaps` selector at the bottom of `app.js`.
+- **Parallax:** some elements (hero name and badge, section titles, the photo, the fan of cards, project images) move at a different speed than the page. Speeds are in the `top`, `view` and `imgs` lists at the bottom of `app.js`.
 - **Reduced motion:** animations are skipped for visitors who turn on "reduce motion" on their device.
 
 ## Deployment

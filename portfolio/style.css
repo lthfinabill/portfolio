@@ -455,3 +455,7 @@ em{font-style:normal}
 
 /* kartu kipas tidak boleh menutupi menu */
 .fan-vp{isolation:isolate;z-index:0}
+
+/* ---------- Scroll snapping (HP / layar sentuh: native; desktop: dibantu app.js) ---------- */
+[data-snap]{scroll-snap-align:start}
+@media(hover:none),(pointer:coarse){html.snap{scroll-snap-type:y mandatory}}

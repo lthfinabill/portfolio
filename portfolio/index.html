@@ -129,8 +129,6 @@
       <div class="fan-vp" id="fanVp" tabindex="0" aria-label="Selected works"><div class="fan-stage" id="fanStage"></div></div>
       <div class="fan-info" id="fanInfo" aria-live="polite">
         <h3 id="fanTitle"></h3>
-        <p id="fanDesc"></p>
-        <span class="mono" id="fanMeta"></span>
         <button class="fan-link" id="fanLink" type="button"></button>
         <div class="s-btns">
           <button class="icon-btn" id="fanPrev" aria-label="Previous project"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
@@ -265,9 +263,7 @@ CMS.start(function(C){
   }
   function fill(){
     const last=idx===total-1,w=works[idx];
-    $('#fanTitle').innerHTML=last?'All works.':`${esc(w.title)}.<sup>(${pad(works.length)})</sup>`;
-    $('#fanDesc').textContent=last?'Browse the full collection of projects.':(w.desc||'');
-    $('#fanMeta').textContent=last?'All':`${pad(idx+1)} / ${pad(works.length)} — ${w.tags}`;
+    $('#fanTitle').textContent=last?'All works.':w.title+'.';
     $('#fanLink').innerHTML=(last?'Browse projects':'View project')+' ↗';
   }
   function label(){
