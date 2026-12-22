@@ -74,7 +74,7 @@ portfolio/
 
 ## Animations
 
-All pages use one scroll animation: elements fade in and rise slightly when they come into view (class `rv`, set up in `app.js` and `style.css`). Elements that appear together are delayed by 80 ms each. To change the style, edit the `.rv` rule in `style.css`.
+All pages use one scroll-triggered animation: elements fade in and rise when they come into view. Use class `rv` for a single element and `rvg` for a group whose children appear one after another (set up in `app.js` and `style.css`). Elements that appear together are delayed by 90 ms each. To change the style, edit the `.rv` rule in `style.css`.
 
 - **Selected works (Home):** a fan of cards. Swipe, drag, use the arrows or the keyboard. The title, description and link below change with the active card. Card shape is set by `--fw` and `aspect-ratio` in the `.fan` rules in `style.css`.
 - **Project page:** two staggered columns of cards with number, title and category under each image.
