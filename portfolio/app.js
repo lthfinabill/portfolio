@@ -16,18 +16,21 @@
   $$('#nav ul a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
 
   /* reveal */
-  /* satu gaya animasi untuk semua halaman: muncul naik pelan. Elemen yang muncul bersamaan diberi jeda 80 ms berurutan. */
+  /* satu gaya animasi untuk semua halaman: muncul naik saat terlihat (lihat .rv / .rvg di style.css).
+     Elemen yang muncul bersamaan diberi jeda 90 ms berurutan. */
   const io=new IntersectionObserver(es=>{
     let k=0;
     es.forEach(e=>{
       if(!e.isIntersecting)return;
       const el=e.target;io.unobserve(el);
-      el.style.transitionDelay=Math.min(k++,5)*80+'ms';
+      el.style.setProperty('--d',Math.min(k++,4)*90+'ms');
       el.classList.add('in');
-      setTimeout(()=>{el.style.transitionDelay=''},1400);
     });
-  },{threshold:.1,rootMargin:'0px 0px -5% 0px'});
-  window.observeReveal=(scope=document)=>$$('.rv',scope).forEach(el=>io.observe(el));
+  },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  window.observeReveal=(scope=document)=>{
+    $$('.rvg',scope).forEach(g=>{[...g.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,10)))});
+    $$('.rv,.rvg',scope).forEach(el=>{if(!el.classList.contains('in'))io.observe(el)});
+  };
   observeReveal();
 
   /* progress bar */

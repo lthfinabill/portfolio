@@ -246,8 +246,13 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:160;op
 .fnote{font-size:.84rem;color:var(--muted)}
 
 /* ---------- reveal / cursor / toast ---------- */
-.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
+/* Satu gaya animasi scroll untuk semua halaman: muncul sambil naik (dipicu saat elemen terlihat).
+   .rv = satu elemen, .rvg = grup (anak-anaknya muncul berurutan). Jeda diatur lewat --d / --i. */
+.rv,.rvg>*{opacity:0}
+.rv.in,.rvg.in>*{opacity:1;animation:fadeup .95s cubic-bezier(.2,.8,.2,1) backwards}
+.rv.in{animation-delay:var(--d,0ms)}
+.rvg.in>*{animation-delay:calc(var(--i,0) * 90ms)}
+@keyframes fadeup{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:none}}
 .cur{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:180;transform:translate(-100px,-100px);transition:width .25s,height .25s,margin .25s,opacity .25s;opacity:0}
 .cur.big{width:56px;height:56px;margin:-22px 0 0 -22px;opacity:.28}
 @media(hover:none),(pointer:coarse){.cur{display:none}}
@@ -304,7 +309,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:160;op
 @media print{
   .bookmark-wrap,.nav,.cur,.progress,.toast,.acts,body::after,.foot-hide{display:none!important}
   body{background:#fff;color:#000}
-  .rv{opacity:1!important;transform:none!important}
+  .rv,.rvg>*{opacity:1!important;transform:none!important;animation:none!important}
   .cv-hero{padding-top:0}
   .cv-side{position:static}
   .cv-grid{grid-template-columns:.8fr 1.6fr}
@@ -313,7 +318,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:160;op
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .rv{opacity:1;transform:none}
+  .rv,.rvg>*{opacity:1;transform:none}
   .hero h1 .line>span{transform:none}
 }
 
@@ -447,3 +452,6 @@ em{font-style:normal}
 .wcard .meta{flex-direction:column;gap:6px;align-items:flex-start;padding-top:12px}
 .wcard h3{display:flex;gap:10px;align-items:baseline;font-size:clamp(1.15rem,2.4vw,1.8rem)}
 .wcard h3 .no{font-family:var(--sans);font-size:.72rem;color:var(--muted);letter-spacing:.08em}
+
+/* kartu kipas tidak boleh menutupi menu */
+.fan-vp{isolation:isolate;z-index:0}

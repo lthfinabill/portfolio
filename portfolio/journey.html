@@ -123,7 +123,7 @@ CMS.start(function(C){
   const esc=CMS.esc, J=C.journey, pad=n=>String(n).padStart(2,'0');
   const ext=u=>/^https?:/i.test(u)?' target="_blank" rel="noopener"':'';
 
-  const item=e=>`<div class="tl-item${e.ph?' ph':''}">
+  const item=e=>`<div class="tl-item rv${e.ph?' ph':''}">
       <div class="tl-logo"><img data-base="${esc(e.logo)}" alt="${esc(e.org)} logo" loading="lazy"><span class="mono-l">${esc(String(e.org||'').charAt(0))}</span></div>
       <div class="tl-body">
         <span class="per mono">${esc(e.period)}${e.ph?'<span class="ph-tag">Placeholder</span>':''}</span>
