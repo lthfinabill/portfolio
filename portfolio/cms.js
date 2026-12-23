@@ -109,37 +109,10 @@
   }
 
   /* ---------- bahasa (ID / EN) ---------- */
-  const UI = {
-    en: {
-      'nav.home':'Home','nav.project':'Project','nav.journey':'Journey','nav.connect':'Connect!',
-      'aria.theme':'Toggle dark mode','aria.menu':'Menu','aria.home':'Back to home','aria.close':'Close',
-      'aria.details':'Project details','aria.clients':'Client logos','aria.filter':'Filter projects',
-      'aria.prev':'Previous','aria.next':'Next','aria.prevProject':'Previous project','aria.nextProject':'Next project',
-      'aria.works':'Selected works','aria.connect':'Connect','aria.lang':'Switch language',
-      'swipe':'( 03 ) — Swipe or use arrows','browse':'Browse projects','all':'All','allWorks':'All works.',
-      'view':'View project','seeAll':'See all my works','seeAllHtml':'See all<br>my works','highlights':'That’s the highlights',
-      'open':'Open {t}','contact':'Contact','tools':'Tools & Skills','expertise':'Expertise','profile':'Profile',
-      'e404':'Error 404','nf1':'Page <em>not found</em>',
-      'nf2':'Looks like this page wandered off the artboard. It may have been moved, removed, or never existed.',
-      'nfHome':'Back to home','nfWorks':'See my works','nfTitle':'404 — Page not found | Luthfi Nabil Ramadhan'
-    },
-    id: {
-      'nav.home':'Beranda','nav.project':'Proyek','nav.journey':'Perjalanan','nav.connect':'Hubungi!',
-      'aria.theme':'Ganti mode gelap','aria.menu':'Menu','aria.home':'Kembali ke beranda','aria.close':'Tutup',
-      'aria.details':'Detail proyek','aria.clients':'Logo klien','aria.filter':'Filter proyek',
-      'aria.prev':'Sebelumnya','aria.next':'Berikutnya','aria.prevProject':'Proyek sebelumnya','aria.nextProject':'Proyek berikutnya',
-      'aria.works':'Karya pilihan','aria.connect':'Hubungi','aria.lang':'Ganti bahasa',
-      'swipe':'( 03 ) — Geser atau pakai panah','browse':'Jelajahi proyek','all':'Semua','allWorks':'Semua karya.',
-      'view':'Lihat proyek','seeAll':'Lihat semua karya','seeAllHtml':'Lihat semua<br>karya saya','highlights':'Itulah sorotannya',
-      'open':'Buka {t}','contact':'Kontak','tools':'Alat & Keahlian','expertise':'Keahlian utama','profile':'Profil',
-      'e404':'Galat 404','nf1':'Halaman <em>tidak ditemukan</em>',
-      'nf2':'Sepertinya halaman ini tersesat dari artboard. Mungkin sudah dipindahkan, dihapus, atau memang belum pernah ada.',
-      'nfHome':'Kembali ke beranda','nfWorks':'Lihat karya saya','nfTitle':'404 — Halaman tidak ditemukan | Luthfi Nabil Ramadhan'
-    }
-  };
+  let UI = DEF.ui || { en: {}, id: {} };
   let lang = 'en';
   const t = (k, v) => {
-    let s = (UI[lang] && UI[lang][k]) || UI.en[k] || k;
+    let s = (UI[lang] && UI[lang][k]) || (UI.en && UI.en[k]) || k;
     if (v) Object.keys(v).forEach(n => s = s.replace('{' + n + '}', v[n]));
     return s;
   };
@@ -180,10 +153,10 @@
     if (!theme || document.getElementById('lang')) return;
     const b = document.createElement('button');
     b.className = 'icon-btn'; b.id = 'lang'; b.type = 'button';
-    b.textContent = lang === 'id' ? 'EN' : 'ID';
+    b.textContent = lang.toUpperCase();   // menampilkan bahasa yang sedang dipakai
     b.style.cssText = 'font:600 12px/1 inherit;letter-spacing:.04em';
     b.setAttribute('aria-label', t('aria.lang'));
-    b.title = lang === 'id' ? 'English' : 'Bahasa Indonesia';
+    b.title = lang === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia';
     b.onclick = () => setLang(lang === 'id' ? 'en' : 'id');
     theme.parentNode.insertBefore(b, theme);
   }
@@ -249,6 +222,7 @@
   function start(render){
     ready.then(C0 => {
       lang = pickLang(C0);
+      if (C0.ui) UI = C0.ui;
       const C = lang === 'id' ? overlay(C0, C0.id) : C0;
       applyUi(); langButton();
       apply(C);

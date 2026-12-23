@@ -53,10 +53,10 @@ portfolio/
 ## SEO and languages
 
 - **Two languages (EN / ID).** A round `ID` / `EN` button next to the dark-mode toggle switches the whole site. The choice is remembered; the first visit follows `SEO → Bahasa awal pengunjung` (default: the visitor's browser language). A link ending in `?lang=id` opens the Indonesian version directly.
-- **Translations live in the admin panel.** In any content tab, choose `Indonesia` under "Bahasa yang diedit" and type the translation. An empty field falls back to English. Names, project titles, categories, organisations and client names are intentionally not translated. Lists (services, experience, ...) are matched to the English list by position, so re-check the translation after adding, removing or reordering English items.
-- **Fixed interface words** (menu, buttons, aria labels, the 404 page) are in the `UI` dictionary at the top of `cms.js`.
+- **Translations live in the admin panel.** In any content tab, choose `Indonesia` under "Bahasa yang diedit" and type the translation. An empty field falls back to English. Names, project titles, categories, organisations and client names are intentionally not translated. Lists (services, experience, ...) are matched to the English list by position; adding, deleting or moving an item in the English list moves its translation along automatically.
+- **Fixed interface words** (menu, buttons, aria labels, the 404 page) are editable in the admin tab "Teks tetap" (English and Indonesian columns). Defaults live in `content-default.js` under `ui`.
 - **SEO tab in the admin.** Per-page title and description (with character counters and a Google preview), keywords, share image, Search Console verification code, `noindex`, and the profile data used for Google's structured data. Page titles, descriptions, canonical, `hreflang`, Open Graph / Twitter tags and JSON-LD are updated by `cms.js` on every page load.
-- **Limitation:** Google runs JavaScript and sees the edited values, but WhatsApp / Facebook / X link previews read only the static HTML. To change those, edit the `<meta>` tags in the `.html` files.
+- **Link previews (WhatsApp, Facebook, X, LinkedIn, Telegram, ...)** also follow the admin values: `vercel.json` sends only those crawlers to `api/og.js`, which fills the `<meta>` tags from the database. Normal visitors still get the static files. Previews are cached by the platforms and by Vercel for a few minutes, and WhatsApp may keep an old preview for days; use the Facebook Sharing Debugger to refresh. Optional env vars `SUPABASE_URL` / `SUPABASE_KEY` override the values read from `config.js`.
 - Switching language reloads the page without replaying the loading animation.
 
 ## Loading animation
