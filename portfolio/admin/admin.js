@@ -273,7 +273,7 @@ const journeyItem = [
 const BLOCK_TYPES = [['text', 'Teks (judul + paragraf)'], ['full', '1 foto lebar penuh'], ['two', '2 foto sejajar'], ['three', '3 foto sejajar'], ['big-left', 'Foto besar di kiri + kecil di kanan'], ['big-right', 'Foto kecil di kiri + besar di kanan']];
 const caseFields = [
   f('slug', 'Alamat halaman', 'text', { hint: 'Contoh: bubble → /work/bubble. Kosong = dibuat dari judul.', notr: true }),
-  f('case.enabled', 'Aktifkan halaman studi kasus (klik project membuka halaman sendiri, bukan pop-up)', 'bool'),
+  f('case.enabled', 'Aktifkan halaman studi kasus (hanya di halaman Project; Beranda dan Journey tetap pop-up)', 'bool'),
   f('case.hero', 'Gambar utama di atas (kosong = foto sampul)', 'image'),
   f('case.intro', 'Pengantar singkat di bawah judul', 'textarea', { hint: 'Pisahkan paragraf dengan satu baris kosong.' }),
   f('case.blocks', 'Isi halaman: teks dan foto, urut dari atas', 'sublist', { add: 'Tambah blok', itemLabel: 'Blok',

@@ -289,7 +289,7 @@ CMS.start(function(C){
   function wake(){if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}}
   function move(t){target=t;label();wake()}
   function go(i){const base=Math.round(target),d=mod(i-base,total);move(base+(d>total/2?d-total:d))}
-  function open(i){if(i===total-1)location.href='project.html';else{const u=CMS.caseUrl(works[i]);if(u)location.href=u;else openProject(i)}}
+  function open(i){if(i===total-1)location.href='project.html';else openProject(i)}
   function measure(){W=cards[0].offsetWidth||300;draw()}
 
   $('#fanPrev').onclick=()=>move(Math.round(target)-1);

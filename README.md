@@ -52,7 +52,7 @@ portfolio/
 
 ## Project case study pages
 
-Every project can have its own page at `/work/<slug>` (template: `case.html`). In the admin, open a project (tab Project) and turn on "Aktifkan halaman studi kasus". Clicking that project on Home, Project and Journey then opens the page instead of the pop-up; projects without it keep the pop-up.
+Every project can have its own page at `/work/<slug>` (template: `case.html`). In the admin, open a project (tab Project) and turn on "Aktifkan halaman studi kasus". Clicking that project on the Project page then opens its page instead of the pop-up. Selected works on Home and the Journey list always keep the pop-up; projects without a case study keep the pop-up everywhere.
 
 - **Fixed layout, free photo arrangement.** Title, intro, text blocks and the details list at the bottom look the same for every project. You choose the photo arrangement per block: 1 full-width photo, 2 or 3 side by side, or one big + one small (either side).
 - **Details list** (The work, Design notes, Client, Scope, ...) is free: add as many label + text rows as you need.
