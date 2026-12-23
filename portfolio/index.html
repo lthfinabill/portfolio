@@ -45,19 +45,19 @@
 <div class="cur" id="cur"></div>
 
 <!-- bookmark logo -->
-<div class="bookmark-wrap"><a class="bookmark" href="/" aria-label="Home"><img data-cms-src="site.logo" src="assets/logobook.png" alt="Luthfi Nabil Ramadhan logo" onerror="this.onerror=null;this.src='assets/favicon.png'"></a></div>
+<div class="bookmark-wrap"><a class="bookmark" href="/" aria-label="Home" data-i18n-aria="nav.home"><img data-cms-src="site.logo" src="assets/logobook.png" alt="Luthfi Nabil Ramadhan logo" onerror="this.onerror=null;this.src='assets/favicon.png'"></a></div>
 
 <header class="nav" id="nav">
   <ul>
-    <li><a href="#home" class="active">Home</a></li>
-    <li><a href="project.html">Project</a></li>
-    <li><a href="journey.html">Journey</a></li>
-    <li><a href="#connect">Connect!</a></li>
+    <li><a href="#home" class="active" data-i18n="nav.home">Home</a></li>
+    <li><a href="project.html" data-i18n="nav.project">Project</a></li>
+    <li><a href="journey.html" data-i18n="nav.journey">Journey</a></li>
+    <li><a href="#connect" data-i18n="nav.connect">Connect!</a></li>
   </ul>
-  <button class="icon-btn" id="theme" aria-label="Toggle dark mode">
+  <button class="icon-btn" id="theme" aria-label="Toggle dark mode" data-i18n-aria="aria.theme">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
   </button>
-  <button class="icon-btn burger" id="burger" aria-label="Menu">
+  <button class="icon-btn burger" id="burger" aria-label="Menu" data-i18n-aria="aria.menu">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
   </button>
 </header>
@@ -124,15 +124,15 @@
 <!-- PORTFOLIO / KIPAS -->
 <section class="work" id="portfolio">
   <div class="wrap">
-    <div class="sec-head rv"><h2 data-cms="home.worksTitle">Selected <em>works</em></h2><span class="mono">( 03 ) — Swipe or use arrows</span></div>
+    <div class="sec-head rv"><h2 data-cms="home.worksTitle">Selected <em>works</em></h2><span class="mono" data-i18n="swipe">( 03 ) — Swipe or use arrows</span></div>
     <div class="fan rv" id="fan">
-      <div class="fan-vp" id="fanVp" tabindex="0" aria-label="Selected works"><div class="fan-stage" id="fanStage"></div></div>
+      <div class="fan-vp" id="fanVp" tabindex="0" aria-label="Selected works" data-i18n-aria="aria.works"><div class="fan-stage" id="fanStage"></div></div>
       <div class="fan-info" id="fanInfo" aria-live="polite">
         <h3 id="fanTitle"></h3>
         <button class="fan-link" id="fanLink" type="button"></button>
         <div class="s-btns">
-          <button class="icon-btn" id="fanPrev" aria-label="Previous project"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-          <button class="icon-btn" id="fanNext" aria-label="Next project"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="icon-btn" id="fanPrev" aria-label="Previous project" data-i18n-aria="aria.prevProject"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button class="icon-btn" id="fanNext" aria-label="Next project" data-i18n-aria="aria.nextProject"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
       </div>
     </div>
@@ -144,7 +144,7 @@
 <!-- CLIENTS -->
 <section class="clients" id="clients">
   <div class="wrap"><div class="sec-head rv"><h2 data-cms="home.clientsTitle">Trusted <em>by</em></h2><span class="mono">( 04 ) — <span data-cms="home.clientsNote">Clients &amp; brands I’ve worked with</span></span></div></div>
-  <div class="cl-mask" aria-label="Client logos"><div class="cl-track" id="cl"></div></div>
+  <div class="cl-mask" aria-label="Client logos" data-i18n-aria="aria.clients"><div class="cl-track" id="cl"></div></div>
 </section>
 
 </main>
@@ -165,10 +165,10 @@
 
 
 <!-- POP UP: project -->
-<div class="modal" id="projModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project details">
+<div class="modal" id="projModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project details" data-i18n-aria="aria.details">
   <div class="scrim" data-close></div>
   <div class="panel">
-    <button class="x" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="x" data-close aria-label="Close" data-i18n-aria="aria.close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <div class="pj">
       <div class="pj-img"><img id="pjImg" src="" alt=""></div>
       <div class="pj-info">
@@ -179,10 +179,10 @@
         <a class="btn" id="pjLink" href="#" target="_blank" rel="noopener"><span data-cms="projectPage.buttonLabel">View on Behance</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         <div class="pj-nav">
-          <span class="mono" style="color:var(--muted)">Browse projects</span>
+          <span class="mono" style="color:var(--muted)" data-i18n="browse">Browse projects</span>
           <div class="s-btns">
-            <button class="icon-btn" id="pjPrev" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-            <button class="icon-btn" id="pjNext" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <button class="icon-btn" id="pjPrev" aria-label="Previous" data-i18n-aria="aria.prev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+            <button class="icon-btn" id="pjNext" aria-label="Next" data-i18n-aria="aria.next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           </div>
         </div>
       </div>
@@ -244,8 +244,8 @@ CMS.start(function(C){
       <img src="${esc(w.cover)}" alt="${esc(w.title)} — ${esc(w.tags)}" draggable="false" decoding="async"${i<3?'':' loading="lazy"'}>
       <span class="fan-num" aria-hidden="true">${pad(i+1)}</span>
     </article>`).join('')+`
-    <article class="fan-card cta" data-i="${works.length}" data-cta="1" aria-label="See all my works">
-      <div><span class="mono">That’s the highlights</span><h4>See all<br>my works</h4></div>
+    <article class="fan-card cta" data-i="${works.length}" data-cta="1" aria-label="${CMS.t('seeAll')}">
+      <div><span class="mono">${CMS.t('highlights')}</span><h4>${CMS.t('seeAllHtml')}</h4></div>
     </article>`;
   const cards=$$('.fan-card',stage),total=cards.length;
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -266,8 +266,8 @@ CMS.start(function(C){
   }
   function fill(){
     const last=idx===total-1,w=works[idx];
-    $('#fanTitle').textContent=last?'All works.':w.title+'.';
-    $('#fanLink').innerHTML=(last?'Browse projects':'View project')+' ↗';
+    $('#fanTitle').textContent=last?CMS.t('allWorks'):w.title+'.';
+    $('#fanLink').innerHTML=(last?CMS.t('browse'):CMS.t('view'))+' ↗';
   }
   function label(){
     const n=mod(Math.round(target),total);
