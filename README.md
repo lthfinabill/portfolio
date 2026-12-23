@@ -78,7 +78,7 @@ Scrolling uses two things only:
 
 - **Smooth scrolling:** on desktop the mouse wheel glides and slows down (`app.js`; the `HALUS` value sets how long it glides). On phones the browser's own scrolling is used.
 - **Scroll-driven animation:** elements fade in as they move into the screen, tied to the scroll position (scroll down shows them, scroll up hides them again). Each kind of element has its own motion, and every element of that kind moves the same way on all pages:
-  - titles slide in from the left, small labels from the right
+  - section titles and their numbers have no scroll effect
   - paragraphs rise gently
   - photos and cards grow while rising
   - service rows, stats and timeline items rise further
@@ -89,6 +89,10 @@ Scrolling uses two things only:
 
 Other details:
 
+- **Pinned scroll and scrubbing:**
+  - The top of every page (Home hero, Project and Journey headers) stays pinned while the rest of the page slides over it; it shrinks and fades as it gets covered.
+  - Home: the opening sentence of About stays pinned on screen and its words light up one by one as you scroll, like typing. The paragraphs below light up the same way without pinning.
+  - Journey: the timeline line fills as you scroll.
 - **Selected works (Home):** a fan of cards. Swipe, drag, use the arrows or the keyboard. The project title and link below change with the active card. Card shape is set by `--fw` and `aspect-ratio` in the `.fan` rules in `style.css`.
 - **Project page:** two staggered columns of cards with number, title and category under each image.
 - **Reduced motion:** all of this is skipped for visitors who turn on "reduce motion" on their device.

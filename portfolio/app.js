@@ -20,12 +20,89 @@
      muncul naik dan memudar masuk mengikuti posisi scroll. Scroll turun = muncul, scroll naik = kembali.
      .rv = satu elemen, .rvg = grup (anak-anaknya menyusul satu per satu). */
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ---------- Pinned scroll + scrubbing ----------
+     1) Bagian atas tiap halaman (hero / judul halaman) menempel, lalu tertutup konten yang naik dari bawah;
+        saat tertutup ia mengecil dan memudar mengikuti scroll.
+     2) Home: kalimat pembuka About menempel di layar, katanya menyala satu per satu mengikuti scroll
+        (seperti mengetik). Paragraf di bawahnya menyala dengan cara yang sama tanpa menempel.
+     3) Journey: garis timeline terisi mengikuti scroll. */
+  const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+  let curtain=null,lead=null,pw=null,leadWords=[],subs=[];
+  function splitWords(el){
+    const out=[];
+    (function walk(n){
+      [...n.childNodes].forEach(c=>{
+        if(c.nodeType===3){
+          const f=document.createDocumentFragment();
+          c.nodeValue.split(/(\s+)/).forEach(p=>{
+            if(!p)return;
+            if(/^\s+$/.test(p))f.appendChild(document.createTextNode(' '));
+            else{const s=document.createElement('span');s.className='sw';s.textContent=p;out.push(s);f.appendChild(s)}
+          });
+          c.parentNode.replaceChild(f,c);
+        }else if(c.nodeType===1&&!/^(script|style|svg)$/i.test(c.nodeName))walk(c);
+      });
+    })(el);
+    return out;
+  }
+  function pinLayout(){
+    const vh=innerHeight;
+    if(curtain)curtain.style.top=Math.min(0,vh-curtain.offsetHeight)+'px';   /* bagian yang lebih tinggi dari layar menempel di dasarnya */
+    if(lead&&pw){
+      const h=lead.offsetHeight;
+      pw.style.height=(h+vh)+'px';
+      lead.style.position='sticky';
+      lead.style.top=Math.max(96,(vh-h)/2)+'px';
+    }
+  }
+  function pinSetup(){
+    if(calm)return;
+    root.classList.add('pin');
+    if(!curtain){
+      curtain=$('main > .hero, main > .works-hero, main > .cv-hero');
+      if(curtain){
+        const cover=document.createElement('div');cover.className='cover';
+        curtain.after(cover);
+        let n=cover.nextSibling;
+        while(n){const m=n.nextSibling;cover.appendChild(n);n=m}
+        curtain.classList.add('curtain');
+      }
+    }
+    const l=$('.about-text .lead');
+    if(l){
+      lead=l;
+      if(!pw||!pw.contains(l)){pw=document.createElement('div');pw.className='pin-wrap';l.before(pw);pw.appendChild(l)}
+      if(!l.querySelector('.sw'))leadWords=splitWords(l);
+    }
+    subs=$$('.about-text .sub').map(el=>({el,words:el.querySelector('.sw')?$$('.sw',el):splitWords(el)}));
+    pinLayout();
+  }
+  function setOn(words,p){
+    const n=Math.round(p*words.length);
+    for(let i=0;i<words.length;i++){const on=i<n;if(words[i]._on!==on){words[i]._on=on;words[i].classList.toggle('on',on)}}
+  }
+  function pinUpdate(){
+    if(!root.classList.contains('pin'))return;
+    const y=scrollY,vh=innerHeight;
+    if(curtain){
+      const h=curtain.offsetHeight,start=Math.max(0,h-vh);
+      curtain.style.setProperty('--cp',cl((y-start)/(Math.min(vh,h)*.9),0,1).toFixed(3));
+    }
+    if(lead&&pw&&leadWords.length){
+      const top=parseFloat(lead.style.top)||0,r=pw.getBoundingClientRect();
+      setOn(leadWords,cl((top+vh*.25-r.top)/(vh*1.1),0,1));
+    }
+    subs.forEach(s=>{const r=s.el.getBoundingClientRect();setOn(s.words,cl((vh*.88-r.top)/(vh*.4+r.height*.55),0,1))});
+    $$('.tl').forEach(t=>{const r=t.getBoundingClientRect();t.style.setProperty('--tp',cl((vh*.65-r.top)/r.height,0,1).toFixed(3))});
+  }
+  addEventListener('resize',()=>{pinLayout();pinUpdate()});
+  addEventListener('load',()=>{pinLayout();pinUpdate()});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{pinLayout();pinUpdate()});
+
   const sd=[];let sdRaf=0;
   const ease=t=>1-Math.pow(1-t,3);
   /* satu model gerak per jenis elemen (x, y = jarak awal dalam px, s = skala awal) */
   const TYPES={
-    title :{x:-80,y:0, s:1  },   /* judul: masuk dari kiri */
-    label :{x:50, y:0, s:1  },   /* label kecil: masuk dari kanan */
     text  :{x:0,  y:36,s:1  },   /* paragraf: naik pelan */
     media :{x:0,  y:28,s:.88},   /* foto/kartu: membesar sambil naik */
     item  :{x:0,  y:64,s:.97},   /* baris layanan, statistik, timeline: naik lebih jauh */
@@ -48,6 +125,7 @@
       if(p>=1){o.el.style.translate='';o.el.style.scale='';o.ty=0;o.sc=1}
       else{o.el.style.translate=(t.x*k).toFixed(1)+'px '+o.ty.toFixed(1)+'px';o.el.style.scale=o.sc.toFixed(3)}
     });
+    pinUpdate();
   }
   function sdKick(){if(!sdRaf)sdRaf=requestAnimationFrame(sdUpdate)}
   window.observeReveal=(scope=document)=>{
@@ -56,13 +134,15 @@
     const add=(el,i,type)=>{if(!el||el._sd)return;el._sd=1;el.style.opacity='0';sd.push({el,i,t:TYPES[type],p:-1,ty:0,sc:1})};
     $$('.rv',scope).forEach(el=>{
       if(el.matches('.marquee,.cl-mask'))return;        /* teks/logo yang berjalan tidak diberi efek scroll */
-      if(el.matches('.sec-head')){add(el.querySelector('h2'),0,'title');add(el.querySelector('.mono'),1,'label');el.classList.remove('rv');return}
+      if(el.matches('.sec-head')){el.classList.remove('rv');return}   /* judul & nomor judul: tanpa efek scroll */
+      if(el.matches('.lead,.about-text .sub')){el.classList.remove('rv');return} /* diatur oleh efek teks di bawah */
       const type=el.matches('.portrait,.wcard,.fan')?'media'
         :el.matches('.svc,.tl-item')?'item'
         :el.matches('.more,.about-cta')?'pop':'text';
       add(el,0,type);
     });
     $$('.rvg',scope).forEach(g=>[...g.children].forEach((c,i)=>add(c,Math.min(i,10),g.matches('.skills')?'pop':'item')));
+    pinSetup();
     sdKick();
   };
   if(!calm){
