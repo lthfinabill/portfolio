@@ -34,6 +34,8 @@
   // =====================================================
 
   var doc = document, root = doc.documentElement;
+  // setelah ganti bahasa (halaman dimuat ulang) animasi tidak diputar lagi
+  try { if (sessionStorage.getItem('pl_skip')) { sessionStorage.removeItem('pl_skip'); return; } } catch (x) {}
   var force = /[?&]preloader=1(&|$)/.test(location.search);   // uji: buka halaman dengan ?preloader=1
 
   // tampil hanya saat dikunjungi atau di-refresh (bukan saat pindah halaman lewat menu web)

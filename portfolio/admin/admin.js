@@ -11,7 +11,7 @@ const $ = s => document.querySelector(s);
 const clone = o => JSON.parse(JSON.stringify(o));
 const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
 
-let session = null, data = null, saved = '', loadedAt = null, tab = 'projects';
+let session = null, data = null, saved = '', loadedAt = null, tab = 'projects', editLang = 'en';
 const openItems = new WeakSet();
 
 /* ================= helper DOM ================= */
@@ -266,7 +266,7 @@ const f = (key, label, type = 'text', extra = {}) => Object.assign({ key, label,
 const STAR = 'Apit kata dengan *bintang* untuk memberi warna aksen.';
 const LINK = [f('label', 'Teks'), f('url', 'Tautan (URL)', 'url')];
 const journeyItem = [
-  f('period', 'Periode', 'text', { hint: 'Contoh: Jan 2026 – Present' }), f('role', 'Posisi / jurusan'), f('org', 'Organisasi / kampus'),
+  f('period', 'Periode', 'text', { hint: 'Contoh: Jan 2026 – Present' }), f('role', 'Posisi / jurusan'), f('org', 'Organisasi / kampus', 'text', { notr: true }),
   f('logo', 'Logo', 'image'), f('points', 'Poin keterangan (opsional)', 'lines', { hint: 'Satu poin per baris.' }),
   f('ph', 'Tandai sebagai placeholder (bingkai putus-putus)', 'bool')
 ];
@@ -277,7 +277,7 @@ const TABS = [
     { title: 'Project portofolio', list: 'projects', add: 'Tambah project', top: true, titleKey: 'title', thumb: 'cover',
       hint: 'Urutan di sini = urutan di website.',
       make: () => ({ title: 'Project baru', tags: 'Branding, Logo Design', cover: '', gif: '', link: '', desc: '', showProject: true, showHome: false, showJourney: false }),
-      fields: [f('title', 'Judul'), f('tags', 'Kategori', 'text', { hint: 'Pisahkan dengan koma. Dipakai untuk tombol filter.' }),
+      fields: [f('title', 'Judul', 'text', { notr: true }), f('tags', 'Kategori', 'text', { hint: 'Pisahkan dengan koma. Dipakai untuk tombol filter.', notr: true }),
         f('cover', 'Foto sampul', 'image'), f('gif', 'GIF saat kursor di atas (opsional)', 'image'),
         f('link', 'Tautan detail (Behance, dll.)', 'url'), f('desc', 'Deskripsi di pop-up', 'textarea'),
         f('showProject', 'Tampilkan di halaman Project', 'bool'), f('showHome', 'Tampilkan di slider Beranda', 'bool'), f('showJourney', 'Tampilkan di halaman Journey', 'bool')] },
@@ -287,33 +287,57 @@ const TABS = [
   { id: 'journey', label: 'Journey', groups: [
     { title: 'Pengalaman kerja', list: 'journey.experience', add: 'Tambah pengalaman', top: true, titleKey: 'role', subKey: 'org', thumb: 'logo', make: newJourney, fields: journeyItem },
     { title: 'Pendidikan & pelatihan', list: 'journey.education', add: 'Tambah pendidikan', top: true, titleKey: 'role', subKey: 'org', thumb: 'logo', make: newJourney, fields: journeyItem },
-    { title: 'Profil, skill, dan CV', fields: [f('journey.profile', 'Profil', 'paragraphs'), f('journey.skills', 'Tools & Skills', 'lines'), f('journey.expertise', 'Expertise', 'lines'),
+    { title: 'Profil, skill, dan CV', fields: [f('journey.profile', 'Profil', 'paragraphs'), f('journey.skills', 'Tools & Skills', 'lines', { notr: true }), f('journey.expertise', 'Expertise', 'lines'),
       f('journey.cv', 'File CV (PDF)', 'file'), f('journey.cvLabel', 'Teks tombol download')] },
     { title: 'Kontak di halaman Journey', list: 'journey.contacts', add: 'Tambah kontak', titleKey: 'label', make: () => ({ label: 'Kontak baru', url: '' }), fields: LINK },
-    { title: 'Judul-judul halaman', fields: [f('journey.label', 'Label kecil'), f('journey.title', 'Nama besar', 'text', { hint: STAR }), f('journey.role', 'Keterangan di bawah nama'), f('journey.hireLabel', 'Teks tombol Hire'),
+    { title: 'Judul-judul halaman', fields: [f('journey.label', 'Label kecil'), f('journey.title', 'Nama besar', 'text', { hint: STAR, notr: true }), f('journey.role', 'Keterangan di bawah nama'), f('journey.hireLabel', 'Teks tombol Hire'),
       f('journey.expTitle', 'Judul bagian pengalaman', 'text', { hint: STAR }), f('journey.eduTitle', 'Judul bagian pendidikan'), f('journey.projectsTitle', 'Judul bagian project')] }
   ] },
   { id: 'home', label: 'Beranda', groups: [
-    { title: 'Bagian pembuka', fields: [f('home.eyebrow', 'Teks kecil di atas nama'), f('home.name1', 'Nama baris 1'), f('home.name2', 'Nama baris 2', 'text', { hint: STAR }), f('home.intro', 'Perkenalan', 'textarea'),
+    { title: 'Bagian pembuka', fields: [f('home.eyebrow', 'Teks kecil di atas nama'), f('home.name1', 'Nama baris 1', 'text', { notr: true }), f('home.name2', 'Nama baris 2', 'text', { hint: STAR, notr: true }), f('home.intro', 'Perkenalan', 'textarea'),
       f('home.badge', 'Teks lingkaran berputar', 'text', { hint: 'Usahakan pendek.' }), f('home.btn1.label', 'Teks tombol 1'), f('home.btn1.url', 'Tautan tombol 1', 'url'), f('home.btn2Label', 'Teks tombol Journey')] },
-    { title: 'About me', fields: [f('home.aboutTitle', 'Judul', 'text', { hint: STAR }), f('home.photo', 'Foto diri', 'image'), f('home.photoTag', 'Label pada foto'),
+    { title: 'About me', fields: [f('home.aboutTitle', 'Judul', 'text', { hint: STAR }), f('home.photo', 'Foto diri', 'image'), f('home.photoTag', 'Label pada foto', 'text', { notr: true }),
       f('home.lead', 'Kalimat utama', 'textarea', { hint: 'Apit dengan **dua bintang** untuk huruf tebal.' }), f('home.paragraphs', 'Paragraf', 'paragraphs'),
-      f('home.skills', 'Skill (kotak kecil)', 'lines'), f('home.skillsMore', 'Kotak terakhir ("and more")'), f('home.aboutBtn', 'Teks tombol')] },
-    { title: 'Angka statistik', list: 'home.stats', add: 'Tambah angka', titleKey: 'label', make: () => ({ number: '1', suffix: '+', label: 'Label' }), fields: [f('number', 'Angka'), f('suffix', 'Akhiran (mis. +)'), f('label', 'Keterangan')] },
-    { title: 'Teks berjalan', fields: [f('home.marquee', 'Kata-kata', 'lines'), f('home.separatorLogo', 'Logo pemisah (opsional)', 'image', { hint: 'Kalau kosong, dipakai assets/logo.' })] },
+      f('home.skills', 'Skill (kotak kecil)', 'lines', { notr: true }), f('home.skillsMore', 'Kotak terakhir ("and more")'), f('home.aboutBtn', 'Teks tombol')] },
+    { title: 'Angka statistik', list: 'home.stats', add: 'Tambah angka', titleKey: 'label', make: () => ({ number: '1', suffix: '+', label: 'Label' }), fields: [f('number', 'Angka', 'text', { notr: true }), f('suffix', 'Akhiran (mis. +)', 'text', { notr: true }), f('label', 'Keterangan')] },
+    { title: 'Teks berjalan', fields: [f('home.marquee', 'Kata-kata', 'lines', { notr: true }), f('home.separatorLogo', 'Logo pemisah (opsional)', 'image', { hint: 'Kalau kosong, dipakai assets/logo.' })] },
     { title: 'Layanan (What I do)', list: 'home.services', add: 'Tambah layanan', titleKey: 'title', make: () => ({ title: 'Layanan baru', desc: '' }), fields: [f('title', 'Nama layanan'), f('desc', 'Penjelasan', 'textarea')] },
-    { title: 'Logo klien (Trusted by)', list: 'home.clients', add: 'Tambah klien', titleKey: 'name', thumb: 'logo', make: () => ({ name: 'Klien baru', logo: '' }), fields: [f('name', 'Nama'), f('logo', 'Logo', 'image', { hint: 'Paling bagus PNG/SVG berlatar transparan.' })] },
+    { title: 'Logo klien (Trusted by)', notr: true, list: 'home.clients', add: 'Tambah klien', titleKey: 'name', thumb: 'logo', make: () => ({ name: 'Klien baru', logo: '' }), fields: [f('name', 'Nama'), f('logo', 'Logo', 'image', { hint: 'Paling bagus PNG/SVG berlatar transparan.' })] },
     { title: 'Judul bagian lain', fields: [f('home.servicesTitle', 'Judul layanan', 'text', { hint: STAR }), f('home.worksTitle', 'Judul karya'), f('home.worksMore.label', 'Teks tombol di bawah slider'), f('home.worksMore.url', 'Tautannya', 'url'), f('home.clientsTitle', 'Judul klien'), f('home.clientsNote', 'Keterangan klien')] }
   ] },
   { id: 'site', label: 'Kontak & Footer', groups: [
-    { title: 'Umum', fields: [f('site.email', 'Email'), f('site.footerWord', 'Kata besar di footer'), f('site.copyright', 'Teks hak cipta'), f('site.logo', 'Logo di pojok kiri atas', 'image')] },
-    { title: 'Tautan media sosial (footer)', list: 'site.socials', add: 'Tambah tautan', titleKey: 'label', make: () => ({ label: 'Tautan baru', url: 'https://' }), fields: LINK }
+    { title: 'Umum', fields: [f('site.email', 'Email', 'text', { notr: true }), f('site.footerWord', 'Kata besar di footer'), f('site.copyright', 'Teks hak cipta'), f('site.logo', 'Logo di pojok kiri atas', 'image')] },
+    { title: 'Tautan media sosial (footer)', notr: true, list: 'site.socials', add: 'Tambah tautan', titleKey: 'label', make: () => ({ label: 'Tautan baru', url: 'https://' }), fields: LINK }
+  ] },
+  { id: 'seo', label: 'SEO', groups: [
+    { title: 'Pengaturan umum SEO', fields: [
+      f('seo.siteUrl', 'Alamat website', 'url', { hint: 'Alamat utama tanpa garis miring di akhir, mis. https://www.namamu.my.id', notr: true }),
+      f('seo.siteName', 'Nama situs / nama kamu', 'text', { notr: true }), f('seo.author', 'Penulis', 'text', { notr: true }),
+      f('seo.keywords', 'Kata kunci', 'textarea', { hint: 'Pisahkan dengan koma. Pengaruhnya kecil, tapi tidak ada salahnya.' }),
+      f('seo.ogImage', 'Gambar pratinjau saat tautan dibagikan', 'image', { hint: 'Ukuran ideal 1200×630 px.' }),
+      f('seo.verification', 'Kode verifikasi Google Search Console (opsional)', 'text', { hint: 'Isi bagian content="…" dari meta tag verifikasi.', notr: true }),
+      f('seo.defaultLang', 'Bahasa awal pengunjung', 'select', { options: [['auto', 'Otomatis (ikuti bahasa browser)'], ['en', 'Selalu English'], ['id', 'Selalu Indonesia']], hint: 'Pengunjung tetap bisa mengganti bahasa lewat tombol ID/EN.', notr: true }),
+      f('seo.noindex', 'Sembunyikan dari Google (noindex)', 'bool')] },
+    { title: 'Halaman Beranda', seoPage: 'home', fields: [f('seo.home.title', 'Judul di Google', 'text', { max: 60 }), f('seo.home.description', 'Deskripsi di Google', 'textarea', { max: 160 })] },
+    { title: 'Halaman Project', seoPage: 'project', fields: [f('seo.project.title', 'Judul di Google', 'text', { max: 60 }), f('seo.project.description', 'Deskripsi di Google', 'textarea', { max: 160 })] },
+    { title: 'Halaman Journey', seoPage: 'journey', fields: [f('seo.journey.title', 'Judul di Google', 'text', { max: 60 }), f('seo.journey.description', 'Deskripsi di Google', 'textarea', { max: 160 })] },
+    { title: 'Data untuk Google (profil orang)', fields: [f('seo.jobTitle', 'Profesi'), f('seo.city', 'Kota', 'text', { notr: true }), f('seo.country', 'Kode negara', 'text', { hint: 'Dua huruf, mis. ID.', notr: true })] }
   ] },
   { id: 'media', label: 'Media', render: renderMedia },
   { id: 'settings', label: 'Pengaturan', render: renderSettings }
 ];
 
 const getAt = (o, path) => path.split('.').reduce((a, k) => a[k], o);
+/* baca tanpa error bila jalurnya belum ada; tulis sambil membuat jalurnya (dipakai untuk terjemahan) */
+const readAt = (o, path) => path.split('.').reduce((a, k) => a == null ? a : a[k], o);
+function writeAt(o, path, v){
+  const parts = path.split('.'), last = parts.pop();
+  const t = parts.reduce((a, k, i) => {
+    if (a[k] == null || typeof a[k] !== 'object') a[k] = /^\d+$/.test(parts[i + 1] !== undefined ? parts[i + 1] : last) ? [] : {};
+    return a[k];
+  }, o);
+  t[last] = v;
+}
 function ref(obj, path){
   const parts = path.split('.'), last = parts.pop();
   return [parts.reduce((a, k) => a[k], obj), last];
@@ -329,19 +353,20 @@ function previewImg(url, cls){
   return img;
 }
 
-function field(def, obj, onChange){
-  const [target, k] = ref(obj, def.key);
-  const set = v => { target[k] = v; mark(); onChange && onChange(def.key); };
+function field(def, obj, onChange, base){
+  const cur = () => readAt(obj, def.key);
+  const ph = base ? readAt(base, def.key) : null;   // teks Inggris, jadi petunjuk di mode terjemahan
+  const set = v => { writeAt(obj, def.key, v); mark(); onChange && onChange(def.key); };
   const hint = def.hint && h('span', { class: 'hint' }, def.hint);
 
   if (def.type === 'bool')
-    return h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: !!target[k], onchange: e => set(e.target.checked) }), def.label);
+    return h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: !!cur(), onchange: e => set(e.target.checked) }), def.label);
 
   if (def.type === 'image' || def.type === 'file') {
     const isImg = def.type === 'image';
     const thumb = h('div', { class: 'thumb' });
-    const input = h('input', { value: target[k] || '', placeholder: 'Belum ada file', 'aria-label': def.label + ' (alamat file)', oninput: e => { set(e.target.value.trim()); draw(); } });
-    const draw = () => thumb.replaceChildren(!target[k] ? 'Kosong' : isImg ? previewImg(target[k]) : h('a', { href: abs(target[k]), target: '_blank' }, 'Buka file'));
+    const input = h('input', { value: cur() || '', placeholder: 'Belum ada file', 'aria-label': def.label + ' (alamat file)', oninput: e => { set(e.target.value.trim()); draw(); } });
+    const draw = () => thumb.replaceChildren(!cur() ? 'Kosong' : isImg ? previewImg(cur()) : h('a', { href: abs(cur()), target: '_blank' }, 'Buka file'));
     const put = v => { input.value = v; set(v); draw(); };
     const up = btn('Unggah baru', async () => {
       const [file] = await chooseFile(isImg ? IMG_TYPES.join(',') : 'application/pdf');
@@ -361,15 +386,25 @@ function field(def, obj, onChange){
   }
 
   let control, auto = def.hint;
-  if (def.type === 'textarea') control = h('textarea', { value: target[k] || '', oninput: e => set(e.target.value) });
+  if (def.type === 'select') {
+    control = h('select', { onchange: e => set(e.target.value) }, def.options.map(([v, l]) => h('option', { value: v, selected: (cur() || def.options[0][0]) === v }, l)));
+  }
+  else if (def.type === 'textarea') control = h('textarea', { value: cur() || '', placeholder: ph || null, oninput: e => set(e.target.value) });
   else if (def.type === 'lines' || def.type === 'paragraphs') {
     const para = def.type === 'paragraphs', sep = para ? /\n\s*\n/ : /\n/;
     auto = def.hint || (para ? 'Pisahkan paragraf dengan satu baris kosong.' : 'Satu item per baris.');
-    control = h('textarea', { value: (target[k] || []).join(para ? '\n\n' : '\n'), rows: para ? 8 : Math.min(14, (target[k] || []).length + 2),
+    const phl = Array.isArray(ph) ? ph.join(para ? '\n\n' : '\n') : null;
+    control = h('textarea', { value: (cur() || []).join(para ? '\n\n' : '\n'), placeholder: phl, rows: para ? 8 : Math.min(14, (Array.isArray(ph) ? ph : cur() || []).length + 2),
       oninput: e => set(e.target.value.split(sep).map(s => s.trim()).filter(Boolean)) });
   }
-  else control = h('input', { value: target[k] || '', type: 'text', inputmode: def.type === 'url' ? 'url' : null, oninput: e => set(e.target.value) });
-  return h('label', { class: 'field' }, h('span', { class: 'lbl' }, def.label), auto && h('span', { class: 'hint' }, auto), control);
+  else control = h('input', { value: cur() || '', type: 'text', placeholder: ph || null, inputmode: def.type === 'url' ? 'url' : null, oninput: e => set(e.target.value) });
+  let count = null;
+  if (def.max) {
+    count = h('span', { class: 'hint count' });
+    const upd = () => { const n = String(cur() || '').length; count.textContent = n + ' / ' + def.max + ' karakter' + (n > def.max ? ' (kepanjangan, bisa terpotong di Google)' : ''); count.style.color = n > def.max ? '#c0392b' : ''; };
+    control.addEventListener('input', upd); upd();
+  }
+  return h('label', { class: 'field' }, h('span', { class: 'lbl' }, def.label), auto && h('span', { class: 'hint' }, auto), control, count);
 }
 
 function listGroup(g){
@@ -465,6 +500,42 @@ function renderSettings(main){
     h('section', { class: 'card fields' }, h('h2', {}, 'Cadangan'), h('p', { class: 'muted' }, 'Unduh cadangan sebelum melakukan perubahan besar. Cadangan berisi teks dan alamat gambar, bukan file gambarnya.'), h('div', { class: 'acts' }, download, restore, reset)));
 }
 
+/* ================= terjemahan (mode Indonesia) ================= */
+const TRANS = ['text', 'textarea', 'lines', 'paragraphs'];
+const transFields = fields => fields.filter(d => TRANS.includes(d.type) && !d.notr);
+const trDef = (d, prefix) => Object.assign({}, d, { key: (prefix ? prefix + '.' : '') + d.key });
+function idGroup(g){
+  const fields = transFields(g.fields);
+  if (g.notr || !fields.length) return null;
+  const root = data.id;
+  if (!g.list)
+    return h('section', { class: 'card fields' }, h('h2', {}, g.title), fields.map(d => field(trDef(d), root, null, data)));
+  const box = h('div', { class: 'list' });
+  getAt(data, g.list).forEach((item, i) => {
+    const title = (item[g.titleKey] || '(tanpa judul)') + (g.subKey && item[g.subKey] ? ' · ' + item[g.subKey] : '');
+    const body = h('div', { class: 'item-body' });
+    const el = h('details', { class: 'item', ontoggle: () => { if (el.open && !body.children.length) body.append(...fields.map(d => field(trDef(d, g.list + '.' + i), root, null, data))); } },
+      h('summary', {}, h('span', { class: 'item-title' }, title)), body);
+    box.append(el);
+  });
+  return h('section', { class: 'card' }, h('h2', {}, g.title), box);
+}
+function langBar(){
+  const b = (l, label) => h('button', { type: 'button', class: 'btn' + (editLang === l ? ' primary' : ''), onclick: () => { editLang = l; render(); } }, label);
+  return h('div', { class: 'card' }, h('div', { class: 'acts' }, h('strong', {}, 'Bahasa yang diedit:'), b('en', 'English (utama)'), b('id', 'Indonesia')),
+    editLang === 'id' && h('p', { class: 'hint' }, 'Mode terjemahan: hanya teks yang bisa diterjemahkan yang tampil. Kolom kosong = website memakai teks English. Terjemahan daftar (layanan, pengalaman, dll.) dicocokkan berdasarkan urutan, jadi kalau kamu menambah, menghapus, atau menukar urutan item di versi English, periksa lagi terjemahannya.'));
+}
+/* contoh tampilan hasil pencarian Google */
+function snippet(g){
+  const box = h('div', { class: 'serp' });
+  const draw = () => {
+    const S = data.seo[g.seoPage];
+    const path = g.seoPage === 'home' ? '' : ' › ' + g.seoPage;
+    box.replaceChildren(h('div', { class: 'u' }, String(data.seo.siteUrl || '').replace(/^https?:\/\//, '') + path), h('div', { class: 't' }, S.title), h('div', { class: 'd' }, S.description));
+  };
+  draw(); box.dataset.seo = g.seoPage; box._draw = draw; return box;
+}
+
 /* ================= tampilan ================= */
 function render(){
   $('#tabs').replaceChildren(...TABS.map(t => h('button', { type: 'button', class: t.id === tab ? 'on' : null, onclick: () => { tab = t.id; render(); scrollTo(0, 0); } }, t.label)));
@@ -472,7 +543,15 @@ function render(){
   main.replaceChildren();
   if (!loadedAt) main.append(h('div', { class: 'banner' }, 'Ini isi website Anda saat ini. Belum ada yang tersimpan di database.'));
   if (t.render) t.render(main);
-  else t.groups.forEach(g => main.append(g.list ? listGroup(g) : h('section', { class: 'card fields' }, h('h2', {}, g.title), g.fields.map(d => field(d, data)))));
+  else {
+    main.append(langBar());
+    if (editLang === 'id') t.groups.forEach(g => { const el = idGroup(g); if (el) main.append(el); });
+    else t.groups.forEach(g => {
+      if (g.list) return main.append(listGroup(g));
+      const card = h('section', { class: 'card fields' }, h('h2', {}, g.title), g.seoPage && snippet(g), g.fields.map(d => field(d, data, () => card.querySelectorAll('.serp').forEach(x => x._draw()))));
+      main.append(card);
+    });
+  }
   mark();
 }
 
@@ -480,7 +559,7 @@ $('#btnSave').onclick = save;
 $('#btnPreview').onclick = () => {
   try { localStorage.setItem('cms_preview', JSON.stringify(data)); } catch (e) { return toast('Browser menolak menyimpan pratinjau.', true); }
   const page = { journey: 'journey.html', projects: 'project.html' }[tab] || 'index.html';
-  window.open('/' + page + '?preview=1', '_blank');
+  window.open('/' + page + '?preview=1&lang=' + editLang, '_blank');
 };
 $('#btnLogout').onclick = async () => {
   if (isDirty() && !confirm('Ada perubahan yang belum disimpan. Tetap keluar?')) return;

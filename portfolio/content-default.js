@@ -471,5 +471,139 @@ window.CMS_DEFAULT = {
         "ph": false
       }
     ]
+  },
+  "seo": {
+    "siteUrl": "https://www.luthfinabilramadhan.my.id",
+    "siteName": "Luthfi Nabil Ramadhan",
+    "author": "Luthfi Nabil Ramadhan",
+    "keywords": "graphic designer Bogor, Luthfi Nabil Ramadhan, branding specialist, logo design, digital illustration, graphic design Indonesia",
+    "ogImage": "assets/personalphoto.jpg",
+    "verification": "",
+    "noindex": false,
+    "defaultLang": "auto",
+    "jobTitle": "Graphic Designer & Branding Specialist",
+    "city": "Bogor",
+    "country": "ID",
+    "home": {
+      "title": "Graphic Designer | Luthfi Nabil Ramadhan",
+      "description": "Portfolio of Luthfi Nabil Ramadhan - A talented Graphic Designer & Branding Specialist based in Bogor, Indonesia. Explore creative works in logo design, digital illustration, and branding."
+    },
+    "project": {
+      "title": "Project | Luthfi Nabil Ramadhan — Graphic Designer",
+      "description": "Selected works by Luthfi Nabil Ramadhan: logo design, brand identity and branding projects."
+    },
+    "journey": {
+      "title": "Journey | Luthfi Nabil Ramadhan — Graphic Designer",
+      "description": "Journey and experience of Luthfi Nabil Ramadhan, Graphic Designer & Branding Specialist based in Bogor, Indonesia."
+    }
+  },
+  "id": {
+    "site": { "footerWord": "Hubungi!", "copyright": "Luthfi Nabil Ramadhan. Hak cipta dilindungi." },
+    "seo": {
+      "jobTitle": "Desainer Grafis & Spesialis Branding",
+      "keywords": "desainer grafis Bogor, Luthfi Nabil Ramadhan, spesialis branding, desain logo, ilustrasi digital, desain grafis Indonesia",
+      "home": {
+        "title": "Desainer Grafis | Luthfi Nabil Ramadhan",
+        "description": "Portofolio Luthfi Nabil Ramadhan - Desainer Grafis & Spesialis Branding di Bogor, Indonesia. Lihat karya desain logo, ilustrasi digital, dan branding."
+      },
+      "project": {
+        "title": "Proyek | Luthfi Nabil Ramadhan — Desainer Grafis",
+        "description": "Karya pilihan Luthfi Nabil Ramadhan: desain logo, identitas merek, dan proyek branding."
+      },
+      "journey": {
+        "title": "Perjalanan | Luthfi Nabil Ramadhan — Desainer Grafis",
+        "description": "Perjalanan dan pengalaman Luthfi Nabil Ramadhan, Desainer Grafis & Spesialis Branding di Bogor, Indonesia."
+      }
+    },
+    "home": {
+      "eyebrow": "Desainer Grafis · Bogor, Indonesia",
+      "badge": "Terbuka untuk proyek",
+      "intro": "Teman kreatifmu untuk desain grafis yang menonjol! Dari logo dan identitas merek sampai visual media sosial, mari wujudkan idemu dengan gaya.",
+      "btn1": { "label": "Lihat portofolio saya" },
+      "btn2Label": "Lihat Perjalanan",
+      "aboutTitle": "Tentang *saya*",
+      "lead": "Saya profesional kreatif di Bogor, Indonesia, dengan **pengalaman 7+ tahun** di bidang desain dan pembuatan konten.",
+      "paragraphs": [
+        "Saya mengkhususkan diri pada desain grafis, logo dan identitas merek, ilustrasi, desain media sosial, merchandise, desain tata letak, dan motion graphics, dengan solusi visual yang kreatif dan kohesif bagi klien dari berbagai industri.",
+        "Selain desain, saya menyusun strategi konten dan menulis naskah yang menarik untuk situs web, blog, media sosial, dan platform digital, mengubah ide menjadi visual yang memikat dan cerita yang bermakna."
+      ],
+      "stats": [ { "label": "Tahun pengalaman" }, { "label": "Layanan" }, { "label": "Merek ternama" } ],
+      "skillsMore": "dan lainnya",
+      "aboutBtn": "Lihat Perjalanan saya",
+      "servicesTitle": "Yang saya *kerjakan*",
+      "services": [
+        { "title": "Logo & Identitas Merek", "desc": "Logo dan sistem identitas lengkap yang membuat merek langsung dikenali." },
+        { "title": "Desain Media Sosial", "desc": "Grafis dan aset visual media sosial yang menarik untuk meningkatkan interaksi audiens." },
+        { "title": "Desain Tata Letak", "desc": "Tata letak dan hierarki visual yang rapi untuk publikasi, poster, dan media cetak." },
+        { "title": "Copywriting", "desc": "Tagline memikat dan pesan persuasif yang memperkuat cerita visual." },
+        { "title": "Motion Graphics", "desc": "Visual bergerak dan animasi video yang menghidupkan desain statis." },
+        { "title": "Strategi Visual & Konten", "desc": "Arah visual strategis dan konsep kampanye untuk interaksi yang tinggi." }
+      ],
+      "worksTitle": "Karya *pilihan*",
+      "worksMore": { "label": "Lihat lebih banyak di Behance" },
+      "clientsTitle": "Dipercaya *oleh*",
+      "clientsNote": "Klien & merek yang pernah bekerja sama dengan saya"
+    },
+    "projectPage": {
+      "label": "Portofolio",
+      "title": "Karya *saya*",
+      "intro": "Proyek kreatif dan eksplorasi visual di berbagai media. Jelajahi karya dan ide saya.",
+      "more": { "label": "Lihat lebih banyak di Behance" },
+      "startLabel": "Mulai proyek",
+      "buttonLabel": "Lihat di Behance"
+    },
+    "projects": [
+      { "desc": "Desain identitas merek dan logo. Buka studi kasus lengkap di Behance untuk melihat seluruh proses dan penerapannya." },
+      { "desc": "Desain identitas merek dan logo. Buka studi kasus lengkap di Behance untuk melihat seluruh proses dan penerapannya." },
+      { "desc": "Desain identitas merek dan logo. Buka studi kasus lengkap di Behance untuk melihat seluruh proses dan penerapannya." },
+      { "desc": "Desain identitas merek dan logo. Buka studi kasus lengkap di Behance untuk melihat seluruh proses dan penerapannya." },
+      { "desc": "Desain identitas merek dan logo. Buka studi kasus lengkap di Behance untuk melihat seluruh proses dan penerapannya." },
+      { "desc": "Desain identitas merek dan logo. Buka studi kasus lengkap di Behance untuk melihat seluruh proses dan penerapannya." },
+      { "desc": "Desain identitas merek dan logo. Buka studi kasus lengkap di Behance untuk melihat seluruh proses dan penerapannya." },
+      { "desc": "Desain identitas merek dan logo. Buka studi kasus lengkap di Behance untuk melihat seluruh proses dan penerapannya." }
+    ],
+    "journey": {
+      "label": "Curriculum Vitae",
+      "role": "Desainer Grafis & Spesialis Branding · Bogor, Indonesia",
+      "cvLabel": "Unduh PDF",
+      "hireLabel": "Rekrut saya",
+      "contacts": [ {}, {}, { "label": "Bogor, Indonesia" }, {}, {}, {} ],
+      "expertise": [
+        "Logo & Identitas Merek",
+        "Desain Media Sosial",
+        "Desain Tata Letak",
+        "Copywriting",
+        "Motion Graphics",
+        "Strategi Visual & Konten"
+      ],
+      "profile": [
+        "Profesional kreatif di Bogor, Indonesia, dengan pengalaman 7+ tahun di bidang desain dan pembuatan konten.",
+        "Berfokus pada logo dan identitas merek, desain media sosial, desain tata letak, copywriting, motion graphics, serta strategi visual & konten. Memadukan pemikiran kreatif dan komunikasi visual untuk menghasilkan desain yang menarik dan konten bermakna di berbagai platform."
+      ],
+      "expTitle": "Pengalaman *kerja*",
+      "eduTitle": "Pendidikan & *pelatihan*",
+      "projectsTitle": "Proyek *pilihan*",
+      "experience": [
+        { "period": "Jul 2026 – Sekarang", "role": "Panitia Brand Marketing, Wilayah Bogor, GESID 2026" },
+        { "period": "Feb 2026 – Sekarang", "role": "Spesialis Pemasaran Pengalaman Anggota" },
+        { "period": "Jan 2026 – Sekarang", "role": "Penerima Beasiswa TELADAN" },
+        { "period": "Okt 2026", "role": "Penerus Desain Poster, PIMNAS 39" },
+        { "period": "Jun 2026 – Okt 2026", "role": "Divisi Desain, ARTSCAPE 8 2026" },
+        { "period": "Feb 2026 – Jul 2026", "role": "Ketua Subdivisi Desain" },
+        { "period": "Okt 2025", "role": "Magang Departemen Kreatif" },
+        { "period": "Apr 2025 – Okt 2025", "role": "Relawan Desainer Grafis" },
+        { "period": "Agu 2025 – Sep 2025", "role": "Staf Media Branding, Divisi Desain" },
+        { "period": "Mei 2025 – Jun 2025", "role": "Peserta \"Seni Rupa Berbasis Digital Aceh\"" },
+        { "period": "Jun 2022 – Jun 2025", "role": "Ketua Desain Grafis" },
+        { "period": "Nov 2023 – Nov 2024", "role": "Ketua Publikasi dan Dokumentasi" },
+        { "period": "Jan 2022 – Jul 2024", "role": "Desainer Grafis" }
+      ],
+      "education": [
+        { "period": "2025 – Sekarang", "role": "Sarjana (S1), Arsitektur Lanskap" },
+        { "period": "2025", "role": "Kursus, Desain Grafis" }
+      ]
+    },
+    "ui": {}
   }
+
 };
