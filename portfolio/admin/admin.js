@@ -1,5 +1,5 @@
 /* Panel admin. Keamanan sebenarnya ada di Supabase (login + aturan database),
-   bukan di file ini. Tidak ada password yang disimpan di sini. */
+   bukan di file ini. No password is stored here. */
 (function(){
 'use strict';
 const cfg = window.CMS_CONFIG || {}, DEF = window.CMS_DEFAULT;
@@ -48,11 +48,11 @@ async function raw(path, opt = {}){
   if (opt.json !== undefined) { headers['Content-Type'] = 'application/json'; body = JSON.stringify(opt.json); }
   let r;
   try { r = await fetch(BASE + path, { method: opt.method || 'GET', headers, body, cache: 'no-store' }); }
-  catch (e) { throw new Error('Tidak bisa terhubung ke Supabase. Cek internet, URL di config.js, atau apakah project sedang dijeda (paused).'); }
+  catch (e) { throw new Error('Could not connect to Supabase. Check your internet, the URL in config.js, or whether the project is paused.'); }
   const text = await r.text();
   let json = null; try { json = text ? JSON.parse(text) : null; } catch (e) {}
   if (!r.ok) {
-    const err = new Error((json && (json.msg || json.message || json.error_description || json.error)) || 'Gagal (HTTP ' + r.status + ')');
+    const err = new Error((json && (json.msg || json.message || json.error_description || json.error)) || 'Failed (HTTP ' + r.status + ')');
     err.status = Number(json && json.statusCode) || r.status;
     err.code = json && (json.error_code || json.code || json.error);
     throw err;
@@ -69,8 +69,8 @@ function refresh(){
 }
 function expired(){
   storeSession(null);
-  showLogin('Sesi login habis. Silakan masuk lagi. Perubahan yang belum disimpan tetap ada selama halaman ini tidak ditutup.');
-  return new Error('Sesi login habis.');
+  showLogin('Your session has expired. Please log in again. Unsaved changes are kept as long as this page stays open.');
+  return new Error('Your session has expired.');
 }
 /* permintaan yang butuh login */
 async function api(path, opt = {}){
@@ -93,13 +93,13 @@ function showLogin(msg){
   $('#app').hidden = true; $('#login').hidden = false; $('#picker').close();
   $('#loginMsg').textContent = msg || '';
   if (!BASE || !KEY) {
-    $('#loginMsg').textContent = 'Panel belum disambungkan. Isi SUPABASE_URL dan SUPABASE_KEY di file config.js (lihat PANDUAN.md).';
+    $('#loginMsg').textContent = 'The panel is not connected yet. Fill in SUPABASE_URL and SUPABASE_KEY in config.js (see PANDUAN.md).';
     $('#loginForm button').disabled = true;
   }
 }
 $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const b = $('#loginForm button'); b.disabled = true; $('#loginMsg').textContent = 'Memeriksa…';
+  const b = $('#loginForm button'); b.disabled = true; $('#loginMsg').textContent = 'Checking…';
   const u = $('#user').value.trim().toLowerCase();
   const email = u.includes('@') ? u : u + '@' + cfg.USERNAME_DOMAIN;
   try {
@@ -109,14 +109,14 @@ $('#loginForm').addEventListener('submit', async e => {
     $('#pass').value = '';
   } catch (err) {
     storeSession(null);
-    $('#loginMsg').textContent = /invalid login|invalid_grant|invalid_credentials/i.test(err.message + ' ' + err.code) ? 'Username atau password salah.' : err.message;
+    $('#loginMsg').textContent = /invalid login|invalid_grant|invalid_credentials/i.test(err.message + ' ' + err.code) ? 'Wrong username or password.' : err.message;
   } finally { b.disabled = false; }
 });
 
 async function enter(){
   const ok = await api('/rest/v1/rpc/is_cms_admin', { method: 'POST', json: {} })
-    .catch(e => { if (e.status === 404) throw new Error('Database belum disiapkan. Jalankan supabase/setup.sql di Supabase.'); throw e; });
-  if (ok !== true) throw new Error('Akun ini belum terdaftar sebagai admin. Jalankan lagi supabase/setup.sql.');
+    .catch(e => { if (e.status === 404) throw new Error('The database is not set up yet. Run supabase/setup.sql in Supabase.'); throw e; });
+  if (ok !== true) throw new Error('This account is not registered as an admin. Run supabase/setup.sql again.');
   if (!data || !isDirty()) await loadContent();   // jangan timpa perubahan yang belum disimpan
   $('#login').hidden = true; $('#app').hidden = false;
   render();
@@ -145,7 +145,7 @@ async function loadContent(){
 const isDirty = () => !!data && JSON.stringify(data) !== saved;
 function mark(){
   const s = $('#status'), d = isDirty();
-  s.textContent = d ? 'Ada perubahan belum disimpan' : loadedAt ? 'Tersimpan ' + new Date(loadedAt).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : 'Belum pernah disimpan';
+  s.textContent = d ? 'Unsaved changes' : loadedAt ? 'Saved ' + new Date(loadedAt).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }) : 'Never saved';
   s.className = 'status' + (d ? ' dirty' : '');
 }
 let saving = false;
@@ -154,16 +154,16 @@ async function save(){
   saving = true; $('#btnSave').disabled = true;
   try {
     const row = await fetchRow('updated_at');
-    if (row && row.updated_at !== loadedAt && !confirm('Konten sudah diubah dari perangkat atau tab lain setelah halaman ini dibuka.\n\nTimpa dengan versi di layar ini?')) return;
+    if (row && row.updated_at !== loadedAt && !confirm('The content was changed from another device or tab after this page was opened.\n\nOverwrite it with the version on this screen?')) return;
     const snapshot = JSON.stringify(data);
     const res = await api('/rest/v1/site_content?on_conflict=id', {
       method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
       json: [{ id: 'main', data: JSON.parse(snapshot), updated_at: new Date().toISOString() }]
     });
-    if (!res || !res[0]) throw new Error('Database tidak mengonfirmasi penyimpanan.');
+    if (!res || !res[0]) throw new Error('The database did not confirm the save.');
     loadedAt = res[0].updated_at; saved = snapshot; mark();
-    toast('Tersimpan. Website sudah diperbarui (muat ulang halaman website untuk melihatnya).');
-  } catch (e) { toast('Gagal menyimpan: ' + e.message, true); }
+    toast('Saved. The website is updated (reload the website to see it).');
+  } catch (e) { toast('Could not save: ' + e.message, true); }
   finally { saving = false; $('#btnSave').disabled = false; }
 }
 
@@ -188,9 +188,9 @@ async function shrink(file){
   } catch (e) { return file; }
 }
 async function upload(original){
-  if (![...IMG_TYPES, 'application/pdf'].includes(original.type)) throw new Error('Jenis file tidak didukung: ' + original.name + ' (pakai JPG, PNG, GIF, WebP, SVG, atau PDF).');
+  if (![...IMG_TYPES, 'application/pdf'].includes(original.type)) throw new Error('Unsupported file type: ' + original.name + ' (use JPG, PNG, GIF, WebP, SVG or PDF).');
   const file = await shrink(original);
-  if (file.size > 20 * 1024 * 1024) throw new Error(original.name + ' lebih dari 20 MB.');
+  if (file.size > 20 * 1024 * 1024) throw new Error(original.name + ' is larger than 20 MB.');
   const ext = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif', 'image/webp': 'webp', 'image/svg+xml': 'svg', 'application/pdf': 'pdf' })[file.type];
   const stem = file.name.replace(/\.\w+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50) || 'file';
   const name = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6) + '-' + stem + '.' + ext;
@@ -218,7 +218,7 @@ function mediaCard(f, actions){
     actions(url, f));
 }
 function mediaGrid(box, filter, actions){
-  const grid = h('div', { class: 'grid' }), msg = h('p', { class: 'muted' }, 'Memuat…'), more = btn('Muat lebih banyak', () => load());
+  const grid = h('div', { class: 'grid' }), msg = h('p', { class: 'muted' }, 'Loading…'), more = btn('Load more', () => load());
   let offset = 0; more.hidden = true;
   async function load(){
     more.disabled = true;
@@ -226,8 +226,8 @@ function mediaGrid(box, filter, actions){
       const r = await listMedia(offset); offset += 60;
       r.items.filter(f => filter(f.name)).forEach(f => grid.append(mediaCard(f, actions)));
       more.hidden = !r.more;
-      msg.textContent = grid.children.length ? '' : 'Belum ada file yang diunggah lewat panel.';
-    } catch (e) { msg.textContent = 'Gagal memuat media: ' + e.message; }
+      msg.textContent = grid.children.length ? '' : 'No files have been uploaded through the panel yet.';
+    } catch (e) { msg.textContent = 'Could not load media: ' + e.message; }
     more.disabled = false;
   }
   box.replaceChildren(msg, grid, h('div', { class: 'acts' }, more));
@@ -236,7 +236,7 @@ function mediaGrid(box, filter, actions){
 function pick(filter){
   return new Promise(resolve => {
     const dlg = $('#picker'); let result = null;
-    mediaGrid($('#pickerBody'), filter, url => btn('Pakai ini', () => { result = url; dlg.close(); }, 'primary'));
+    mediaGrid($('#pickerBody'), filter, url => btn('Use this', () => { result = url; dlg.close(); }, 'primary'));
     dlg.addEventListener('close', () => resolve(result), { once: true });
     dlg.showModal();
   });
@@ -250,98 +250,98 @@ function forEachString(o, fn){
 async function deleteMedia(url, f, card){
   let used = 0; forEachString(data, (o, k) => { if (o[k] === url) used++; });
   const live = saved.includes(url);
-  let q = 'Hapus file ini secara permanen?';
-  if (used || live) q = 'File ini sedang dipakai di website. Kalau dihapus, gambarnya akan hilang. Setelah menghapus, klik "Simpan & publikasikan".\n\nTetap hapus?';
+  let q = 'Delete this file permanently?';
+  if (used || live) q = 'This file is used on the website. If you delete it, the image will disappear. After deleting, click "Save & publish".\n\nDelete anyway?';
   if (!confirm(q)) return;
   try {
     const res = await api('/storage/v1/object/' + BUCKET, { method: 'DELETE', json: { prefixes: [f.name] } });
-    if (Array.isArray(res) && !res.length) throw new Error('File tidak terhapus (cek izin akun).');
+    if (Array.isArray(res) && !res.length) throw new Error('The file was not deleted (check account permissions).');
     forEachString(data, (o, k) => { if (o[k] === url) o[k] = ''; });
-    card.remove(); mark(); toast('File dihapus.');
-  } catch (e) { toast('Gagal menghapus: ' + e.message, true); }
+    card.remove(); mark(); toast('File deleted.');
+  } catch (e) { toast('Could not delete: ' + e.message, true); }
 }
 
 /* ================= struktur formulir ================= */
 const f = (key, label, type = 'text', extra = {}) => Object.assign({ key, label, type }, extra);
-const STAR = 'Apit kata dengan *bintang* untuk memberi warna aksen.';
-const LINK = [f('label', 'Teks'), f('url', 'Tautan (URL)', 'url')];
+const STAR = 'Wrap a word in *asterisks* to give it the accent color.';
+const LINK = [f('label', 'Text'), f('url', 'Link (URL)', 'url')];
 const journeyItem = [
-  f('period', 'Periode', 'text', { hint: 'Contoh: Jan 2026 – Present' }), f('role', 'Posisi / jurusan'), f('org', 'Organisasi / kampus', 'text', { notr: true }),
-  f('logo', 'Logo', 'image'), f('points', 'Poin keterangan (opsional)', 'lines', { hint: 'Satu poin per baris.' }),
-  f('ph', 'Tandai sebagai placeholder (bingkai putus-putus)', 'bool')
+  f('period', 'Period', 'text', { hint: 'Example: Jan 2026 – Present' }), f('role', 'Role / major'), f('org', 'Organization / campus', 'text', { notr: true }),
+  f('logo', 'Logo', 'image'), f('points', 'Bullet points (optional)', 'lines', { hint: 'One point per line.' }),
+  f('ph', 'Mark as placeholder (dashed frame)', 'bool')
 ];
-const BLOCK_TYPES = [['text', 'Teks (judul + paragraf)'], ['full', '1 foto lebar penuh'], ['two', '2 foto sejajar'], ['three', '3 foto sejajar'], ['big-left', 'Foto besar di kiri + kecil di kanan'], ['big-right', 'Foto kecil di kiri + besar di kanan']];
+const BLOCK_TYPES = [['text', 'Text (heading + paragraphs)'], ['full', '1 full-width photo'], ['two', '2 photos side by side'], ['three', '3 photos side by side'], ['big-left', 'Big photo on the left + small on the right'], ['big-right', 'Small photo on the left + big on the right']];
 const caseFields = [
-  f('slug', 'Alamat halaman', 'text', { hint: 'Contoh: bubble → /work/bubble. Kosong = dibuat dari judul.', notr: true }),
-  f('case.enabled', 'Aktifkan halaman studi kasus (hanya di halaman Project; Beranda dan Journey tetap pop-up)', 'bool'),
-  f('case.hero', 'Gambar utama di atas (kosong = foto sampul)', 'image'),
-  f('case.intro', 'Pengantar singkat di bawah judul', 'textarea', { hint: 'Pisahkan paragraf dengan satu baris kosong.' }),
-  f('case.blocks', 'Isi halaman: teks dan foto, urut dari atas', 'sublist', { add: 'Tambah blok', itemLabel: 'Blok',
-    itemTitle: it => (BLOCK_TYPES.find(b => b[0] === it.type) || [0, 'Blok'])[1] + (it.heading ? ' · ' + it.heading : ''),
+  f('slug', 'Page address', 'text', { hint: 'Example: bubble → /work/bubble. Empty = generated from the title.', notr: true }),
+  f('case.enabled', 'Enable case study page (Project page only; Home and Journey keep the pop-up)', 'bool'),
+  f('case.hero', 'Main image at the top (empty = cover photo)', 'image'),
+  f('case.intro', 'Short intro under the title', 'textarea', { hint: 'Separate paragraphs with one blank line.' }),
+  f('case.blocks', 'Page content: text and photos, from top to bottom', 'sublist', { add: 'Add block', itemLabel: 'Block',
+    itemTitle: it => (BLOCK_TYPES.find(b => b[0] === it.type) || [0, 'Block'])[1] + (it.heading ? ' · ' + it.heading : ''),
     make: () => ({ type: 'full', heading: '', body: [], img1: '', img2: '', img3: '' }),
-    hint: 'Layout teks dan rincian sama untuk semua project. Susunan foto bebas kamu atur per blok.',
-    fields: [f('type', 'Jenis blok', 'select', { options: BLOCK_TYPES }), f('heading', 'Judul (khusus blok teks)'), f('body', 'Paragraf (khusus blok teks)', 'paragraphs'),
-      f('img1', 'Foto 1', 'image'), f('img2', 'Foto 2 (blok 2 atau 3 foto)', 'image'), f('img3', 'Foto 3 (blok 3 foto)', 'image')] }),
-  f('case.info', 'Rincian di bagian bawah (mis. The work, Design notes, Client, Scope)', 'sublist', { add: 'Tambah rincian', itemLabel: 'Rincian',
-    itemTitle: it => it.label || 'Rincian', make: () => ({ label: '', text: '' }),
-    fields: [f('label', 'Judul kecil (mis. Scope)'), f('text', 'Isi', 'textarea')] })
+    hint: 'The text and details layout is the same for every project. You arrange the photos freely, block by block.',
+    fields: [f('type', 'Block type', 'select', { options: BLOCK_TYPES }), f('heading', 'Heading (text blocks only)'), f('body', 'Paragraphs (text blocks only)', 'paragraphs'),
+      f('img1', 'Photo 1', 'image'), f('img2', 'Photo 2 (2- or 3-photo block)', 'image'), f('img3', 'Photo 3 (3-photo block)', 'image')] }),
+  f('case.info', 'Details at the bottom (e.g. The work, Design notes, Client, Scope)', 'sublist', { add: 'Add detail', itemLabel: 'Detail',
+    itemTitle: it => it.label || 'Detail', make: () => ({ label: '', text: '' }),
+    fields: [f('label', 'Small label (e.g. Scope)'), f('text', 'Content', 'textarea')] })
 ];
-const newJourney = () => ({ period: '', role: 'Entri baru', org: '', logo: '', points: [], ph: false });
+const newJourney = () => ({ period: '', role: 'New entry', org: '', logo: '', points: [], ph: false });
 
 const TABS = [
   { id: 'projects', label: 'Project', groups: [
-    { title: 'Project portofolio', list: 'projects', add: 'Tambah project', top: true, titleKey: 'title', thumb: 'cover',
-      hint: 'Urutan di sini = urutan di website.',
-      make: () => ({ title: 'Project baru', tags: 'Branding, Logo Design', cover: '', gif: '', link: '', desc: '', showProject: true, showHome: false, showJourney: false, slug: '', case: { enabled: false, hero: '', intro: '', blocks: [], info: [] } }),
-      fields: [f('title', 'Judul', 'text', { notr: true }), f('tags', 'Kategori', 'text', { hint: 'Pisahkan dengan koma. Dipakai untuk tombol filter.', notr: true }),
-        f('cover', 'Foto sampul', 'image'), f('gif', 'GIF saat kursor di atas (opsional)', 'image'),
-        f('link', 'Tautan detail (Behance, dll.)', 'url'), f('desc', 'Deskripsi di pop-up', 'textarea'),
-        f('showProject', 'Tampilkan di halaman Project', 'bool'), f('showHome', 'Tampilkan di slider Beranda', 'bool'), f('showJourney', 'Tampilkan di halaman Journey', 'bool'), ...caseFields] },
-    { title: 'Teks halaman Project', fields: [f('projectPage.label', 'Label kecil'), f('projectPage.title', 'Judul besar', 'text', { hint: STAR }), f('projectPage.intro', 'Pengantar', 'textarea'),
-      f('projectPage.more.label', 'Teks tombol Behance'), f('projectPage.more.url', 'Tautan tombol Behance', 'url'), f('projectPage.startLabel', 'Teks tombol kontak'), f('projectPage.buttonLabel', 'Teks tombol di pop-up')] }
+    { title: 'Portfolio projects', list: 'projects', add: 'Add project', top: true, titleKey: 'title', thumb: 'cover',
+      hint: 'The order here is the order on the website.',
+      make: () => ({ title: 'New project', tags: 'Branding, Logo Design', cover: '', gif: '', link: '', desc: '', showProject: true, showHome: false, showJourney: false, slug: '', case: { enabled: false, hero: '', intro: '', blocks: [], info: [] } }),
+      fields: [f('title', 'Title', 'text', { notr: true }), f('tags', 'Category', 'text', { hint: 'Separate with commas. Used for the filter buttons.', notr: true }),
+        f('cover', 'Cover photo', 'image'), f('gif', 'GIF on hover (optional)', 'image'),
+        f('link', 'Detail link (Behance, etc.)', 'url'), f('desc', 'Description in the pop-up', 'textarea'),
+        f('showProject', 'Show on the Project page', 'bool'), f('showHome', 'Show in the Home slider', 'bool'), f('showJourney', 'Show on the Journey page', 'bool'), ...caseFields] },
+    { title: 'Project page texts', fields: [f('projectPage.label', 'Small label'), f('projectPage.title', 'Big title', 'text', { hint: STAR }), f('projectPage.intro', 'Intro', 'textarea'),
+      f('projectPage.more.label', 'Behance button text'), f('projectPage.more.url', 'Behance button link', 'url'), f('projectPage.startLabel', 'Contact button text'), f('projectPage.buttonLabel', 'Button text in the pop-up')] }
   ] },
   { id: 'journey', label: 'Journey', groups: [
-    { title: 'Pengalaman kerja', list: 'journey.experience', add: 'Tambah pengalaman', top: true, titleKey: 'role', subKey: 'org', thumb: 'logo', make: newJourney, fields: journeyItem },
-    { title: 'Pendidikan & pelatihan', list: 'journey.education', add: 'Tambah pendidikan', top: true, titleKey: 'role', subKey: 'org', thumb: 'logo', make: newJourney, fields: journeyItem },
-    { title: 'Profil, skill, dan CV', fields: [f('journey.profile', 'Profil', 'paragraphs'), f('journey.skills', 'Tools & Skills', 'lines', { notr: true }), f('journey.expertise', 'Expertise', 'lines'),
-      f('journey.cv', 'File CV (PDF)', 'file'), f('journey.cvLabel', 'Teks tombol download')] },
-    { title: 'Kontak di halaman Journey', list: 'journey.contacts', add: 'Tambah kontak', titleKey: 'label', make: () => ({ label: 'Kontak baru', url: '' }), fields: LINK },
-    { title: 'Judul-judul halaman', fields: [f('journey.label', 'Label kecil'), f('journey.title', 'Nama besar', 'text', { hint: STAR, notr: true }), f('journey.role', 'Keterangan di bawah nama'), f('journey.hireLabel', 'Teks tombol Hire'),
-      f('journey.expTitle', 'Judul bagian pengalaman', 'text', { hint: STAR }), f('journey.eduTitle', 'Judul bagian pendidikan'), f('journey.projectsTitle', 'Judul bagian project')] }
+    { title: 'Work experience', list: 'journey.experience', add: 'Add experience', top: true, titleKey: 'role', subKey: 'org', thumb: 'logo', make: newJourney, fields: journeyItem },
+    { title: 'Education & training', list: 'journey.education', add: 'Add education', top: true, titleKey: 'role', subKey: 'org', thumb: 'logo', make: newJourney, fields: journeyItem },
+    { title: 'Profile, skills and CV', fields: [f('journey.profile', 'Profile', 'paragraphs'), f('journey.skills', 'Tools & Skills', 'lines', { notr: true }), f('journey.expertise', 'Expertise', 'lines'),
+      f('journey.cv', 'CV file (PDF)', 'file'), f('journey.cvLabel', 'Download button text')] },
+    { title: 'Contacts on the Journey page', list: 'journey.contacts', add: 'Add contact', titleKey: 'label', make: () => ({ label: 'New contact', url: '' }), fields: LINK },
+    { title: 'Page titles', fields: [f('journey.label', 'Small label'), f('journey.title', 'Big name', 'text', { hint: STAR, notr: true }), f('journey.role', 'Line under the name'), f('journey.hireLabel', 'Hire button text'),
+      f('journey.expTitle', 'Experience section title', 'text', { hint: STAR }), f('journey.eduTitle', 'Education section title'), f('journey.projectsTitle', 'Projects section title')] }
   ] },
-  { id: 'home', label: 'Beranda', groups: [
-    { title: 'Bagian pembuka', fields: [f('home.eyebrow', 'Teks kecil di atas nama'), f('home.name1', 'Nama baris 1', 'text', { notr: true }), f('home.name2', 'Nama baris 2', 'text', { hint: STAR, notr: true }), f('home.intro', 'Perkenalan', 'textarea'),
-      f('home.badge', 'Teks lingkaran berputar', 'text', { hint: 'Usahakan pendek.' }), f('home.btn1.label', 'Teks tombol 1'), f('home.btn1.url', 'Tautan tombol 1', 'url'), f('home.btn2Label', 'Teks tombol Journey')] },
-    { title: 'About me', fields: [f('home.aboutTitle', 'Judul', 'text', { hint: STAR }), f('home.photo', 'Foto diri', 'image'), f('home.photoTag', 'Label pada foto', 'text', { notr: true }),
-      f('home.lead', 'Kalimat utama', 'textarea', { hint: 'Apit dengan **dua bintang** untuk huruf tebal.' }), f('home.paragraphs', 'Paragraf', 'paragraphs'),
-      f('home.skills', 'Skill (kotak kecil)', 'lines', { notr: true }), f('home.skillsMore', 'Kotak terakhir ("and more")'), f('home.aboutBtn', 'Teks tombol')] },
-    { title: 'Angka statistik', list: 'home.stats', add: 'Tambah angka', titleKey: 'label', make: () => ({ number: '1', suffix: '+', label: 'Label' }), fields: [f('number', 'Angka', 'text', { notr: true }), f('suffix', 'Akhiran (mis. +)', 'text', { notr: true }), f('label', 'Keterangan')] },
-    { title: 'Teks berjalan', fields: [f('home.marquee', 'Kata-kata', 'lines', { notr: true }), f('home.separatorLogo', 'Logo pemisah (opsional)', 'image', { hint: 'Kalau kosong, dipakai assets/logo.' })] },
-    { title: 'Layanan (What I do)', list: 'home.services', add: 'Tambah layanan', titleKey: 'title', make: () => ({ title: 'Layanan baru', desc: '' }), fields: [f('title', 'Nama layanan'), f('desc', 'Penjelasan', 'textarea')] },
-    { title: 'Logo klien (Trusted by)', notr: true, list: 'home.clients', add: 'Tambah klien', titleKey: 'name', thumb: 'logo', make: () => ({ name: 'Klien baru', logo: '' }), fields: [f('name', 'Nama'), f('logo', 'Logo', 'image', { hint: 'Paling bagus PNG/SVG berlatar transparan.' })] },
-    { title: 'Judul bagian lain', fields: [f('home.servicesTitle', 'Judul layanan', 'text', { hint: STAR }), f('home.worksTitle', 'Judul karya'), f('home.worksMore.label', 'Teks tombol di bawah slider'), f('home.worksMore.url', 'Tautannya', 'url'), f('home.clientsTitle', 'Judul klien'), f('home.clientsNote', 'Keterangan klien')] }
+  { id: 'home', label: 'Home', groups: [
+    { title: 'Hero section', fields: [f('home.eyebrow', 'Small text above the name'), f('home.name1', 'Name line 1', 'text', { notr: true }), f('home.name2', 'Name line 2', 'text', { hint: STAR, notr: true }), f('home.intro', 'Introduction', 'textarea'),
+      f('home.badge', 'Rotating circle text', 'text', { hint: 'Keep it short.' }), f('home.btn1.label', 'Button 1 text'), f('home.btn1.url', 'Button 1 link', 'url'), f('home.btn2Label', 'Journey button text')] },
+    { title: 'About me', fields: [f('home.aboutTitle', 'Title', 'text', { hint: STAR }), f('home.photo', 'Your photo', 'image'), f('home.photoTag', 'Label on the photo', 'text', { notr: true }),
+      f('home.lead', 'Lead sentence', 'textarea', { hint: 'Wrap text in **double asterisks** for bold.' }), f('home.paragraphs', 'Paragraphs', 'paragraphs'),
+      f('home.skills', 'Skills (small boxes)', 'lines', { notr: true }), f('home.skillsMore', 'Last box ("and more")'), f('home.aboutBtn', 'Button text')] },
+    { title: 'Statistics', list: 'home.stats', add: 'Add number', titleKey: 'label', make: () => ({ number: '1', suffix: '+', label: 'Label' }), fields: [f('number', 'Number', 'text', { notr: true }), f('suffix', 'Suffix (e.g. +)', 'text', { notr: true }), f('label', 'Caption')] },
+    { title: 'Scrolling text', fields: [f('home.marquee', 'Words', 'lines', { notr: true }), f('home.separatorLogo', 'Separator logo (optional)', 'image', { hint: 'If empty, assets/logo is used.' })] },
+    { title: 'Services (What I do)', list: 'home.services', add: 'Add service', titleKey: 'title', make: () => ({ title: 'New service', desc: '' }), fields: [f('title', 'Service name'), f('desc', 'Description', 'textarea')] },
+    { title: 'Client logos (Trusted by)', notr: true, list: 'home.clients', add: 'Add client', titleKey: 'name', thumb: 'logo', make: () => ({ name: 'New client', logo: '' }), fields: [f('name', 'Name'), f('logo', 'Logo', 'image', { hint: 'Best as PNG/SVG with a transparent background.' })] },
+    { title: 'Other section titles', fields: [f('home.servicesTitle', 'Services title', 'text', { hint: STAR }), f('home.worksTitle', 'Works title'), f('home.worksMore.label', 'Button text under the slider'), f('home.worksMore.url', 'Its link', 'url'), f('home.clientsTitle', 'Clients title'), f('home.clientsNote', 'Clients note')] }
   ] },
-  { id: 'site', label: 'Kontak & Footer', groups: [
-    { title: 'Umum', fields: [f('site.email', 'Email', 'text', { notr: true }), f('site.footerWord', 'Kata besar di footer'), f('site.copyright', 'Teks hak cipta'), f('site.logo', 'Logo di pojok kiri atas', 'image')] },
-    { title: 'Tautan media sosial (footer)', notr: true, list: 'site.socials', add: 'Tambah tautan', titleKey: 'label', make: () => ({ label: 'Tautan baru', url: 'https://' }), fields: LINK }
+  { id: 'site', label: 'Contact & Footer', groups: [
+    { title: 'General', fields: [f('site.email', 'Email', 'text', { notr: true }), f('site.footerWord', 'Big word in the footer'), f('site.copyright', 'Copyright text'), f('site.logo', 'Logo in the top-left corner', 'image')] },
+    { title: 'Social media links (footer)', notr: true, list: 'site.socials', add: 'Add link', titleKey: 'label', make: () => ({ label: 'New link', url: 'https://' }), fields: LINK }
   ] },
   { id: 'seo', label: 'SEO', groups: [
-    { title: 'Pengaturan umum SEO', fields: [
-      f('seo.siteUrl', 'Alamat website', 'url', { hint: 'Alamat utama tanpa garis miring di akhir, mis. https://www.namamu.my.id', notr: true }),
-      f('seo.siteName', 'Nama situs / nama kamu', 'text', { notr: true }), f('seo.author', 'Penulis', 'text', { notr: true }),
-      f('seo.keywords', 'Kata kunci', 'textarea', { hint: 'Pisahkan dengan koma. Pengaruhnya kecil, tapi tidak ada salahnya.' }),
-      f('seo.ogImage', 'Gambar pratinjau saat tautan dibagikan', 'image', { hint: 'Ukuran ideal 1200×630 px.' }),
-      f('seo.verification', 'Kode verifikasi Google Search Console (opsional)', 'text', { hint: 'Isi bagian content="…" dari meta tag verifikasi.', notr: true }),
-      f('seo.defaultLang', 'Bahasa awal pengunjung', 'select', { options: [['auto', 'Otomatis (ikuti bahasa browser)'], ['en', 'Selalu English'], ['id', 'Selalu Indonesia']], hint: 'Pengunjung tetap bisa mengganti bahasa lewat tombol ID/EN.', notr: true }),
-      f('seo.noindex', 'Sembunyikan dari Google (noindex)', 'bool')] },
-    { title: 'Halaman Beranda', seoPage: 'home', fields: [f('seo.home.title', 'Judul di Google', 'text', { max: 60 }), f('seo.home.description', 'Deskripsi di Google', 'textarea', { max: 160 })] },
-    { title: 'Halaman Project', seoPage: 'project', fields: [f('seo.project.title', 'Judul di Google', 'text', { max: 60 }), f('seo.project.description', 'Deskripsi di Google', 'textarea', { max: 160 })] },
-    { title: 'Halaman Journey', seoPage: 'journey', fields: [f('seo.journey.title', 'Judul di Google', 'text', { max: 60 }), f('seo.journey.description', 'Deskripsi di Google', 'textarea', { max: 160 })] },
-    { title: 'Data untuk Google (profil orang)', fields: [f('seo.jobTitle', 'Profesi'), f('seo.city', 'Kota', 'text', { notr: true }), f('seo.country', 'Kode negara', 'text', { hint: 'Dua huruf, mis. ID.', notr: true })] }
+    { title: 'General SEO settings', fields: [
+      f('seo.siteUrl', 'Website address', 'url', { hint: 'Main address without a trailing slash, e.g. https://www.yourname.com', notr: true }),
+      f('seo.siteName', 'Site name / your name', 'text', { notr: true }), f('seo.author', 'Author', 'text', { notr: true }),
+      f('seo.keywords', 'Keywords', 'textarea', { hint: 'Separate with commas. The effect is small, but it does no harm.' }),
+      f('seo.ogImage', 'Preview image when the link is shared', 'image', { hint: 'Ideal size 1200×630 px.' }),
+      f('seo.verification', 'Google Search Console verification code (optional)', 'text', { hint: 'Paste the content="…" part of the verification meta tag.', notr: true }),
+      f('seo.defaultLang', 'Default visitor language', 'select', { options: [['auto', 'Automatic (follow the browser\'s language)'], ['en', 'Always English'], ['id', 'Always Indonesian']], hint: 'Visitors can still switch language with the ID/EN button.', notr: true }),
+      f('seo.noindex', 'Hide from Google (noindex)', 'bool')] },
+    { title: 'Home page', seoPage: 'home', fields: [f('seo.home.title', 'Title on Google', 'text', { max: 60 }), f('seo.home.description', 'Description on Google', 'textarea', { max: 160 })] },
+    { title: 'Project page', seoPage: 'project', fields: [f('seo.project.title', 'Title on Google', 'text', { max: 60 }), f('seo.project.description', 'Description on Google', 'textarea', { max: 160 })] },
+    { title: 'Journey page', seoPage: 'journey', fields: [f('seo.journey.title', 'Title on Google', 'text', { max: 60 }), f('seo.journey.description', 'Description on Google', 'textarea', { max: 160 })] },
+    { title: 'Data for Google (person profile)', fields: [f('seo.jobTitle', 'Job title'), f('seo.city', 'City', 'text', { notr: true }), f('seo.country', 'Country code', 'text', { hint: 'Two letters, e.g. ID.', notr: true })] }
   ] },
-  { id: 'ui', label: 'Teks tetap', render: renderUi },
+  { id: 'ui', label: 'Fixed texts', render: renderUi },
   { id: 'media', label: 'Media', render: renderMedia },
-  { id: 'settings', label: 'Pengaturan', render: renderSettings }
+  { id: 'settings', label: 'Settings', render: renderSettings }
 ];
 
 const getAt = (o, path) => path.split('.').reduce((a, k) => a[k], o);
@@ -365,7 +365,7 @@ function previewImg(url, cls){
   const img = h('img', { alt: '', class: cls });
   const list = !url ? [] : /\.(svg|png|jpe?g|gif|webp|avif)(\?.*)?$/i.test(url) ? [abs(url)] : [abs(url) + '.svg', abs(url) + '.png'];
   let k = 0;
-  img.addEventListener('error', () => { k++; if (k < list.length) img.src = list[k]; else if (cls) img.removeAttribute('src'); else img.replaceWith('Gambar tidak ditemukan'); });
+  img.addEventListener('error', () => { k++; if (k < list.length) img.src = list[k]; else if (cls) img.removeAttribute('src'); else img.replaceWith('Image not found'); });
   if (list.length) img.src = list[0];
   return img;
 }
@@ -383,9 +383,9 @@ function field(def, obj, onChange, base){
     const act = (txt, name, fn, cls) => h('button', { type: 'button', class: 'btn icon ' + (cls || ''), title: name, 'aria-label': name, onclick: fn }, txt);
     const draw = () => box.replaceChildren(...rd().map((it, i) => h('div', { class: 'subitem' },
       h('div', { class: 'acts' }, h('strong', {}, (i + 1) + '. ' + def.itemTitle(it)),
-        act('↑', 'Naikkan', () => { const a = arr(), j = i - 1; if (j < 0) return; [a[i], a[j]] = [a[j], a[i]]; if (def.abs) mirror(def.abs, 'swap', i, j); mark(); draw(); }),
-        act('↓', 'Turunkan', () => { const a = arr(), j = i + 1; if (j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; if (def.abs) mirror(def.abs, 'swap', i, j); mark(); draw(); }),
-        act('Hapus', 'Hapus', () => { if (!confirm('Hapus ' + def.itemLabel.toLowerCase() + ' ini?')) return; arr().splice(i, 1); if (def.abs) mirror(def.abs, 'del', i); mark(); draw(); }, 'danger')),
+        act('↑', 'Move up', () => { const a = arr(), j = i - 1; if (j < 0) return; [a[i], a[j]] = [a[j], a[i]]; if (def.abs) mirror(def.abs, 'swap', i, j); mark(); draw(); }),
+        act('↓', 'Move down', () => { const a = arr(), j = i + 1; if (j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; if (def.abs) mirror(def.abs, 'swap', i, j); mark(); draw(); }),
+        act('Delete', 'Delete', () => { if (!confirm('Delete ' + def.itemLabel.toLowerCase() + '?')) return; arr().splice(i, 1); if (def.abs) mirror(def.abs, 'del', i); mark(); draw(); }, 'danger')),
       ...def.fields.map(d => field(d, it, () => { mark(); })))));
     draw();
     return h('div', { class: 'field' }, h('span', { class: 'lbl' }, def.label), hint, box, btn('+ ' + def.add, () => { arr().push(def.make()); mark(); draw(); }, 'primary'));
@@ -397,24 +397,24 @@ function field(def, obj, onChange, base){
   if (def.type === 'image' || def.type === 'file') {
     const isImg = def.type === 'image';
     const thumb = h('div', { class: 'thumb' });
-    const input = h('input', { value: cur() || '', placeholder: 'Belum ada file', 'aria-label': def.label + ' (alamat file)', oninput: e => { set(e.target.value.trim()); draw(); } });
-    const draw = () => thumb.replaceChildren(!cur() ? 'Kosong' : isImg ? previewImg(cur()) : h('a', { href: abs(cur()), target: '_blank' }, 'Buka file'));
+    const input = h('input', { value: cur() || '', placeholder: 'No file yet', 'aria-label': def.label + ' (file address)', oninput: e => { set(e.target.value.trim()); draw(); } });
+    const draw = () => thumb.replaceChildren(!cur() ? 'Empty' : isImg ? previewImg(cur()) : h('a', { href: abs(cur()), target: '_blank' }, 'Open file'));
     const put = v => { input.value = v; set(v); draw(); };
-    const up = btn('Unggah baru', async () => {
+    const up = btn('Upload new', async () => {
       const [file] = await chooseFile(isImg ? IMG_TYPES.join(',') : 'application/pdf');
       if (!file) return;
-      up.disabled = true; up.textContent = 'Mengunggah…';
+      up.disabled = true; up.textContent = 'Uploading…';
       try {
-        if (!isImg && file.type !== 'application/pdf') throw new Error('Pilih file PDF.');
-        put(await upload(file)); toast('Terunggah. Jangan lupa klik "Simpan & publikasikan".');
+        if (!isImg && file.type !== 'application/pdf') throw new Error('Choose a PDF file.');
+        put(await upload(file)); toast('Uploaded. Do not forget to click "Save & publish".');
       } catch (e) { toast(e.message, true); }
-      up.disabled = false; up.textContent = 'Unggah baru';
+      up.disabled = false; up.textContent = 'Upload new';
     }, 'primary');
     draw();
     return h('div', { class: 'field' }, h('span', { class: 'lbl' }, def.label), hint,
       h('div', { class: 'img-row' }, thumb, h('div', { class: 'img-ctl' }, input, h('div', { class: 'acts' }, up,
-        btn('Pilih dari Media', async () => { const u = await pick(n => isImg ? isImage(n) : /\.pdf$/i.test(n)); if (u) put(u); }),
-        btn('Kosongkan', () => put(''), 'danger')))));
+        btn('Choose from Media', async () => { const u = await pick(n => isImg ? isImage(n) : /\.pdf$/i.test(n)); if (u) put(u); }),
+        btn('Clear', () => put(''), 'danger')))));
   }
 
   let control, auto = def.hint;
@@ -424,7 +424,7 @@ function field(def, obj, onChange, base){
   else if (def.type === 'textarea') control = h('textarea', { value: cur() || '', placeholder: ph || null, oninput: e => set(e.target.value) });
   else if (def.type === 'lines' || def.type === 'paragraphs') {
     const para = def.type === 'paragraphs', sep = para ? /\n\s*\n/ : /\n/;
-    auto = def.hint || (para ? 'Pisahkan paragraf dengan satu baris kosong.' : 'Satu item per baris.');
+    auto = def.hint || (para ? 'Separate paragraphs with one blank line.' : 'One item per line.');
     const phl = Array.isArray(ph) ? ph.join(para ? '\n\n' : '\n') : null;
     control = h('textarea', { value: (cur() || []).join(para ? '\n\n' : '\n'), placeholder: phl, rows: para ? 8 : Math.min(14, (Array.isArray(ph) ? ph : cur() || []).length + 2),
       oninput: e => set(e.target.value.split(sep).map(s => s.trim()).filter(Boolean)) });
@@ -433,7 +433,7 @@ function field(def, obj, onChange, base){
   let count = null;
   if (def.max) {
     count = h('span', { class: 'hint count' });
-    const upd = () => { const n = String(cur() || '').length; count.textContent = n + ' / ' + def.max + ' karakter' + (n > def.max ? ' (kepanjangan, bisa terpotong di Google)' : ''); count.style.color = n > def.max ? '#c0392b' : ''; };
+    const upd = () => { const n = String(cur() || '').length; count.textContent = n + ' / ' + def.max + ' characters' + (n > def.max ? ' (too long, may be cut off on Google)' : ''); count.style.color = n > def.max ? '#c0392b' : ''; };
     control.addEventListener('input', upd); upd();
   }
   return h('label', { class: 'field' }, h('span', { class: 'lbl' }, def.label), auto && h('span', { class: 'hint' }, auto), control, count);
@@ -456,7 +456,7 @@ function listGroup(g){
   function row(item, i){
     const title = h('span', { class: 'item-title' }), pic = h('span', {});
     const label = () => {
-      title.textContent = (item[g.titleKey] || '(tanpa judul)') + (g.subKey && item[g.subKey] ? ' · ' + item[g.subKey] : '');
+      title.textContent = (item[g.titleKey] || '(untitled)') + (g.subKey && item[g.subKey] ? ' · ' + item[g.subKey] : '');
       if (g.thumb) pic.replaceChildren(previewImg(item[g.thumb], 'mini'));
     };
     label();
@@ -465,8 +465,8 @@ function listGroup(g){
     const fill = () => { if (!body.children.length) body.append(...g.fields.map(d => field(d.type === 'sublist' ? Object.assign({}, d, { abs: g.list + '.' + i + '.' + d.key }) : d, item, key => { if (key === g.titleKey || key === g.subKey || key === g.thumb) label(); }))); };
     const el = h('details', { class: 'item', open: openItems.has(item), ontoggle: () => { if (el.open) { openItems.add(item); fill(); } else openItems.delete(item); } },
       h('summary', {}, g.thumb && pic, title,
-        act('↑', 'Naikkan', () => move(i, -1)), act('↓', 'Turunkan', () => move(i, 1)),
-        act('Hapus', 'Hapus', () => { if (confirm('Hapus "' + (item[g.titleKey] || 'item ini') + '"?')) { arr().splice(i, 1); mirror(g.list, 'del', i); redraw(); } }, 'danger')),
+        act('↑', 'Move up', () => move(i, -1)), act('↓', 'Move down', () => move(i, 1)),
+        act('Delete', 'Delete', () => { if (confirm('Delete "' + (item[g.titleKey] || 'this item') + '"?')) { arr().splice(i, 1); mirror(g.list, 'del', i); redraw(); } }, 'danger')),
       body);
     if (openItems.has(item)) fill();
     return el;
@@ -485,26 +485,26 @@ function listGroup(g){
 function renderMedia(main){
   const grid = h('div', {});
   const show = () => mediaGrid(grid, () => true, (url, file) => h('div', { class: 'acts' },
-    btn('Salin tautan', () => navigator.clipboard.writeText(url).then(() => toast('Tautan disalin.')).catch(() => prompt('Salin tautan ini:', url))),
-    btn('Hapus', e => deleteMedia(url, file, e.target.closest('.media')), 'danger')));
+    btn('Copy link', () => navigator.clipboard.writeText(url).then(() => toast('Link copied.')).catch(() => prompt('Copy this link:', url))),
+    btn('Delete', e => deleteMedia(url, file, e.target.closest('.media')), 'danger')));
   async function send(files){
     if (!files.length) return;
     let ok = 0;
     for (const file of files) {
-      toast('Mengunggah ' + file.name + '…');
+      toast('Uploading ' + file.name + '…');
       try { await upload(file); ok++; } catch (e) { toast(e.message, true); await new Promise(r => setTimeout(r, 1500)); }
     }
-    if (ok) toast(ok + ' file terunggah.');
+    if (ok) toast(ok + ' file(s) uploaded.');
     show();
   }
-  const drop = h('div', { class: 'drop' }, h('strong', {}, 'Tarik foto ke sini'),
-    h('span', { class: 'hint' }, 'JPG, PNG, GIF, WebP, SVG, atau PDF. Maksimal 20 MB. Foto besar otomatis diperkecil.'),
-    btn('Pilih file', async () => send(await chooseFile([...IMG_TYPES, 'application/pdf'].join(','), true)), 'primary'));
+  const drop = h('div', { class: 'drop' }, h('strong', {}, 'Drag photos here'),
+    h('span', { class: 'hint' }, 'JPG, PNG, GIF, WebP, SVG or PDF. Max 20 MB. Large photos are shrunk automatically.'),
+    btn('Choose file', async () => send(await chooseFile([...IMG_TYPES, 'application/pdf'].join(','), true)), 'primary'));
   drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
   drop.addEventListener('dragleave', () => drop.classList.remove('over'));
   drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); send([...e.dataTransfer.files]); });
   main.append(h('section', { class: 'card' }, h('h2', {}, 'Media'), drop,
-    h('p', { class: 'hint' }, 'Daftar ini hanya berisi file yang diunggah lewat panel. Gambar lama di folder assets/ tidak muncul di sini.'), grid));
+    h('p', { class: 'hint' }, 'This list only shows files uploaded through the panel. Older images in the assets/ folder do not appear here.'), grid));
   show();
 }
 
@@ -512,42 +512,42 @@ function renderUi(main){
   const rows = Object.keys(data.ui.en).map(k => h('div', { class: 'field' }, h('span', { class: 'lbl' }, k),
     h('div', { class: 'acts' },
       h('input', { value: data.ui.en[k] || '', 'aria-label': k + ' English', placeholder: 'English', oninput: e => { data.ui.en[k] = e.target.value; mark(); } }),
-      h('input', { value: (data.ui.id || {})[k] || '', 'aria-label': k + ' Indonesia', placeholder: 'Indonesia', oninput: e => { data.ui.id = data.ui.id || {}; data.ui.id[k] = e.target.value; mark(); } }))));
-  main.append(h('section', { class: 'card fields' }, h('h2', {}, 'Teks tetap di website'),
-    h('p', { class: 'hint' }, 'Kata-kata menu, tombol, label aksesibilitas, dan halaman 404. Kolom kiri English, kolom kanan Indonesia. Kalau Indonesia kosong, dipakai English. Boleh memakai tag <em> dan <br>.'), rows));
+      h('input', { value: (data.ui.id || {})[k] || '', 'aria-label': k + ' Indonesia', placeholder: 'Indonesian', oninput: e => { data.ui.id = data.ui.id || {}; data.ui.id[k] = e.target.value; mark(); } }))));
+  main.append(h('section', { class: 'card fields' }, h('h2', {}, 'Fixed texts on the website'),
+    h('p', { class: 'hint' }, 'Menu words, buttons, accessibility labels and the 404 page. Left column English, right column Indonesian. If the Indonesian one is empty, English is used. You may use <em> and <br> tags.'), rows));
 }
 
 function renderSettings(main){
   const p1 = h('input', { type: 'password', autocomplete: 'new-password' }), p2 = h('input', { type: 'password', autocomplete: 'new-password' });
-  const change = btn('Ganti password', async () => {
-    if (p1.value.length < 8) return toast('Password minimal 8 karakter.', true);
-    if (p1.value !== p2.value) return toast('Kedua password tidak sama.', true);
-    try { await api('/auth/v1/user', { method: 'PUT', json: { password: p1.value } }); p1.value = p2.value = ''; toast('Password diganti.'); }
-    catch (e) { toast('Gagal: ' + e.message, true); }
+  const change = btn('Change password', async () => {
+    if (p1.value.length < 8) return toast('The password must be at least 8 characters.', true);
+    if (p1.value !== p2.value) return toast('The two passwords do not match.', true);
+    try { await api('/auth/v1/user', { method: 'PUT', json: { password: p1.value } }); p1.value = p2.value = ''; toast('Password changed.'); }
+    catch (e) { toast('Failed: ' + e.message, true); }
   }, 'primary');
 
-  const download = btn('Unduh cadangan', () => {
+  const download = btn('Download backup', () => {
     const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })), download: 'cadangan-website-' + new Date().toISOString().slice(0, 10) + '.json' });
     document.body.append(a); a.click(); a.remove();
   });
-  const restore = btn('Pulihkan dari cadangan', async () => {
+  const restore = btn('Restore from backup', async () => {
     const [file] = await chooseFile('.json,application/json');
     if (!file) return;
     try {
       const j = JSON.parse(await file.text());
-      if (!isObj(j) || !isObj(j.home) || !isObj(j.journey) || !Array.isArray(j.projects)) throw new Error('Bukan file cadangan website ini.');
-      if (!confirm('Ganti semua isi di panel dengan isi cadangan?')) return;
-      data = merge(DEF, j); mark(); toast('Cadangan dimuat. Klik "Simpan & publikasikan" untuk menerapkan.');
-    } catch (e) { toast('Gagal memuat: ' + e.message, true); }
+      if (!isObj(j) || !isObj(j.home) || !isObj(j.journey) || !Array.isArray(j.projects)) throw new Error('This is not a backup file of this website.');
+      if (!confirm('Replace everything in the panel with the backup?')) return;
+      data = merge(DEF, j); mark(); toast('Backup loaded. Click "Save & publish" to apply it.');
+    } catch (e) { toast('Could not load: ' + e.message, true); }
   });
-  const reset = btn('Kembalikan ke isi awal', () => {
-    if (!confirm('Semua teks dan daftar kembali ke isi awal website. Lanjutkan?')) return;
-    data = clone(DEF); mark(); toast('Isi awal dimuat. Klik "Simpan & publikasikan" untuk menerapkan.');
+  const reset = btn('Reset to defaults', () => {
+    if (!confirm('All texts and lists go back to the website defaults. Continue?')) return;
+    data = clone(DEF); mark(); toast('Defaults loaded. Click "Save & publish" to apply them.');
   }, 'danger');
 
   main.append(
-    h('section', { class: 'card fields' }, h('h2', {}, 'Ganti password'), h('label', {}, 'Password baru', p1), h('label', {}, 'Ulangi password baru', p2), h('div', {}, change)),
-    h('section', { class: 'card fields' }, h('h2', {}, 'Cadangan'), h('p', { class: 'muted' }, 'Unduh cadangan sebelum melakukan perubahan besar. Cadangan berisi teks dan alamat gambar, bukan file gambarnya.'), h('div', { class: 'acts' }, download, restore, reset)));
+    h('section', { class: 'card fields' }, h('h2', {}, 'Change password'), h('label', {}, 'New password', p1), h('label', {}, 'Repeat new password', p2), h('div', {}, change)),
+    h('section', { class: 'card fields' }, h('h2', {}, 'Backup'), h('p', { class: 'muted' }, 'Download a backup before making big changes. A backup contains texts and image addresses, not the image files themselves.'), h('div', { class: 'acts' }, download, restore, reset)));
 }
 
 /* ================= terjemahan (mode Indonesia) ================= */
@@ -562,7 +562,7 @@ function idGroup(g){
     return h('section', { class: 'card fields' }, h('h2', {}, g.title), fields.map(d => field(trDef(d), root, null, data)));
   const box = h('div', { class: 'list' });
   getAt(data, g.list).forEach((item, i) => {
-    const title = (item[g.titleKey] || '(tanpa judul)') + (g.subKey && item[g.subKey] ? ' · ' + item[g.subKey] : '');
+    const title = (item[g.titleKey] || '(untitled)') + (g.subKey && item[g.subKey] ? ' · ' + item[g.subKey] : '');
     const body = h('div', { class: 'item-body' });
     const fill = () => {
       body.append(...fields.map(d => field(trDef(d, g.list + '.' + i), root, null, data)));
@@ -580,8 +580,8 @@ function idGroup(g){
 }
 function langBar(){
   const b = (l, label) => h('button', { type: 'button', class: 'btn' + (editLang === l ? ' primary' : ''), onclick: () => { editLang = l; render(); } }, label);
-  return h('div', { class: 'card' }, h('div', { class: 'acts' }, h('strong', {}, 'Bahasa yang diedit:'), b('en', 'English (utama)'), b('id', 'Indonesia')),
-    editLang === 'id' && h('p', { class: 'hint' }, 'Mode terjemahan: hanya teks yang bisa diterjemahkan yang tampil. Kolom kosong = website memakai teks English. Terjemahan daftar (layanan, pengalaman, dll.) dicocokkan berdasarkan urutan, jadi kalau kamu menambah, menghapus, atau menukar urutan item di versi English, periksa lagi terjemahannya.'));
+  return h('div', { class: 'card' }, h('div', { class: 'acts' }, h('strong', {}, 'Language being edited:'), b('en', 'English (main)'), b('id', 'Indonesian')),
+    editLang === 'id' && h('p', { class: 'hint' }, 'Translation mode: only translatable text is shown. Empty field = the website uses the English text. Translations of lists (services, experience, etc.) are matched by position and follow items you add, delete or move in the English version.'));
 }
 /* contoh tampilan hasil pencarian Google */
 function snippet(g){
@@ -599,7 +599,7 @@ function render(){
   $('#tabs').replaceChildren(...TABS.map(t => h('button', { type: 'button', class: t.id === tab ? 'on' : null, onclick: () => { tab = t.id; render(); scrollTo(0, 0); } }, t.label)));
   const main = $('#main'), t = TABS.find(x => x.id === tab);
   main.replaceChildren();
-  if (!loadedAt) main.append(h('div', { class: 'banner' }, 'Ini isi website Anda saat ini. Belum ada yang tersimpan di database.'));
+  if (!loadedAt) main.append(h('div', { class: 'banner' }, 'This is your website as it is now. Nothing has been saved to the database yet.'));
   if (t.render) t.render(main);
   else {
     main.append(langBar());
@@ -615,12 +615,12 @@ function render(){
 
 $('#btnSave').onclick = save;
 $('#btnPreview').onclick = () => {
-  try { localStorage.setItem('cms_preview', JSON.stringify(data)); } catch (e) { return toast('Browser menolak menyimpan pratinjau.', true); }
+  try { localStorage.setItem('cms_preview', JSON.stringify(data)); } catch (e) { return toast('The browser refused to store the preview.', true); }
   const page = { journey: 'journey.html', projects: 'project.html' }[tab] || 'index.html';
   window.open('/' + page + '?preview=1&lang=' + editLang, '_blank');
 };
 $('#btnLogout').onclick = async () => {
-  if (isDirty() && !confirm('Ada perubahan yang belum disimpan. Tetap keluar?')) return;
+  if (isDirty() && !confirm('You have unsaved changes. Log out anyway?')) return;
   try { await api('/auth/v1/logout?scope=local', { method: 'POST' }); } catch (e) {}
   storeSession(null); data = null;
   try { localStorage.removeItem('cms_preview'); } catch (e) {}

@@ -52,19 +52,19 @@ portfolio/
 
 ## Project case study pages
 
-Every project can have its own page at `/work/<slug>` (template: `case.html`). In the admin, open a project (tab Project) and turn on "Aktifkan halaman studi kasus". Clicking that project on the Project page then opens its page instead of the pop-up. Selected works on Home and the Journey list always keep the pop-up; projects without a case study keep the pop-up everywhere.
+Every project can have its own page at `/work/<slug>` (template: `case.html`). In the admin, open a project (tab Project) and turn on "Enable case study page". Clicking that project on the Project page then opens its page instead of the pop-up. Selected works on Home and the Journey list always keep the pop-up; projects without a case study keep the pop-up everywhere.
 
 - **Fixed layout, free photo arrangement.** Title, intro, text blocks and the details list at the bottom look the same for every project. You choose the photo arrangement per block: 1 full-width photo, 2 or 3 side by side, or one big + one small (either side).
 - **Details list** (The work, Design notes, Client, Scope, ...) is free: add as many label + text rows as you need.
-- The address comes from the "Alamat halaman" field, or the project title when empty. The page also gets its own title, description, preview image and a "Next project" link.
+- The address comes from the "Page address" field, or the project title when empty. The page also gets its own title, description, preview image and a "Next project" link.
 - Fully bilingual: switch the admin to "Indonesia" to translate the intro, text blocks and details.
 - `vercel.json` rewrites `/work/:slug` to `case.html` (and gives link-preview crawlers the right tags through `api/og.js`). `sitemap.xml` is static, so add `/work/<slug>` lines to it by hand if you want Google to find the pages faster.
 
 ## SEO and languages
 
 - **Two languages (EN / ID).** A round `ID` / `EN` button next to the dark-mode toggle switches the whole site. The choice is remembered; the first visit follows `SEO → Bahasa awal pengunjung` (default: the visitor's browser language). A link ending in `?lang=id` opens the Indonesian version directly.
-- **Translations live in the admin panel.** In any content tab, choose `Indonesia` under "Bahasa yang diedit" and type the translation. An empty field falls back to English. Names, project titles, categories, organisations and client names are intentionally not translated. Lists (services, experience, ...) are matched to the English list by position; adding, deleting or moving an item in the English list moves its translation along automatically.
-- **Fixed interface words** (menu, buttons, aria labels, the 404 page) are editable in the admin tab "Teks tetap" (English and Indonesian columns). Defaults live in `content-default.js` under `ui`.
+- **Translations live in the admin panel.** In any content tab, choose `Indonesian` under "Language being edited" and type the translation. An empty field falls back to English. Names, project titles, categories, organisations and client names are intentionally not translated. Lists (services, experience, ...) are matched to the English list by position; adding, deleting or moving an item in the English list moves its translation along automatically.
+- **Fixed interface words** (menu, buttons, aria labels, the 404 page) are editable in the admin tab "Fixed texts" (English and Indonesian columns). Defaults live in `content-default.js` under `ui`.
 - **SEO tab in the admin.** Per-page title and description (with character counters and a Google preview), keywords, share image, Search Console verification code, `noindex`, and the profile data used for Google's structured data. Page titles, descriptions, canonical, `hreflang`, Open Graph / Twitter tags and JSON-LD are updated by `cms.js` on every page load.
 - **Link previews (WhatsApp, Facebook, X, LinkedIn, Telegram, ...)** also follow the admin values: `vercel.json` sends only those crawlers to `api/og.js`, which fills the `<meta>` tags from the database. Normal visitors still get the static files. Previews are cached by the platforms and by Vercel for a few minutes, and WhatsApp may keep an old preview for days; use the Facebook Sharing Debugger to refresh. Optional env vars `SUPABASE_URL` / `SUPABASE_KEY` override the values read from `config.js`.
 - Switching language reloads the page without replaying the loading animation.
