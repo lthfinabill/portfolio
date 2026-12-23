@@ -462,3 +462,4 @@ html.pin .curtain{position:sticky;z-index:0;transform-origin:50% 30%;scale:calc(
 html.pin .sw{opacity:.2;transition:opacity .25s linear}
 html.pin .sw.on{opacity:1}
 .tl::after{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--accent);transform-origin:50% 0;transform:scaleY(var(--tp,1))}
+html.pin .portrait img{scale:var(--pz,1)}

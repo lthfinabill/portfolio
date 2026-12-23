@@ -27,7 +27,7 @@
         (seperti mengetik). Paragraf di bawahnya menyala dengan cara yang sama tanpa menempel.
      3) Journey: garis timeline terisi mengikuti scroll. */
   const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
-  let curtain=null,lead=null,pw=null,leadWords=[],subs=[];
+  let curtain=null,lead=null,pw=null,leadWords=[],subs=[],portrait=null,portSticky=false;
   function splitWords(el){
     const out=[];
     (function walk(n){
@@ -47,6 +47,7 @@
   }
   function pinLayout(){
     const vh=innerHeight;
+    portrait=$('.portrait');portSticky=!!portrait&&getComputedStyle(portrait).position==='sticky';
     if(curtain)curtain.style.top=Math.min(0,vh-curtain.offsetHeight)+'px';   /* bagian yang lebih tinggi dari layar menempel di dasarnya */
     if(lead&&pw){
       const h=lead.offsetHeight;
@@ -91,6 +92,10 @@
     if(lead&&pw&&leadWords.length){
       const top=parseFloat(lead.style.top)||0,r=pw.getBoundingClientRect();
       setOn(leadWords,cl((top+vh*.25-r.top)/(vh*1.1),0,1));
+    }
+    if(portrait){   /* foto About: zoom pelan saat di-scroll turun */
+      const ref=portSticky?portrait.parentElement:portrait,r=ref.getBoundingClientRect();
+      portrait.style.setProperty('--pz',(1+cl((vh-r.top)/(vh+r.height),0,1)*.14).toFixed(4));
     }
     subs.forEach(s=>{const r=s.el.getBoundingClientRect();setOn(s.words,cl((vh*.88-r.top)/(vh*.4+r.height*.55),0,1))});
     $$('.tl').forEach(t=>{const r=t.getBoundingClientRect();t.style.setProperty('--tp',cl((vh*.65-r.top)/r.height,0,1).toFixed(3))});
