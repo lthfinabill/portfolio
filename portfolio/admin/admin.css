@@ -93,3 +93,5 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .serp .t{font-size:19px;line-height:1.3;color:#1a0dab;margin:2px 0}
 .serp .d{font-size:13px;line-height:1.5;color:#4d5156}
 .count{margin-top:4px}
+.subitem{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;display:grid;gap:12px}
+.sublist{margin-bottom:10px}

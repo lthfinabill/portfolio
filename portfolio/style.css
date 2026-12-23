@@ -463,3 +463,38 @@ html.pin .sw{opacity:.2;transition:opacity .25s linear}
 html.pin .sw.on{opacity:1}
 .tl::after{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--accent);transform-origin:50% 0;transform:scaleY(var(--tp,1))}
 html.pin .portrait img{scale:var(--pz,1)}
+
+/* ===== halaman studi kasus (/work/nama-project) ===== */
+.cs-hero{padding-top:clamp(130px,16vw,190px)}
+.cs-back{display:inline-flex;gap:8px;color:var(--muted);transition:color .25s}
+.cs-back:hover{color:var(--ink)}
+.cs-tags{display:block;color:var(--muted);margin-top:clamp(22px,3vw,34px)}
+.cs-hero h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(3.4rem,13vw,11rem);line-height:.86;letter-spacing:.005em;margin-top:12px;overflow-wrap:anywhere}
+.cs-sub{max-width:58ch;color:var(--muted);font-size:clamp(1.05rem,1.6vw,1.3rem);margin-top:22px}
+.cs-sub p{margin:0 0 .7em}
+.cs-fig{margin:0;border-radius:14px;overflow:hidden;background:var(--card)}
+.cs-fig img{display:block;width:100%;height:auto}
+.cs-cover{margin-top:clamp(28px,4vw,52px)}
+.cs-row{display:grid;gap:clamp(10px,1.6vw,20px);margin-top:clamp(10px,1.6vw,20px)}
+.cs-two{grid-template-columns:1fr 1fr}
+.cs-three{grid-template-columns:repeat(3,1fr)}
+.cs-big-left{grid-template-columns:2fr 1fr}
+.cs-big-right{grid-template-columns:1fr 2fr}
+.cs-row .cs-fig{height:100%}
+.cs-row.cs-two .cs-fig img,.cs-row.cs-three .cs-fig img,.cs-row.cs-big-left .cs-fig img,.cs-row.cs-big-right .cs-fig img{height:100%;object-fit:cover}
+.cs-text{max-width:900px;margin:clamp(44px,7vw,110px) 0 clamp(34px,5vw,70px)}
+.cs-text h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(2.2rem,6vw,5rem);line-height:.92;margin-bottom:.45em}
+.cs-text p{font-size:clamp(1.1rem,1.9vw,1.6rem);line-height:1.45;margin:0 0 .8em}
+.cs-info{margin-top:clamp(56px,8vw,120px);border-top:1px solid var(--line)}
+.cs-i{display:grid;grid-template-columns:minmax(120px,260px) 1fr;gap:20px;padding:clamp(20px,3vw,32px) 0;border-bottom:1px solid var(--line)}
+.cs-i .mono{color:var(--muted);text-transform:uppercase;font-size:.78rem;letter-spacing:.12em;padding-top:.4em}
+.cs-i p{font-size:clamp(1.05rem,1.7vw,1.45rem);line-height:1.45;max-width:62ch;margin:0 0 .6em}
+.cs-acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:clamp(28px,4vw,44px)}
+.cs-next{display:block;text-align:center;margin:clamp(64px,10vw,140px) 0 clamp(64px,10vw,120px)}
+.cs-next .mono{color:var(--muted)}
+.cs-next b{display:block;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(2.6rem,9vw,8rem);line-height:.9;margin-top:12px;transition:color .3s;overflow-wrap:anywhere}
+.cs-next:hover b{color:var(--accent)}
+@media (max-width:700px){
+  .cs-three,.cs-big-left,.cs-big-right{grid-template-columns:1fr}
+  .cs-i{grid-template-columns:1fr;gap:8px}
+}

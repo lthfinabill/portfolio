@@ -2,6 +2,21 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/work/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|WhatsApp|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|Pinterest|SkypeUriPreview|Embedly|redditbot).*"
+        }
+      ],
+      "destination": "/api/og?page=case&slug=:slug"
+    },
+    {
+      "source": "/work/:slug",
+      "destination": "/case.html"
+    },
+    {
       "source": "/",
       "has": [
         {

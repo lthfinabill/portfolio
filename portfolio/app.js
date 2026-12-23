@@ -141,7 +141,7 @@
       if(el.matches('.marquee,.cl-mask'))return;        /* teks/logo yang berjalan tidak diberi efek scroll */
       if(el.matches('.sec-head')){el.classList.remove('rv');return}   /* judul & nomor judul: tanpa efek scroll */
       if(el.matches('.lead,.about-text .sub')){el.classList.remove('rv');return} /* diatur oleh efek teks di bawah */
-      const type=el.matches('.portrait,.wcard,.fan')?'media'
+      const type=el.matches('.portrait,.wcard,.fan,.cs-fig')?'media'
         :el.matches('.svc,.tl-item')?'item'
         :el.matches('.more,.about-cta')?'pop':'text';
       add(el,0,type);

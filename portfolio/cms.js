@@ -244,5 +244,7 @@
     }).catch(e => { console.error(e); reveal(); });
   }
 
-  window.CMS = { start, esc, fmt, plain, safeUrl, logoSrc, logoFallback, t, setLang, applyUi, langButton, pickLang, overlay, get lang(){ return lang; } };
+  const slugify = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const caseUrl = p => p && p.case && p.case.enabled ? '/work/' + (slugify(p.slug) || slugify(p.title)) : '';
+  window.CMS = { caseUrl, slugify, start, esc, fmt, plain, safeUrl, logoSrc, logoFallback, t, setLang, applyUi, langButton, pickLang, overlay, get lang(){ return lang; } };
 })();

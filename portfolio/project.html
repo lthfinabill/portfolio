@@ -162,7 +162,7 @@ CMS.start(function(C){
     $('#pjLink').href=CMS.safeUrl(w.link)||'#';$('#pjLink').hidden=!w.link;
   }
   function step(d){const v=visible();if(!v.length)return;const k=v.indexOf(cur);fill(v[(k+d+v.length)%v.length])}
-  grid.addEventListener('click',e=>{const c=e.target.closest('.wcard');if(!c)return;fill(+c.dataset.i);openModal('projModal')});
+  grid.addEventListener('click',e=>{const c=e.target.closest('.wcard');if(!c)return;const u=CMS.caseUrl(works[+c.dataset.i]);if(u){location.href=u;return}fill(+c.dataset.i);openModal('projModal')});
   $('#pjPrev').onclick=()=>step(-1);
   $('#pjNext').onclick=()=>step(1);
   addEventListener('keydown',e=>{

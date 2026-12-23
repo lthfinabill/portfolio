@@ -2,7 +2,8 @@
    Crawler mereka tidak menjalankan JavaScript, jadi tag <meta> harus sudah benar di HTML.
    vercel.json mengarahkan hanya permintaan dari crawler ke fungsi ini; pengunjung biasa tetap
    dilayani file statis. Kalau ada yang gagal, HTML aslinya dikirim apa adanya. */
-const FILES = { home: '/index.html', project: '/project.html', journey: '/journey.html' };
+const FILES = { home: '/index.html', project: '/project.html', journey: '/journey.html', case: '/case.html' };
+const slugify = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
 
@@ -25,10 +26,11 @@ function setTag(html, attr, name, value){
   return re.test(html) ? html.replace(re, () => tag) : html.replace('</head>', () => tag + '\n</head>');
 }
 
-function inject(html, page, S, lang, site){
-  const pg = S[page] || {}, path = page === 'home' ? '/' : '/' + page;
+function inject(html, page, S, lang, site, extra){
+  const pg = extra ? { title: extra.title, description: extra.description } : S[page] || {}, path = extra ? extra.path : page === 'home' ? '/' : '/' + page;
   const url = site + path + (lang === 'id' ? '?lang=id' : '');
-  const img = S.ogImage ? (/^https?:/i.test(S.ogImage) ? S.ogImage : site + '/' + String(S.ogImage).replace(/^\/+/, '')) : '';
+  const rawImg = (extra && extra.image) || S.ogImage;
+  const img = rawImg ? (/^https?:/i.test(rawImg) ? rawImg : site + '/' + String(rawImg).replace(/^\/+/, '')) : '';
   if (pg.title) {
     html = html.replace(/<title>[\s\S]*?<\/title>/i, () => '<title>' + esc(pg.title) + '</title>');
     html = setTag(html, 'property', 'og:title', pg.title); html = setTag(html, 'name', 'twitter:title', pg.title);
@@ -74,7 +76,16 @@ module.exports = async (req, res) => {
         const q = req.query && req.query.lang;
         const lang = q === 'id' || q === 'en' ? q : (d.seo.defaultLang === 'id' ? 'id' : 'en');
         const S = lang === 'id' ? overlay(d.seo, d.id && d.id.seo) : d.seo;
-        html = inject(html, page, S, lang, String(S.siteUrl || origin).replace(/\/+$/, ''));
+        let extra = null;
+        if (page === 'case') {
+          const projects = lang === 'id' ? overlay(d.projects || [], d.id && d.id.projects) : (d.projects || []);
+          const want = slugify(decodeURIComponent(String((req.query && req.query.slug) || '')));
+          const p = projects.find(x => x && x.case && x.case.enabled && (slugify(x.slug) || slugify(x.title)) === want);
+          if (!p) throw new Error('no case');
+          const text = String(p.case.intro || p.desc || '').replace(/\*/g, '').slice(0, 200);
+          extra = { title: p.title + ' | ' + (S.siteName || ''), description: text, image: p.cover, path: '/work/' + want };
+        }
+        html = inject(html, page, S, lang, String(S.siteUrl || origin).replace(/\/+$/, ''), extra);
       }
     }
   } catch (e) { /* pakai HTML asli */ }

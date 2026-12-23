@@ -270,17 +270,33 @@ const journeyItem = [
   f('logo', 'Logo', 'image'), f('points', 'Poin keterangan (opsional)', 'lines', { hint: 'Satu poin per baris.' }),
   f('ph', 'Tandai sebagai placeholder (bingkai putus-putus)', 'bool')
 ];
+const BLOCK_TYPES = [['text', 'Teks (judul + paragraf)'], ['full', '1 foto lebar penuh'], ['two', '2 foto sejajar'], ['three', '3 foto sejajar'], ['big-left', 'Foto besar di kiri + kecil di kanan'], ['big-right', 'Foto kecil di kiri + besar di kanan']];
+const caseFields = [
+  f('slug', 'Alamat halaman', 'text', { hint: 'Contoh: bubble → /work/bubble. Kosong = dibuat dari judul.', notr: true }),
+  f('case.enabled', 'Aktifkan halaman studi kasus (klik project membuka halaman sendiri, bukan pop-up)', 'bool'),
+  f('case.hero', 'Gambar utama di atas (kosong = foto sampul)', 'image'),
+  f('case.intro', 'Pengantar singkat di bawah judul', 'textarea', { hint: 'Pisahkan paragraf dengan satu baris kosong.' }),
+  f('case.blocks', 'Isi halaman: teks dan foto, urut dari atas', 'sublist', { add: 'Tambah blok', itemLabel: 'Blok',
+    itemTitle: it => (BLOCK_TYPES.find(b => b[0] === it.type) || [0, 'Blok'])[1] + (it.heading ? ' · ' + it.heading : ''),
+    make: () => ({ type: 'full', heading: '', body: [], img1: '', img2: '', img3: '' }),
+    hint: 'Layout teks dan rincian sama untuk semua project. Susunan foto bebas kamu atur per blok.',
+    fields: [f('type', 'Jenis blok', 'select', { options: BLOCK_TYPES }), f('heading', 'Judul (khusus blok teks)'), f('body', 'Paragraf (khusus blok teks)', 'paragraphs'),
+      f('img1', 'Foto 1', 'image'), f('img2', 'Foto 2 (blok 2 atau 3 foto)', 'image'), f('img3', 'Foto 3 (blok 3 foto)', 'image')] }),
+  f('case.info', 'Rincian di bagian bawah (mis. The work, Design notes, Client, Scope)', 'sublist', { add: 'Tambah rincian', itemLabel: 'Rincian',
+    itemTitle: it => it.label || 'Rincian', make: () => ({ label: '', text: '' }),
+    fields: [f('label', 'Judul kecil (mis. Scope)'), f('text', 'Isi', 'textarea')] })
+];
 const newJourney = () => ({ period: '', role: 'Entri baru', org: '', logo: '', points: [], ph: false });
 
 const TABS = [
   { id: 'projects', label: 'Project', groups: [
     { title: 'Project portofolio', list: 'projects', add: 'Tambah project', top: true, titleKey: 'title', thumb: 'cover',
       hint: 'Urutan di sini = urutan di website.',
-      make: () => ({ title: 'Project baru', tags: 'Branding, Logo Design', cover: '', gif: '', link: '', desc: '', showProject: true, showHome: false, showJourney: false }),
+      make: () => ({ title: 'Project baru', tags: 'Branding, Logo Design', cover: '', gif: '', link: '', desc: '', showProject: true, showHome: false, showJourney: false, slug: '', case: { enabled: false, hero: '', intro: '', blocks: [], info: [] } }),
       fields: [f('title', 'Judul', 'text', { notr: true }), f('tags', 'Kategori', 'text', { hint: 'Pisahkan dengan koma. Dipakai untuk tombol filter.', notr: true }),
         f('cover', 'Foto sampul', 'image'), f('gif', 'GIF saat kursor di atas (opsional)', 'image'),
         f('link', 'Tautan detail (Behance, dll.)', 'url'), f('desc', 'Deskripsi di pop-up', 'textarea'),
-        f('showProject', 'Tampilkan di halaman Project', 'bool'), f('showHome', 'Tampilkan di slider Beranda', 'bool'), f('showJourney', 'Tampilkan di halaman Journey', 'bool')] },
+        f('showProject', 'Tampilkan di halaman Project', 'bool'), f('showHome', 'Tampilkan di slider Beranda', 'bool'), f('showJourney', 'Tampilkan di halaman Journey', 'bool'), ...caseFields] },
     { title: 'Teks halaman Project', fields: [f('projectPage.label', 'Label kecil'), f('projectPage.title', 'Judul besar', 'text', { hint: STAR }), f('projectPage.intro', 'Pengantar', 'textarea'),
       f('projectPage.more.label', 'Teks tombol Behance'), f('projectPage.more.url', 'Tautan tombol Behance', 'url'), f('projectPage.startLabel', 'Teks tombol kontak'), f('projectPage.buttonLabel', 'Teks tombol di pop-up')] }
   ] },
@@ -360,6 +376,21 @@ function field(def, obj, onChange, base){
   const set = v => { writeAt(obj, def.key, v); mark(); onChange && onChange(def.key); };
   const hint = def.hint && h('span', { class: 'hint' }, def.hint);
 
+  if (def.type === 'sublist') {
+    const rd = () => cur() || [];
+    const arr = () => { let a = cur(); if (!Array.isArray(a)) { a = []; writeAt(obj, def.key, a); } return a; };
+    const box = h('div', { class: 'sublist' });
+    const act = (txt, name, fn, cls) => h('button', { type: 'button', class: 'btn icon ' + (cls || ''), title: name, 'aria-label': name, onclick: fn }, txt);
+    const draw = () => box.replaceChildren(...rd().map((it, i) => h('div', { class: 'subitem' },
+      h('div', { class: 'acts' }, h('strong', {}, (i + 1) + '. ' + def.itemTitle(it)),
+        act('↑', 'Naikkan', () => { const a = arr(), j = i - 1; if (j < 0) return; [a[i], a[j]] = [a[j], a[i]]; if (def.abs) mirror(def.abs, 'swap', i, j); mark(); draw(); }),
+        act('↓', 'Turunkan', () => { const a = arr(), j = i + 1; if (j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; if (def.abs) mirror(def.abs, 'swap', i, j); mark(); draw(); }),
+        act('Hapus', 'Hapus', () => { if (!confirm('Hapus ' + def.itemLabel.toLowerCase() + ' ini?')) return; arr().splice(i, 1); if (def.abs) mirror(def.abs, 'del', i); mark(); draw(); }, 'danger')),
+      ...def.fields.map(d => field(d, it, () => { mark(); })))));
+    draw();
+    return h('div', { class: 'field' }, h('span', { class: 'lbl' }, def.label), hint, box, btn('+ ' + def.add, () => { arr().push(def.make()); mark(); draw(); }, 'primary'));
+  }
+
   if (def.type === 'bool')
     return h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: !!cur(), onchange: e => set(e.target.checked) }), def.label);
 
@@ -431,7 +462,7 @@ function listGroup(g){
     label();
     const act = (txt, name, fn, cls) => h('button', { type: 'button', class: 'btn icon ' + (cls || ''), title: name, 'aria-label': name, onclick: e => { e.preventDefault(); fn(); } }, txt);
     const body = h('div', { class: 'item-body' });
-    const fill = () => { if (!body.children.length) body.append(...g.fields.map(d => field(d, item, key => { if (key === g.titleKey || key === g.subKey || key === g.thumb) label(); }))); };
+    const fill = () => { if (!body.children.length) body.append(...g.fields.map(d => field(d.type === 'sublist' ? Object.assign({}, d, { abs: g.list + '.' + i + '.' + d.key }) : d, item, key => { if (key === g.titleKey || key === g.subKey || key === g.thumb) label(); }))); };
     const el = h('details', { class: 'item', open: openItems.has(item), ontoggle: () => { if (el.open) { openItems.add(item); fill(); } else openItems.delete(item); } },
       h('summary', {}, g.thumb && pic, title,
         act('↑', 'Naikkan', () => move(i, -1)), act('↓', 'Turunkan', () => move(i, 1)),
@@ -524,8 +555,8 @@ const TRANS = ['text', 'textarea', 'lines', 'paragraphs'];
 const transFields = fields => fields.filter(d => TRANS.includes(d.type) && !d.notr);
 const trDef = (d, prefix) => Object.assign({}, d, { key: (prefix ? prefix + '.' : '') + d.key });
 function idGroup(g){
-  const fields = transFields(g.fields);
-  if (g.notr || !fields.length) return null;
+  const fields = transFields(g.fields), subs = g.fields.filter(d => d.type === 'sublist');
+  if (g.notr || (!fields.length && !subs.length)) return null;
   const root = data.id;
   if (!g.list)
     return h('section', { class: 'card fields' }, h('h2', {}, g.title), fields.map(d => field(trDef(d), root, null, data)));
@@ -533,7 +564,15 @@ function idGroup(g){
   getAt(data, g.list).forEach((item, i) => {
     const title = (item[g.titleKey] || '(tanpa judul)') + (g.subKey && item[g.subKey] ? ' · ' + item[g.subKey] : '');
     const body = h('div', { class: 'item-body' });
-    const el = h('details', { class: 'item', ontoggle: () => { if (el.open && !body.children.length) body.append(...fields.map(d => field(trDef(d, g.list + '.' + i), root, null, data))); } },
+    const fill = () => {
+      body.append(...fields.map(d => field(trDef(d, g.list + '.' + i), root, null, data)));
+      subs.forEach(sd => (readAt(data, g.list + '.' + i + '.' + sd.key) || []).forEach((it, j) => {
+        const sf = transFields(sd.fields);
+        if (sf.length) body.append(h('div', { class: 'subitem' }, h('strong', {}, sd.label.split(' (')[0] + ' ' + (j + 1) + ': ' + sd.itemTitle(it)),
+          ...sf.map(d => field(trDef(d, g.list + '.' + i + '.' + sd.key + '.' + j), root, null, data))));
+      }));
+    };
+    const el = h('details', { class: 'item', ontoggle: () => { if (el.open && !body.children.length) fill(); } },
       h('summary', {}, h('span', { class: 'item-title' }, title)), body);
     box.append(el);
   });
