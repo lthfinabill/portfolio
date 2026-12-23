@@ -478,7 +478,7 @@ window.CMS_DEFAULT = {
     "author": "Luthfi Nabil Ramadhan",
     "keywords": "graphic designer Bogor, Luthfi Nabil Ramadhan, branding specialist, logo design, digital illustration, graphic design Indonesia",
     "ogImage": "assets/personalphoto.jpg",
-    "verification": "",
+    "verification": "-_RwMDYrPDELpgsf0ZX8KQnAD6sp4oyvGcSIKfnzdcY",
     "noindex": false,
     "defaultLang": "auto",
     "jobTitle": "Graphic Designer & Branding Specialist",
