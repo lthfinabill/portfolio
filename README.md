@@ -92,6 +92,7 @@ Other details:
 - **Pinned scroll and scrubbing:**
   - The top of every page (Home hero, Project and Journey headers) stays pinned while the rest of the page slides over it; it shrinks and fades as it gets covered.
   - Home: the opening sentence of About stays pinned on screen and its words light up one by one as you scroll, like typing. The paragraphs below light up the same way without pinning.
+  - Home: the About photo zooms in slightly as you scroll down.
   - Journey: the timeline line fills as you scroll.
 - **Selected works (Home):** a fan of cards. Swipe, drag, use the arrows or the keyboard. The project title and link below change with the active card. Card shape is set by `--fw` and `aspect-ratio` in the `.fan` rules in `style.css`.
 - **Project page:** two staggered columns of cards with number, title and category under each image.
