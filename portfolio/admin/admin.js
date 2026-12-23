@@ -323,6 +323,7 @@ const TABS = [
     { title: 'Halaman Journey', seoPage: 'journey', fields: [f('seo.journey.title', 'Judul di Google', 'text', { max: 60 }), f('seo.journey.description', 'Deskripsi di Google', 'textarea', { max: 160 })] },
     { title: 'Data untuk Google (profil orang)', fields: [f('seo.jobTitle', 'Profesi'), f('seo.city', 'Kota', 'text', { notr: true }), f('seo.country', 'Kode negara', 'text', { hint: 'Dua huruf, mis. ID.', notr: true })] }
   ] },
+  { id: 'ui', label: 'Teks tetap', render: renderUi },
   { id: 'media', label: 'Media', render: renderMedia },
   { id: 'settings', label: 'Pengaturan', render: renderSettings }
 ];
@@ -407,11 +408,20 @@ function field(def, obj, onChange, base){
   return h('label', { class: 'field' }, h('span', { class: 'lbl' }, def.label), auto && h('span', { class: 'hint' }, auto), control, count);
 }
 
+/* terjemahan daftar ikut bergeser saat item English ditambah, dihapus, atau ditukar, supaya tetap cocok */
+function mirror(list, op, i, j){
+  const a = readAt(data.id, list);
+  if (!Array.isArray(a)) return;
+  const pad = n => { while (a.length < n) a.push(null); };
+  if (op === 'swap') { pad(Math.max(i, j) + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  else if (op === 'del') { if (i < a.length) a.splice(i, 1); }
+  else if (op === 'add') { if (i === 0) a.unshift(null); else if (i < a.length) a.splice(i, 0, null); }
+}
 function listGroup(g){
   const box = h('div', { class: 'list' });
   const arr = () => getAt(data, g.list);
   const redraw = () => { box.replaceChildren(...arr().map(row)); mark(); };
-  function move(i, d){ const a = arr(), j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; redraw(); }
+  function move(i, d){ const a = arr(), j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; mirror(g.list, 'swap', i, j); redraw(); }
   function row(item, i){
     const title = h('span', { class: 'item-title' }), pic = h('span', {});
     const label = () => {
@@ -425,7 +435,7 @@ function listGroup(g){
     const el = h('details', { class: 'item', open: openItems.has(item), ontoggle: () => { if (el.open) { openItems.add(item); fill(); } else openItems.delete(item); } },
       h('summary', {}, g.thumb && pic, title,
         act('↑', 'Naikkan', () => move(i, -1)), act('↓', 'Turunkan', () => move(i, 1)),
-        act('Hapus', 'Hapus', () => { if (confirm('Hapus "' + (item[g.titleKey] || 'item ini') + '"?')) { arr().splice(i, 1); redraw(); } }, 'danger')),
+        act('Hapus', 'Hapus', () => { if (confirm('Hapus "' + (item[g.titleKey] || 'item ini') + '"?')) { arr().splice(i, 1); mirror(g.list, 'del', i); redraw(); } }, 'danger')),
       body);
     if (openItems.has(item)) fill();
     return el;
@@ -433,7 +443,7 @@ function listGroup(g){
   box.replaceChildren(...arr().map(row));
   const add = btn('+ ' + g.add, () => {
     const item = g.make(); openItems.add(item);
-    g.top ? arr().unshift(item) : arr().push(item);
+    if (g.top) { arr().unshift(item); mirror(g.list, 'add', 0); } else arr().push(item);
     redraw();
     box.children[g.top ? 0 : box.children.length - 1].scrollIntoView({ behavior: 'smooth', block: 'center' });
   }, 'primary');
@@ -465,6 +475,15 @@ function renderMedia(main){
   main.append(h('section', { class: 'card' }, h('h2', {}, 'Media'), drop,
     h('p', { class: 'hint' }, 'Daftar ini hanya berisi file yang diunggah lewat panel. Gambar lama di folder assets/ tidak muncul di sini.'), grid));
   show();
+}
+
+function renderUi(main){
+  const rows = Object.keys(data.ui.en).map(k => h('div', { class: 'field' }, h('span', { class: 'lbl' }, k),
+    h('div', { class: 'acts' },
+      h('input', { value: data.ui.en[k] || '', 'aria-label': k + ' English', placeholder: 'English', oninput: e => { data.ui.en[k] = e.target.value; mark(); } }),
+      h('input', { value: (data.ui.id || {})[k] || '', 'aria-label': k + ' Indonesia', placeholder: 'Indonesia', oninput: e => { data.ui.id = data.ui.id || {}; data.ui.id[k] = e.target.value; mark(); } }))));
+  main.append(h('section', { class: 'card fields' }, h('h2', {}, 'Teks tetap di website'),
+    h('p', { class: 'hint' }, 'Kata-kata menu, tombol, label aksesibilitas, dan halaman 404. Kolom kiri English, kolom kanan Indonesia. Kalau Indonesia kosong, dipakai English. Boleh memakai tag <em> dan <br>.'), rows));
 }
 
 function renderSettings(main){
