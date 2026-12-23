@@ -642,7 +642,10 @@ window.CMS_DEFAULT = {
       "nf2": "Looks like this page wandered off the artboard. It may have been moved, removed, or never existed.",
       "nfHome": "Back to home",
       "nfWorks": "See my works",
-      "nfTitle": "404 — Page not found | Luthfi Nabil Ramadhan"
+      "nfTitle": "404 — Page not found | Luthfi Nabil Ramadhan",
+      "csBack": "All projects",
+      "csNext": "Next project",
+      "csMissing": "Project not found"
     },
     "id": {
       "nav.home": "Beranda",
@@ -681,7 +684,10 @@ window.CMS_DEFAULT = {
       "nf2": "Sepertinya halaman ini tersesat dari artboard. Mungkin sudah dipindahkan, dihapus, atau memang belum pernah ada.",
       "nfHome": "Kembali ke beranda",
       "nfWorks": "Lihat karya saya",
-      "nfTitle": "404 — Halaman tidak ditemukan | Luthfi Nabil Ramadhan"
+      "nfTitle": "404 — Halaman tidak ditemukan | Luthfi Nabil Ramadhan",
+      "csBack": "Semua proyek",
+      "csNext": "Proyek berikutnya",
+      "csMissing": "Proyek tidak ditemukan"
     }
   }
 };

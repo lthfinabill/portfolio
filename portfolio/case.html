@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/preloader.js"></script>
+<title>Project | Luthfi Nabil Ramadhan — Graphic Designer</title>
+<meta name="description" content="Selected works by Luthfi Nabil Ramadhan: logo design, brand identity and branding projects.">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Project | Luthfi Nabil Ramadhan — Graphic Designer">
+<meta property="og:description" content="Selected works by Luthfi Nabil Ramadhan: logo design, brand identity and branding projects.">
+<meta property="og:url" content="https://www.luthfinabilramadhan.my.id/project">
+<meta property="og:image" content="https://www.luthfinabilramadhan.my.id/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Luthfi Nabil Ramadhan, Graphic Designer based in Bogor, Indonesia">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.luthfinabilramadhan.my.id/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&family=Outfit:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script src="/config.js"></script>
+<script src="/content-default.js"></script>
+<script src="/cms.js"></script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="cur" id="cur"></div>
+
+<div class="bookmark-wrap"><a class="bookmark" href="/" aria-label="Back to home" data-i18n-aria="aria.home"><img data-cms-src="site.logo" src="/assets/logobook.png" alt="Luthfi Nabil Ramadhan logo" onerror="this.onerror=null;this.src='/assets/favicon.png'"></a></div>
+
+<header class="nav" id="nav">
+  <ul>
+    <li><a href="/" data-i18n="nav.home">Home</a></li>
+    <li><a href="/project" class="active" data-i18n="nav.project">Project</a></li>
+    <li><a href="/journey" data-i18n="nav.journey">Journey</a></li>
+    <li><a href="#connect" data-i18n="nav.connect">Connect!</a></li>
+  </ul>
+  <button class="icon-btn" id="theme" aria-label="Toggle dark mode" data-i18n-aria="aria.theme">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+  <button class="icon-btn burger" id="burger" aria-label="Menu" data-i18n-aria="aria.menu">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+  </button>
+</header>
+
+<main class="case" id="case">
+  <div class="wrap">
+    <header class="cs-hero">
+      <a class="cs-back mono" href="/project"><span aria-hidden="true">←</span> <span data-i18n="csBack">All projects</span></a>
+      <span class="mono cs-tags" id="csTags"></span>
+      <h1 id="csTitle"></h1>
+      <p class="cs-sub" id="csSub"></p>
+    </header>
+    <figure class="cs-fig cs-cover rv" id="csCover"></figure>
+    <div id="csBlocks"></div>
+    <section class="cs-info" id="csInfo"></section>
+    <div class="cs-acts rv" id="csActs"></div>
+    <a class="cs-next rv" id="csNext" href="/project"><span class="mono" data-i18n="csNext">Next project</span><b></b></a>
+  </div>
+</main>
+
+
+<footer class="connect" id="connect">
+  <div class="conn-word" id="connWord"><span id="connText" aria-label="Connect">Connect!</span></div>
+  <div class="conn-links">
+    <a class="conn-mail" href="mailto:luthfinabilramadhan@gmail.com">luthfinabilramadhan@gmail.com</a>
+    <ul>
+      <li><a href="https://www.behance.net/lthfinabill" target="_blank" rel="noopener">Behance</a></li>
+      <li><a href="https://www.linkedin.com/in/luthfinabilramadhan/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.instagram.com/lthfinabill/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://wa.me/6281362685290" target="_blank" rel="noopener">WhatsApp</a></li>
+    </ul>
+  </div>
+  <p class="conn-copy">© <span data-year>2026</span> <span data-cms="site.copyright">Luthfi Nabil Ramadhan. All rights reserved.</span></p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="/app.js"></script>
+<script>
+CMS.start(function(C){
+  const esc=CMS.esc,fmt=CMS.fmt,$=s=>document.querySelector(s);
+  const abs=u=>!u?'':/^(https?:|data:|blob:|\/)/i.test(u)?u:'/'+u;
+  const slugify=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  const slugOf=p=>slugify(p.slug)||slugify(p.title);
+  const q=new URLSearchParams(location.search).get('p');
+  const m=location.pathname.match(/\/work\/([^/]+)/);
+  const want=slugify(decodeURIComponent(q||(m&&m[1])||''));
+  const list=C.projects.filter(p=>p.case&&p.case.enabled);
+  const p=list.find(x=>slugOf(x)===want);
+  if(!p){
+    document.title=CMS.t('csMissing');
+    $('#csTitle').textContent=CMS.t('csMissing');
+    $('#csCover').remove();$('#csNext').remove();
+    document.head.insertAdjacentHTML('beforeend','<meta name="robots" content="noindex">');
+    return;
+  }
+  const K=p.case,S=C.seo||{};
+  const para=t=>String(t||'').split(/\n{2,}/).map(x=>x.trim()).filter(Boolean).map(x=>'<p>'+fmt(x).replace(/\n/g,'<br>')+'</p>').join('');
+  const img=(u,alt)=>u?'<img src="'+esc(abs(u))+'" alt="'+esc(alt)+'" loading="lazy" decoding="async">':'';
+  /* kepala halaman */
+  const desc=K.intro||p.desc||'';
+  document.title=p.title+' | '+(S.siteName||'Luthfi Nabil Ramadhan');
+  const meta=(sel,mk,v)=>{let e=document.head.querySelector(sel);if(!e){e=mk();document.head.appendChild(e)}e.setAttribute(e.tagName==='LINK'?'href':'content',v)};
+  const mm=(n,v,prop)=>meta('meta['+(prop?'property':'name')+'="'+n+'"]',()=>{const e=document.createElement('meta');e.setAttribute(prop?'property':'name',n);return e},v);
+  const site=String(S.siteUrl||location.origin).replace(/\/+$/,''),url=site+'/work/'+slugOf(p)+(CMS.lang==='id'?'?lang=id':'');
+  mm('description',String(desc).replace(/\*/g,'').slice(0,200));mm('og:title',document.title,1);mm('og:description',String(desc).replace(/\*/g,'').slice(0,200),1);mm('og:url',url,1);
+  const ogi=p.cover?(/^https?:/i.test(p.cover)?p.cover:site+'/'+p.cover.replace(/^\/+/,'')):'';
+  if(ogi){mm('og:image',ogi,1);mm('twitter:image',ogi)}
+  meta('link[rel="canonical"]',()=>{const e=document.createElement('link');e.rel='canonical';return e},url);
+  /* isi */
+  $('#csTags').textContent=String(p.tags||'').split(',').map(t=>t.trim()).filter(Boolean).join(' · ');
+  $('#csTitle').textContent=p.title;
+  $('#csSub').innerHTML=para(K.intro);
+  $('#csSub').hidden=!K.intro;
+  $('#csCover').innerHTML=img(K.hero||p.cover,p.title);
+  const blocks=(K.blocks||[]).map(b=>{
+    if(b.type==='text')return '<section class="cs-text rv">'+(b.heading?'<h2>'+fmt(b.heading)+'</h2>':'')+(b.body||[]).map(x=>'<p>'+fmt(x)+'</p>').join('')+'</section>';
+    const ims=[b.img1,b.img2,b.img3].filter(Boolean);
+    if(!ims.length)return '';
+    return '<div class="cs-row cs-'+esc(b.type||'full')+'">'+ims.map(u=>'<figure class="cs-fig rv">'+img(u,p.title)+'</figure>').join('')+'</div>';
+  }).join('');
+  $('#csBlocks').innerHTML=blocks;
+  $('#csInfo').innerHTML=(K.info||[]).filter(r=>r.label||r.text).map(r=>'<div class="cs-i rv"><span class="mono">'+esc(r.label)+'</span><div>'+para(r.text)+'</div></div>').join('');
+  $('#csInfo').hidden=!$('#csInfo').children.length;
+  const L=CMS.safeUrl(p.link);
+  $('#csActs').innerHTML=(L?'<a class="btn" href="'+esc(L)+'" target="_blank" rel="noopener"><span>'+esc(C.projectPage.buttonLabel)+'</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>':'')+'<a class="btn ghost" href="#connect"><span>'+esc(C.projectPage.startLabel)+'</span></a>';
+  const i=list.indexOf(p),n=list[(i+1)%list.length];
+  if(list.length>1){$('#csNext').href='/work/'+slugOf(n);$('#csNext').querySelector('b').textContent=n.title}else $('#csNext').remove();
+  observeReveal();
+});
+</script>
+</body>
+</html>

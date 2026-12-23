@@ -50,6 +50,16 @@ portfolio/
 └── assets/              Images, logos, and PDF
 ```
 
+## Project case study pages
+
+Every project can have its own page at `/work/<slug>` (template: `case.html`). In the admin, open a project (tab Project) and turn on "Aktifkan halaman studi kasus". Clicking that project on Home, Project and Journey then opens the page instead of the pop-up; projects without it keep the pop-up.
+
+- **Fixed layout, free photo arrangement.** Title, intro, text blocks and the details list at the bottom look the same for every project. You choose the photo arrangement per block: 1 full-width photo, 2 or 3 side by side, or one big + one small (either side).
+- **Details list** (The work, Design notes, Client, Scope, ...) is free: add as many label + text rows as you need.
+- The address comes from the "Alamat halaman" field, or the project title when empty. The page also gets its own title, description, preview image and a "Next project" link.
+- Fully bilingual: switch the admin to "Indonesia" to translate the intro, text blocks and details.
+- `vercel.json` rewrites `/work/:slug` to `case.html` (and gives link-preview crawlers the right tags through `api/og.js`). `sitemap.xml` is static, so add `/work/<slug>` lines to it by hand if you want Google to find the pages faster.
+
 ## SEO and languages
 
 - **Two languages (EN / ID).** A round `ID` / `EN` button next to the dark-mode toggle switches the whole site. The choice is remembered; the first visit follows `SEO → Bahasa awal pengunjung` (default: the visitor's browser language). A link ending in `?lang=id` opens the Indonesian version directly.

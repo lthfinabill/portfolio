@@ -137,7 +137,7 @@ CMS.start(function(C){
   $('#expertise').innerHTML=J.expertise.map(s=>`<li>${esc(s)}</li>`).join('');
   $('#contacts').innerHTML=J.contacts.map(c=>{const u=CMS.safeUrl(c.url);
     return u?`<li><a href="${esc(u)}"${ext(u)}>${esc(c.label)}</a></li>`:`<li>${esc(c.label)}</li>`}).join('');
-  $('#projects').innerHTML=C.projects.filter(p=>p.showJourney).map((p,i)=>`<a class="pj-row" href="${esc(CMS.safeUrl(p.link)||'project.html')}" target="_blank" rel="noopener"><span class="mono">${pad(i+1)}</span><b>${esc(p.title)}</b><span class="mono">${esc(p.tags)}</span>${arrow}</a>`).join('');
+  $('#projects').innerHTML=C.projects.filter(p=>p.showJourney).map((p,i)=>`<a class="pj-row" href="${esc(CMS.caseUrl(p)||CMS.safeUrl(p.link)||'project.html')}"${CMS.caseUrl(p)?'':' target="_blank" rel="noopener"'}><span class="mono">${pad(i+1)}</span><b>${esc(p.title)}</b><span class="mono">${esc(p.tags)}</span>${arrow}</a>`).join('');
   /* sembunyikan bagian yang kosong */
   [['#exp',J.experience],['#edu',J.education],['#projects',C.projects.filter(p=>p.showJourney)]].forEach(([id,l])=>$(id).closest('section').hidden=!l.length);
 
