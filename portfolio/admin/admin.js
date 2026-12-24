@@ -322,7 +322,7 @@ const TABS = [
     { title: 'Other section titles', fields: [f('home.servicesTitle', 'Services title', 'text', { hint: STAR }), f('home.worksTitle', 'Works title'), f('home.worksMore.label', 'Button text under the slider'), f('home.worksMore.url', 'Its link', 'url'), f('home.clientsTitle', 'Clients title'), f('home.clientsNote', 'Clients note')] }
   ] },
   { id: 'site', label: 'Contact & Footer', groups: [
-    { title: 'General', fields: [f('site.email', 'Email', 'text', { notr: true }), f('site.footerWord', 'Big word in the footer'), f('site.copyright', 'Copyright text'), f('site.logo', 'Logo in the top-left corner', 'image')] },
+    { title: 'General', fields: [f('site.email', 'Email', 'text', { notr: true }), f('site.ccEmail', 'CC email (every email sent from the website is copied here)', 'text', { notr: true }), f('site.footerWord', 'Big word in the footer'), f('site.copyright', 'Copyright text'), f('site.logo', 'Logo in the top-left corner', 'image')] },
     { title: 'Social media links (footer)', notr: true, list: 'site.socials', add: 'Add link', titleKey: 'label', make: () => ({ label: 'New link', url: 'https://' }), fields: LINK }
   ] },
   { id: 'seo', label: 'SEO', groups: [

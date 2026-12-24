@@ -4,6 +4,7 @@ window.CMS_DEFAULT = {
   "site": {
     "logo": "assets/logobook.png",
     "email": "luthfinabilramadhan@gmail.com",
+    "ccEmail": "pesscreasyworks@gmail.com",
     "footerWord": "Connect!",
     "copyright": "Luthfi Nabil Ramadhan. All rights reserved.",
     "socials": [
@@ -645,7 +646,10 @@ window.CMS_DEFAULT = {
       "nfTitle": "404 — Page not found | Luthfi Nabil Ramadhan",
       "csBack": "All projects",
       "csNext": "Next project",
-      "csMissing": "Project not found"
+      "csMissing": "Project not found",
+      "mailSubject": "Your name - Short purpose",
+      "mailBody": "Hi Luthfi! (write your purpose here)",
+      "waText": "Hi Luthfi! (write your purpose here)"
     },
     "id": {
       "nav.home": "Beranda",
@@ -687,7 +691,10 @@ window.CMS_DEFAULT = {
       "nfTitle": "404 — Halaman tidak ditemukan | Luthfi Nabil Ramadhan",
       "csBack": "Semua proyek",
       "csNext": "Proyek berikutnya",
-      "csMissing": "Proyek tidak ditemukan"
+      "csMissing": "Proyek tidak ditemukan",
+      "mailSubject": "Nama kamu - Tujuan singkat",
+      "mailBody": "Hi Luthfi! (tulis tujuanmu di sini)",
+      "waText": "Hi Luthfi! (tulis tujuanmu di sini)"
     }
   }
 };
