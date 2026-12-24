@@ -520,3 +520,8 @@ html.pin .portrait img{scale:var(--pz,1)}
 @media (max-width:700px){.cs-quote{grid-template-columns:1fr}.cs-quote blockquote,.cs-who{grid-column:1;grid-row:auto}.cs-who{margin-top:6px}}
 .cs-cover{overflow:hidden}
 .cs-cover img{transform:scale(var(--cz,1));transform-origin:center;will-change:transform}
+.totop{position:fixed;right:clamp(14px,2.4vw,28px);bottom:clamp(14px,2.4vw,28px);width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;z-index:120;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .35s,transform .35s,visibility 0s .35s,background .25s,color .25s}
+.totop.show{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .35s,background .25s,color .25s}
+.totop:hover{background:var(--accent);color:var(--accent-ink)}
+.totop svg{width:18px;height:18px}
+@media print{.totop{display:none!important}}
