@@ -332,7 +332,7 @@ const TABS = [
       f('seo.keywords', 'Keywords', 'textarea', { hint: 'Separate with commas. The effect is small, but it does no harm.' }),
       f('seo.ogImage', 'Preview image when the link is shared', 'image', { hint: 'Ideal size 1200×630 px.' }),
       f('seo.verification', 'Google Search Console verification code (optional)', 'text', { hint: 'Paste the content="…" part of the verification meta tag.', notr: true }),
-      f('seo.defaultLang', 'Default visitor language', 'select', { options: [['auto', 'Automatic (follow the browser\'s language)'], ['en', 'Always English'], ['id', 'Always Indonesian']], hint: 'Visitors can still switch language with the ID/EN button.', notr: true }),
+      f('seo.defaultLang', 'Default visitor language', 'select', { options: [['en', 'English'], ['id', 'Indonesian']], hint: 'Visitors can still switch language with the ID/EN button.', notr: true }),
       f('seo.noindex', 'Hide from Google (noindex)', 'bool')] },
     { title: 'Home page', seoPage: 'home', fields: [f('seo.home.title', 'Title on Google', 'text', { max: 60 }), f('seo.home.description', 'Description on Google', 'textarea', { max: 160 })] },
     { title: 'Project page', seoPage: 'project', fields: [f('seo.project.title', 'Title on Google', 'text', { max: 60 }), f('seo.project.description', 'Description on Google', 'textarea', { max: 160 })] },
