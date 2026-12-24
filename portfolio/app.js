@@ -6,7 +6,7 @@
 
   /* theme */
   const root=document.documentElement;
-  try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)root.dataset.theme='dark'}catch(e){}
+  try{const t=localStorage.getItem('theme');root.dataset.theme=t==='light'||t==='dark'?t:'dark'}catch(e){root.dataset.theme='dark'}
   const tb=$('#theme');
   if(tb)tb.onclick=()=>{const n=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}};
 

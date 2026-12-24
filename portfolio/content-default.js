@@ -481,7 +481,7 @@ window.CMS_DEFAULT = {
     "ogImage": "assets/personalphoto.jpg",
     "verification": "-_RwMDYrPDELpgsf0ZX8KQnAD6sp4oyvGcSIKfnzdcY",
     "noindex": false,
-    "defaultLang": "auto",
+    "defaultLang": "en",
     "jobTitle": "Graphic Designer & Branding Specialist",
     "city": "Bogor",
     "country": "ID",

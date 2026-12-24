@@ -121,8 +121,7 @@
     if (q === 'id' || q === 'en') { try { localStorage.setItem('lang', q); } catch (e) {} return q; }
     try { const l = localStorage.getItem('lang'); if (l === 'id' || l === 'en') return l; } catch (e) {}
     const d = C && C.seo && C.seo.defaultLang;
-    if (d === 'id' || d === 'en') return d;
-    return /^id\b/i.test(navigator.language || '') ? 'id' : 'en';
+    return d === 'id' ? 'id' : 'en';
   };
   /* timpa teks Inggris dengan terjemahan; yang kosong tetap Inggris */
   const overlay = (base, ov) => {
