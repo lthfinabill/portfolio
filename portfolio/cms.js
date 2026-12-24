@@ -219,6 +219,22 @@
     img.src = list[0];
   }
 
+  /* email dan WhatsApp: pesan pembuka sudah terisi, dan email otomatis di-CC */
+  function composeLinks(C){
+    const cc = String(C.site.ccEmail || '').trim(), own = String(C.site.email || '').trim().toLowerCase();
+    document.querySelectorAll('a[href^="mailto:"]').forEach(a => {
+      const href = a.getAttribute('href');
+      if (href.includes('?') || href.slice(7).toLowerCase() !== own) return;
+      a.href = 'mailto:' + href.slice(7) + '?' + (cc ? 'cc=' + encodeURIComponent(cc) + '&' : '') +
+        'subject=' + encodeURIComponent(t('mailSubject')) + '&body=' + encodeURIComponent(t('mailBody'));
+    });
+    document.querySelectorAll('a[href*="wa.me/"]').forEach(a => {
+      const href = a.getAttribute('href');
+      if (href.includes('?')) return;
+      a.href = href + '?text=' + encodeURIComponent(t('waText'));
+    });
+  }
+
   function start(render){
     ready.then(C0 => {
       lang = pickLang(C0);
@@ -228,6 +244,7 @@
       apply(C);
       try { applySeo(C); } catch (e) { console.warn('SEO:', e); }
       render(C);
+      try { composeLinks(C); } catch (e) { console.warn('links:', e); }
       if (preview) {
         const b = document.createElement('div');
         b.textContent = 'Mode pratinjau: perubahan belum dipublikasikan';

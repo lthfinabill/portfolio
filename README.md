@@ -60,6 +60,10 @@ Every project can have its own page at `/work/<slug>` (template: `case.html`). I
 - Fully bilingual: switch the admin to "Indonesia" to translate the intro, text blocks and details.
 - `vercel.json` rewrites `/work/:slug` to `case.html` (and gives link-preview crawlers the right tags through `api/og.js`). `sitemap.xml` is static, so add `/work/<slug>` lines to it by hand if you want Google to find the pages faster.
 
+## Contact links
+
+Email and WhatsApp links open with a ready message: email gets the subject "Your name - Short purpose" and body "Hi Luthfi! (write your purpose here)", and is automatically CC'd to the address in admin → Contact & Footer → "CC email"; WhatsApp opens with "Hi Luthfi! (write your purpose here)". The wording (English and Indonesian) is editable in admin → Fixed texts (`mailSubject`, `mailBody`, `waText`).
+
 ## SEO and languages
 
 - **Two languages (EN / ID).** A round `ID` / `EN` button next to the dark-mode toggle switches the whole site. The choice is remembered; the first visit follows `SEO → Bahasa awal pengunjung` (default: the visitor's browser language). A link ending in `?lang=id` opens the Indonesian version directly.
