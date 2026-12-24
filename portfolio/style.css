@@ -525,3 +525,41 @@ html.pin .portrait img{scale:var(--pz,1)}
 .totop:hover{background:var(--accent);color:var(--accent-ink)}
 .totop svg{width:18px;height:18px}
 @media print{.totop{display:none!important}}
+
+/* =====================================================================
+   PANDUAN UKURAN FONT (type scale) - berlaku untuk semua halaman
+   Ubah angka di :root saja; semua halaman ikut. Jangan menulis font-size
+   baru di tempat lain untuk peran yang sudah ada di daftar ini.
+   --fs-hero   judul besar Home
+   --fs-page   judul halaman (Project, Journey, studi kasus)
+   --fs-title  judul bagian (About, Selected works, dst.)
+   --fs-h2     sub-judul besar (layanan, heading studi kasus, nama proyek di pop up)
+   --fs-h3     judul kartu/baris (proyek, timeline, daftar)
+   --fs-lead   kalimat pembuka & kutipan
+   --fs-intro  paragraf pengantar di bawah judul
+   --fs-body   teks isi
+   --fs-ui     tombol, menu, chip, tautan kecil
+   --fs-label  label huruf kapital kecil (.mono)
+   ===================================================================== */
+:root{
+  --fs-hero:clamp(4rem,19vw,17rem);
+  --fs-page:clamp(3.2rem,11vw,9.5rem);
+  --fs-title:clamp(2.8rem,8.5vw,7rem);
+  --fs-h2:clamp(2.2rem,5vw,3.8rem);
+  --fs-h3:clamp(1.5rem,2.8vw,2.2rem);
+  --fs-lead:clamp(1.4rem,2.6vw,2.1rem);
+  --fs-intro:clamp(1.05rem,1.5vw,1.25rem);
+  --fs-body:clamp(1rem,1.15vw,1.08rem);
+  --fs-ui:.9rem;
+  --fs-label:.76rem;
+}
+.hero h1{font-size:var(--fs-hero)}
+.works-hero h1,.cv-hero h1,.cs-hero h1{font-size:var(--fs-page)}
+.sec-head h2{font-size:var(--fs-title)}
+.svc h3,.cv-main h2.t,.cs-text h2,.pj-info h3,.panel.small h3,.fan-info h3,.cs-next b,.stat b{font-size:var(--fs-h2)}
+.wcard h3,.slide .cap h3,.tl-item h3,.pj-row b{font-size:var(--fs-h3)}
+.about-text .lead,.cs-quote blockquote p{font-size:var(--fs-lead)}
+.hero-foot p,.works-hero p,.cs-sub,.cv-hero .role,.profile-t{font-size:var(--fs-intro)}
+.about-text p.sub,.contact .intro,.profile-t+.profile-t,.cs-text p,.cs-i p,.field input,.field textarea{font-size:var(--fs-body)}
+.nav ul a,.chip,.socials a,.filters button,.fnote{font-size:var(--fs-ui)}
+.mono,.cv-block h2,.cs-i .mono{font-size:var(--fs-label)}

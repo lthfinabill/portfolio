@@ -138,3 +138,7 @@ This is not an open-source project. See [LICENSE.md](LICENSE.md).
 - Behance: [lthfinabill](https://www.behance.net/lthfinabill)
 - LinkedIn: [luthfinabilramadhan](https://www.linkedin.com/in/luthfinabilramadhan/)
 - Instagram: [@lthfinabill](https://www.instagram.com/lthfinabill/)
+
+## Font size guideline
+
+All text sizes come from tokens at the end of `portfolio/style.css` (`--fs-hero`, `--fs-page`, `--fs-title`, `--fs-h2`, `--fs-h3`, `--fs-lead`, `--fs-intro`, `--fs-body`, `--fs-ui`, `--fs-label`). Change a value in `:root` and every page follows. New components should use these tokens instead of writing a new `font-size`.
