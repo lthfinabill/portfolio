@@ -14,7 +14,7 @@
     },
     {
       "source": "/work/:slug",
-      "destination": "/case.html"
+      "destination": "/case"
     },
     {
       "source": "/",
