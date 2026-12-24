@@ -408,3 +408,15 @@
   /* judul diisi oleh CMS; tunggu sampai halaman siap supaya yang diacak adalah teks finalnya */
   ready(start);
 })();
+/* tombol kembali ke atas: muncul setelah scroll turun */
+(function(){
+  if(document.querySelector('.totop'))return;
+  var b=document.createElement('button');b.type='button';b.className='totop';b.setAttribute('data-i18n-aria','aria.top');
+  b.setAttribute('aria-label',(window.CMS&&CMS.t&&CMS.t('aria.top'))||'Back to top');
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  document.body.appendChild(b);
+  var on=false,t=0;
+  function u(){t=0;var s=scrollY>innerHeight*.9;if(s!==on){on=s;b.classList.toggle('show',s)}}
+  addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(u)},{passive:true});u();
+  b.addEventListener('click',function(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+})();
