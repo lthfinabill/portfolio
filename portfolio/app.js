@@ -357,3 +357,51 @@
   });
 })();
 
+/* Efek teks acak (scramble) pada judul bagian: huruf berganti-ganti lalu terkunci satu per satu.
+   Jalan sekali, saat judul terlihat, setelah loader dan konten selesai dimuat. Aman untuk teks yang berisi <em>. */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const root=document.documentElement;
+  const SEL='.sec-head h2,.works-hero h1,.cv-hero h1';
+  const SET='ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*+/<>';
+  const rnd=()=>SET[Math.floor(Math.random()*SET.length)];
+  function run(el){
+    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];
+    for(let n;(n=w.nextNode());){if(n.nodeValue.trim())nodes.push({n,t:n.nodeValue})}
+    const all=nodes.reduce((a,x)=>a+x.t.length,0);
+    if(!all)return;
+    /* tiap huruf punya waktu kunci sendiri: kiri ke kanan, ditambah sedikit acak */
+    let k=0;const when=nodes.map(x=>[...x.t].map(()=>(k++/all)*650+Math.random()*350));
+    const t0=performance.now(),DUR=1000;
+    el.style.minHeight=el.offsetHeight+'px';
+    (function tick(now){
+      const e=now-t0;let done=true;
+      nodes.forEach((x,i)=>{
+        let out='';
+        for(let j=0;j<x.t.length;j++){
+          const c=x.t[j];
+          if(c===' '||/[^A-Za-z0-9]/.test(c)||e>=when[i][j])out+=c;else{out+=rnd();done=false}
+        }
+        x.n.nodeValue=out;
+      });
+      if(done||e>DUR+400){nodes.forEach(x=>x.n.nodeValue=x.t);el.style.minHeight='';return}
+      requestAnimationFrame(tick);
+    })(t0);
+  }
+  function ready(cb){
+    (function wait(){
+      if(root.classList.contains('pl-lock')||root.classList.contains('cms-wait'))return setTimeout(wait,120);
+      cb();
+    })();
+  }
+  const io=new IntersectionObserver(es=>{
+    es.forEach(en=>{
+      if(!en.isIntersecting)return;
+      io.unobserve(en.target);
+      ready(()=>run(en.target));
+    });
+  },{threshold:.6});
+  const start=()=>document.querySelectorAll(SEL).forEach(el=>io.observe(el));
+  /* judul diisi oleh CMS; tunggu sampai halaman siap supaya yang diacak adalah teks finalnya */
+  ready(start);
+})();
