@@ -48,6 +48,10 @@
         }
       ],
       "destination": "/api/og?page=journey"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
     }
   ]
 }

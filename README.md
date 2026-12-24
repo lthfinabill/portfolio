@@ -58,7 +58,7 @@ Every project can have its own page at `/work/<slug>` (template: `case.html`). I
 - **Details list** (The work, Design notes, Client, Scope, ...) is free: add as many label + text rows as you need.
 - The address comes from the "Page address" field, or the project title when empty. The page also gets its own title, description, preview image and a "Next project" link.
 - Fully bilingual: switch the admin to "Indonesia" to translate the intro, text blocks and details.
-- `vercel.json` rewrites `/work/:slug` to `case.html` (and gives link-preview crawlers the right tags through `api/og.js`). `sitemap.xml` is static, so add `/work/<slug>` lines to it by hand if you want Google to find the pages faster.
+- `vercel.json` rewrites `/work/:slug` to `case.html` (and gives link-preview crawlers the right tags through `api/og.js`). `/sitemap.xml` is generated automatically by `api/sitemap.js` (home, Project, Journey and every enabled case study, with EN/ID alternates), so new case studies are listed without editing any file.
 
 ## Contact links
 
