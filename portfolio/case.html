@@ -154,6 +154,7 @@ CMS.start(function(C){
   if(list.length>1){$('#csNext').href='/work/'+slugOf(n);$('#csNext').querySelector('b').textContent=n.title}else $('#csNext').remove();
   observeReveal();
 });
+(function(){var el=document.getElementById('csCover');if(!el||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var t=0;function u(){t=0;var r=el.getBoundingClientRect(),vh=innerHeight,p=Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height)));el.style.setProperty('--cz',(1+p*.12).toFixed(4))}function q(){if(!t)t=requestAnimationFrame(u)}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);u()})();
 </script>
 </body>
 </html>
