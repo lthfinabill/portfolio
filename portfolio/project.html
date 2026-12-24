@@ -24,12 +24,12 @@
 <meta name="twitter:image" content="https://www.luthfinabilramadhan.my.id/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&family=Outfit:wght@300..800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&family=Outfit:wght@300..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&family=Outfit:wght@300..800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="style.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
-<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="config.js"></script>
 <script src="content-default.js"></script>
@@ -128,7 +128,7 @@ CMS.start(function(C){
   const grid=$('#grid'),filters=$('#filters');
   grid.innerHTML=works.map((w,i)=>`
     <button class="wcard rv" data-i="${i}" data-tags="${esc(tagsOf(w).join('|'))}" aria-label="${esc(CMS.t('open',{t:w.title}))}">
-      <div class="im"><img src="${esc(w.cover)}" alt="${esc(w.title)} — ${esc(w.tags)}" loading="lazy"><span class="view">${CMS.t('view').replace(' ','<br>')}</span></div>
+      <div class="im"><img src="${esc(w.cover)}" alt="${esc(w.title)} — ${esc(w.tags)}" loading="lazy" decoding="async"><span class="view">${CMS.t('view').replace(' ','<br>')}</span></div>
       <div class="meta"><h3><span class="no mono">${pad(i+1)}</span>${esc(w.title)}</h3><span class="mono">${esc(w.tags)}</span></div>
     </button>`).join('');
 
