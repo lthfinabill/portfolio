@@ -371,20 +371,23 @@
     const all=nodes.reduce((a,x)=>a+x.t.length,0);
     if(!all)return;
     /* tiap huruf punya waktu kunci sendiri: kiri ke kanan, ditambah sedikit acak */
-    let k=0;const when=nodes.map(x=>[...x.t].map(()=>(k++/all)*650+Math.random()*350));
-    const t0=performance.now(),DUR=1000;
+    let k=0;const when=nodes.map(x=>[...x.t].map(()=>(k++/all)*1100+Math.random()*500));
+    const t0=performance.now(),DUR=1700,STEP=90;let phase=-1;
     el.style.minHeight=el.offsetHeight+'px';
     (function tick(now){
       const e=now-t0;let done=true;
+      const swap=Math.floor(e/STEP)!==phase;phase=Math.floor(e/STEP);  /* huruf acak berganti tiap ~90 ms, bukan tiap frame */
       nodes.forEach((x,i)=>{
+        if(!x.cur)x.cur=[];
         let out='';
         for(let j=0;j<x.t.length;j++){
           const c=x.t[j];
-          if(c===' '||/[^A-Za-z0-9]/.test(c)||e>=when[i][j])out+=c;else{out+=rnd();done=false}
+          if(c===' '||/[^A-Za-z0-9]/.test(c)||e>=when[i][j])out+=c;
+          else{if(swap||!x.cur[j])x.cur[j]=rnd();out+=x.cur[j];done=false}
         }
         x.n.nodeValue=out;
       });
-      if(done||e>DUR+400){nodes.forEach(x=>x.n.nodeValue=x.t);el.style.minHeight='';return}
+      if(done||e>DUR+600){nodes.forEach(x=>x.n.nodeValue=x.t);el.style.minHeight='';return}
       requestAnimationFrame(tick);
     })(t0);
   }

@@ -257,7 +257,7 @@ html.sd .rv,html.sd .rvg>*{will-change:opacity,translate}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- Journey page ---------- */
-.cv-hero{padding-top:clamp(130px,16vw,190px);padding-bottom:clamp(30px,5vw,60px)}
+.cv-hero{padding-top:clamp(130px,16vw,190px);padding-bottom:clamp(70px,10vw,140px)}
 .cv-hero h1{font-size:clamp(2.8rem,10vw,9rem);font-weight:800;letter-spacing:-.05em;line-height:.88;text-transform:uppercase;margin-top:16px}
 .cv-hero h1 em{font-style:normal;color:var(--accent)}
 .cv-hero .role{font-size:clamp(1.05rem,2vw,1.5rem);color:var(--muted);margin-top:20px;max-width:46ch}
