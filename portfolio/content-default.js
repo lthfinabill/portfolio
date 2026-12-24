@@ -647,6 +647,8 @@ window.CMS_DEFAULT = {
       "csBack": "All projects",
       "csNext": "Next project",
       "csMissing": "Project not found",
+      "csShare": "Share",
+      "csCopied": "Link copied",
       "mailSubject": "Your name - Short purpose",
       "mailBody": "Hi Luthfi! (write your purpose here)",
       "waText": "Hi Luthfi! (write your purpose here)"
@@ -692,6 +694,8 @@ window.CMS_DEFAULT = {
       "csBack": "Semua proyek",
       "csNext": "Proyek berikutnya",
       "csMissing": "Proyek tidak ditemukan",
+      "csShare": "Bagikan",
+      "csCopied": "Tautan disalin",
       "mailSubject": "Nama kamu - Tujuan singkat",
       "mailBody": "Hi Luthfi! (tulis tujuanmu di sini)",
       "waText": "Hi Luthfi! (tulis tujuanmu di sini)"

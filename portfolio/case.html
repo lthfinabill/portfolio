@@ -142,7 +142,13 @@ CMS.start(function(C){
   $('#csInfo').innerHTML=(K.info||[]).filter(r=>r.label||r.text).map(r=>'<div class="cs-i rv"><span class="mono">'+esc(r.label)+'</span><div>'+para(r.text)+'</div></div>').join('');
   $('#csInfo').hidden=!$('#csInfo').children.length;
   const L=CMS.safeUrl(p.link);
-  $('#csActs').innerHTML=(L?'<a class="btn" href="'+esc(L)+'" target="_blank" rel="noopener"><span>'+esc(C.projectPage.buttonLabel)+'</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>':'')+'<a class="btn ghost" href="#connect"><span>'+esc(C.projectPage.startLabel)+'</span></a>';
+  $('#csActs').innerHTML=(L?'<a class="btn" href="'+esc(L)+'" target="_blank" rel="noopener"><span>'+esc(C.projectPage.buttonLabel)+'</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>':'')+'<a class="btn ghost" href="#connect"><span>'+esc(C.projectPage.startLabel)+'</span></a><button class="btn ghost" id="csShare" type="button"><span>'+esc(CMS.t('csShare'))+'</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button>';
+  $('#csShare').onclick=async()=>{
+    const data={title:document.title,url:location.origin+'/work/'+slugOf(p)};
+    try{if(navigator.share){await navigator.share(data);return}}catch(e){if(e&&e.name==='AbortError')return}
+    try{await navigator.clipboard.writeText(data.url);say(CMS.t('csCopied'))}
+    catch(e){const t=document.createElement('textarea');t.value=data.url;document.body.appendChild(t);t.select();try{document.execCommand('copy');say(CMS.t('csCopied'))}catch(x){prompt(CMS.t('csShare'),data.url)}t.remove()}
+  };
   const i=list.indexOf(p),n=list[(i+1)%list.length];
   if(list.length>1){$('#csNext').href='/work/'+slugOf(n);$('#csNext').querySelector('b').textContent=n.title}else $('#csNext').remove();
   observeReveal();
