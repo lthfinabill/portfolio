@@ -64,6 +64,7 @@
     </header>
     <figure class="cs-fig cs-cover rv" id="csCover"></figure>
     <div id="csBlocks"></div>
+    <section class="cs-quote rv" id="csQuote" hidden></section>
     <section class="cs-info" id="csInfo"></section>
     <div class="cs-acts rv" id="csActs"></div>
     <a class="cs-next rv" id="csNext" href="/project"><span class="mono" data-i18n="csNext">Next project</span><b></b></a>
@@ -132,6 +133,12 @@ CMS.start(function(C){
     return '<div class="cs-row cs-'+esc(b.type||'full')+'">'+ims.map(u=>'<figure class="cs-fig rv">'+img(u,p.title)+'</figure>').join('')+'</div>';
   }).join('');
   $('#csBlocks').innerHTML=blocks;
+  const T=K.testimonial||{};
+  if(T.quote&&String(T.quote).trim()){
+    const av=T.photo?'<img src="'+esc(abs(T.photo))+'" alt="'+esc(T.name||'')+'" loading="lazy" decoding="async">':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.5 20c.9-3.9 4-6 7.5-6s6.6 2.1 7.5 6"/></svg>';
+    $('#csQuote').innerHTML='<blockquote><p>'+fmt(T.quote)+'</p></blockquote><div class="cs-who"><span class="cs-ava">'+av+'</span><span><b>'+esc(T.name||'')+'</b>'+(T.title?'<small>'+esc(T.title)+'</small>':'')+'</span></div>';
+    $('#csQuote').hidden=false;
+  }
   $('#csInfo').innerHTML=(K.info||[]).filter(r=>r.label||r.text).map(r=>'<div class="cs-i rv"><span class="mono">'+esc(r.label)+'</span><div>'+para(r.text)+'</div></div>').join('');
   $('#csInfo').hidden=!$('#csInfo').children.length;
   const L=CMS.safeUrl(p.link);

@@ -55,6 +55,7 @@ portfolio/
 Every project can have its own page at `/work/<slug>` (template: `case.html`). In the admin, open a project (tab Project) and turn on "Enable case study page". Clicking that project on the Project page then opens its page instead of the pop-up. Selected works on Home and the Journey list always keep the pop-up; projects without a case study keep the pop-up everywhere.
 
 - **Fixed layout, free photo arrangement.** Title, intro, text blocks and the details list at the bottom look the same for every project. You choose the photo arrangement per block: 1 full-width photo, 2 or 3 side by side, or one big + one small (either side).
+- **Testimonial** (optional): quote, name, job title and photo. Without a photo a person icon is shown; leave the quote empty to hide it.
 - **Details list** (The work, Design notes, Client, Scope, ...) is free: add as many label + text rows as you need.
 - The address comes from the "Page address" field, or the project title when empty. The page also gets its own title, description, preview image and a "Next project" link.
 - Fully bilingual: switch the admin to "Indonesia" to translate the intro, text blocks and details.
