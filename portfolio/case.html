@@ -23,12 +23,12 @@
 <meta name="twitter:image" content="https://www.luthfinabilramadhan.my.id/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&family=Outfit:wght@300..800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&family=Outfit:wght@300..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&family=Outfit:wght@300..800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/style.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
-<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/config.js"></script>
 <script src="/content-default.js"></script>
@@ -118,8 +118,8 @@ CMS.start(function(C){
   const mm=(n,v,prop)=>meta('meta['+(prop?'property':'name')+'="'+n+'"]',()=>{const e=document.createElement('meta');e.setAttribute(prop?'property':'name',n);return e},v);
   const site=String(S.siteUrl||location.origin).replace(/\/+$/,''),url=site+'/work/'+slugOf(p)+(CMS.lang==='id'?'?lang=id':'');
   mm('description',String(desc).replace(/\*/g,'').slice(0,200));mm('og:title',document.title,1);mm('og:description',String(desc).replace(/\*/g,'').slice(0,200),1);mm('og:url',url,1);
-  const ogi=p.cover?(/^https?:/i.test(p.cover)?p.cover:site+'/'+p.cover.replace(/^\/+/,'')):'';
-  if(ogi){mm('og:image',ogi,1);mm('twitter:image',ogi)}
+  const og0=K.hero||p.cover||'',ogi=og0?(/^https?:/i.test(og0)?og0:site+'/'+og0.replace(/^\/+/,'')):'';
+  if(ogi){mm('og:image',ogi,1);mm('twitter:image',ogi);document.head.querySelectorAll('meta[property^="og:image:"]').forEach(e=>e.remove())}
   meta('link[rel="canonical"]',()=>{const e=document.createElement('link');e.rel='canonical';return e},url);
   /* isi */
   $('#csTags').textContent=String(p.tags||'').split(',').map(t=>t.trim()).filter(Boolean).join(' · ');

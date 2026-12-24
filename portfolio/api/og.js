@@ -42,7 +42,8 @@ function inject(html, page, S, lang, site, extra){
   html = setTag(html, 'property', 'og:url', url);
   html = setTag(html, 'property', 'og:locale', lang === 'id' ? 'id_ID' : 'en_US');
   if (S.siteName) html = setTag(html, 'property', 'og:site_name', S.siteName);
-  if (img) { html = setTag(html, 'property', 'og:image', img); html = setTag(html, 'name', 'twitter:image', img); html = setTag(html, 'name', 'twitter:card', 'summary_large_image'); }
+  if (img && extra && extra.image) html = html.replace(/<meta\s+[^>]*property=["']og:image:(width|height|type|alt)["'][^>]*>\s*/gi, '');  /* ukuran bawaan 1200x630 tidak berlaku untuk gambar proyek */
+  if (img) { html = setTag(html, 'property', 'og:image', encodeURI(decodeURI(img))); html = setTag(html, 'name', 'twitter:image', img); html = setTag(html, 'name', 'twitter:card', 'summary_large_image'); }
   html = setTag(html, 'name', 'robots', S.noindex ? 'noindex, nofollow' : 'index, follow');
   return html.replace(/<html lang="[^"]*"/i, '<html lang="' + lang + '"');
 }
@@ -83,7 +84,7 @@ module.exports = async (req, res) => {
           const p = projects.find(x => x && x.case && x.case.enabled && (slugify(x.slug) || slugify(x.title)) === want);
           if (!p) throw new Error('no case');
           const text = String(p.case.intro || p.desc || '').replace(/\*/g, '').slice(0, 200);
-          extra = { title: p.title + ' | ' + (S.siteName || ''), description: text, image: p.cover, path: '/work/' + want };
+          extra = { title: p.title + ' | ' + (S.siteName || ''), description: text, image: (p.case && p.case.hero) || p.cover, path: '/work/' + want };
         }
         html = inject(html, page, S, lang, String(S.siteUrl || origin).replace(/\/+$/, ''), extra);
       }
