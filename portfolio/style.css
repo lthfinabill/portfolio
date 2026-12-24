@@ -217,18 +217,18 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:160;op
 .modal.open .panel{transform:none}
 .x{position:absolute;top:14px;right:14px;z-index:5;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;transition:.3s}
 .x:hover{background:var(--accent);color:var(--accent-ink);transform:rotate(90deg)}
-.pj{display:grid;grid-template-columns:1.5fr 1fr}
-.pj-img{background:var(--bg2);min-height:340px}
-.pj-img img{width:100%;height:100%;object-fit:cover}
-.pj-info{padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;gap:18px}
+.pj{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);height:min(640px,calc(100svh - 32px))}
+.pj-img{background:var(--bg2);position:relative;overflow:hidden;min-height:0}
+.pj-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pj-info{padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;gap:18px;min-height:0;overflow-y:auto;overflow-x:hidden}
 .pj-info .idx{color:var(--accent)}
-.pj-info h3{font-size:clamp(2rem,4vw,3.4rem);font-weight:800;letter-spacing:-.04em;line-height:.95;text-transform:uppercase}
+.pj-info h3{overflow-wrap:anywhere;font-size:clamp(2rem,3.6vw,3.1rem);font-weight:800;letter-spacing:-.04em;line-height:.95;text-transform:uppercase}
 .pj-info p{color:var(--muted)}
 .tags{display:flex;gap:8px;flex-wrap:wrap}
 .tags span{border:1px solid var(--line);border-radius:999px;padding:6px 12px}
 .pj-nav{margin-top:auto;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:14px}
 .pj-nav .icon-btn{width:46px;height:46px}
-@media(max-width:820px){.pj{grid-template-columns:1fr}.pj-img{min-height:0;aspect-ratio:16/10}}
+@media(max-width:820px){.pj{grid-template-columns:1fr;height:auto}.pj-img{aspect-ratio:16/10}.pj-info{overflow:visible}}
 
 .panel.small{width:min(600px,100%);padding:clamp(26px,4vw,44px);overflow-x:hidden}
 .panel.small::before{content:"";position:absolute;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;background:var(--yellow);z-index:0}
@@ -518,3 +518,5 @@ html.pin .portrait img{scale:var(--pz,1)}
 .cs-who b{display:block;font-weight:600;font-size:1.05rem}
 .cs-who small{display:block;color:var(--muted);font-size:.92rem;margin-top:2px}
 @media (max-width:700px){.cs-quote{grid-template-columns:1fr}.cs-quote blockquote,.cs-who{grid-column:1;grid-row:auto}.cs-who{margin-top:6px}}
+.cs-cover{overflow:hidden}
+.cs-cover img{transform:scale(var(--cz,1));transform-origin:center;will-change:transform}
