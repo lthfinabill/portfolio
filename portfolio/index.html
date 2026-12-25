@@ -245,7 +245,7 @@ CMS.start(function(C){
   const stage=$('#fanStage'),vp=$('#fanVp'),info=$('#fanInfo');
   stage.innerHTML=works.map((w,i)=>`
     <article class="fan-card" data-i="${i}" aria-label="${esc(w.title)}">
-      <img src="${esc(w.cover)}" alt="${esc(w.title)} — ${esc(w.tags)}" draggable="false" decoding="async"${i<3?'':' loading="lazy"'}>
+      <img src="${esc(CMS.opt(w.cover,1080))}" data-o="${esc(w.cover)}" alt="${esc(w.title)} — ${esc(w.tags)}" draggable="false" decoding="async"${i<3?'':' loading="lazy"'}>
       <span class="fan-num" aria-hidden="true">${pad(i+1)}</span>
     </article>`).join('')+`
     <article class="fan-card cta" data-i="${works.length}" data-cta="1" aria-label="${CMS.t('seeAll')}">
