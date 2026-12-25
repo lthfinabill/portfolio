@@ -1,13 +1,14 @@
 /* Admin panel UI. Tokens first; dark mode follows the device setting. */
 :root{
-  --bg:#f3eee7;--card:#fffdfa;--soft:#f8f2ea;--ink:#16302f;--muted:#5f7472;--line:#e0d4c4;
-  --brand:#1B5352;--brand-2:#236d6b;--brand-soft:#e1ecea;--cream:#ECDCCC;--danger:#b3331f;--warn:#b4540a;--ok:#1f7a55;
-  --field:#fff;--shadow:0 1px 2px rgba(22,48,47,.06),0 8px 24px -12px rgba(22,48,47,.18);--r:14px
+  /* warna sama dengan situs: krem #ECDCCC, gelap #171717, hijau #1B5352 */
+  --bg:#ECDCCC;--card:#F6EEE3;--soft:#EADBC9;--ink:#1B5352;--muted:#3F6664;--line:rgba(27,83,82,.22);
+  --brand:#1B5352;--brand-2:#236d6b;--brand-soft:#E2D0BD;--cream:#ECDCCC;--dark:#171717;--danger:#a92f22;--warn:#b4540a;--ok:#1f7a55;
+  --field:#FBF6EE;--shadow:0 1px 2px rgba(27,83,82,.08),0 8px 24px -12px rgba(23,23,23,.28);--r:14px
 }
 @media(prefers-color-scheme:dark){:root{
-  --bg:#101615;--card:#182120;--soft:#1d2827;--ink:#e8efed;--muted:#9bb0ad;--line:#2b3a38;
-  --brand:#2f8a86;--brand-2:#3aa29d;--brand-soft:#1e3533;--cream:#ECDCCC;--danger:#ff8a78;--warn:#f0a35e;--ok:#5fd0a0;
-  --field:#121a19;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -12px rgba(0,0,0,.6)
+  --bg:#171717;--card:#202020;--soft:#1F1F1F;--ink:#ECDCCC;--muted:#A8A094;--line:rgba(236,220,204,.2);
+  --brand:#1B5352;--brand-2:#2a7573;--brand-soft:#243332;--cream:#ECDCCC;--danger:#ff8a78;--warn:#f0a35e;--ok:#5fd0a0;
+  --field:#181818;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -12px rgba(0,0,0,.7)
 }}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -38,7 +39,7 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--brand-2);outline-offs
 .btn:hover{border-color:var(--brand);background:var(--brand-soft)}
 .btn:active{transform:translateY(1px)}
 .btn:disabled{opacity:.5;cursor:default}
-.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--cream)}
 .btn.primary:hover{background:var(--brand-2);border-color:var(--brand-2)}
 .btn.danger{color:var(--danger)}
 .btn.danger:hover{background:color-mix(in srgb,var(--danger) 12%,transparent);border-color:var(--danger)}
@@ -46,12 +47,13 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--brand-2);outline-offs
 .btn.big{padding:13px 18px;font-size:.95rem}
 
 /* ---------- login ---------- */
-.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(1200px 600px at 10% -10%,#2a7a77 0,transparent 60%),radial-gradient(900px 500px at 100% 110%,#0f3a39 0,transparent 55%),#1B5352}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(1000px 560px at 8% -10%,rgba(27,83,82,.9) 0,transparent 62%),radial-gradient(800px 480px at 100% 110%,rgba(27,83,82,.55) 0,transparent 58%),#171717}
 .login-card{background:var(--card);border-radius:22px;padding:34px 32px 28px;width:min(410px,100%);display:grid;gap:15px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
 /* logo situs (assets/logo.svg) diwarnai lewat mask, jadi mengikuti warna tema */
 .logo-mark{display:block;width:62px;aspect-ratio:1092/1591;background:var(--brand);-webkit-mask:url(/assets/logo.svg) center/contain no-repeat;mask:url(/assets/logo.svg) center/contain no-repeat;justify-self:start;margin-bottom:4px}
 @media(prefers-color-scheme:dark){.login-card .logo-mark{background:var(--cream)}}
 .logo-mark.sm{width:19px;background:var(--cream);margin:0}
+.status::before{background:#5fd0a0}
 .pw{position:relative;display:block}
 .pw input{padding-right:64px}
 .pw-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);font:600 .78rem system-ui,sans-serif;color:var(--brand);background:none;border:0;border-radius:8px;padding:6px 10px;cursor:pointer}
@@ -62,7 +64,7 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--brand-2);outline-offs
 .back:hover{color:var(--ink)}
 
 /* ---------- top bar ---------- */
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:11px 22px;background:color-mix(in srgb,var(--brand) 94%,#000);color:var(--cream);box-shadow:0 6px 20px -12px rgba(0,0,0,.5)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:11px 22px;background:#171717;color:var(--cream);box-shadow:0 6px 20px -12px rgba(0,0,0,.6)}
 .brand{display:inline-flex;align-items:center;gap:10px;font-size:1rem;letter-spacing:-.01em}
 .status{font-size:.82rem;opacity:.85;display:inline-flex;align-items:center;gap:8px}
 .status::before{content:"";width:8px;height:8px;border-radius:50%;background:#6fe0b0}
@@ -72,7 +74,7 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--brand-2);outline-offs
 .top-acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 .top .btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:var(--cream)}
 .top .btn:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4)}
-.top .btn.primary{background:var(--cream);border-color:var(--cream);color:#12403f}
+.top .btn.primary{background:var(--cream);border-color:var(--cream);color:#171717}
 .top .btn.primary:hover{background:#fff}
 
 /* ---------- layout ---------- */
@@ -80,7 +82,7 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--brand-2);outline-offs
 .tabs{display:grid;gap:3px;align-content:start;position:sticky;top:84px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:8px;box-shadow:var(--shadow)}
 .tabs button{display:flex;align-items:center;gap:11px;text-align:left;font:600 .92rem system-ui,sans-serif;color:var(--ink);background:none;border:0;border-radius:10px;padding:10px 12px;cursor:pointer;transition:background .15s,color .15s}
 .tabs button:hover{background:var(--brand-soft)}
-.tabs button.on{background:var(--brand);color:#fff}
+.tabs button.on{background:var(--brand);color:var(--cream)}
 .ic{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:18px;box-shadow:var(--shadow)}
@@ -124,7 +126,7 @@ details.item[open]>summary::before{transform:rotate(45deg)}
 dialog{margin:auto;width:min(860px,calc(100vw - 24px));max-height:86vh;border:0;border-radius:18px;padding:20px;background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.55)}
 dialog::backdrop{background:rgba(8,16,15,.6);backdrop-filter:blur(3px)}
 .dlg-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 18px;max-width:calc(100vw - 32px);width:max-content;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;box-shadow:var(--shadow);font-weight:500}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);background:#171717;color:var(--cream);border-radius:12px;padding:12px 18px;max-width:calc(100vw - 32px);width:max-content;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;box-shadow:var(--shadow);font-weight:500}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .toast.bad{background:var(--danger);color:#fff}
 
