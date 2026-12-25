@@ -110,7 +110,7 @@ CMS.start(function(C){
   }
   const K=p.case,S=C.seo||{};
   const para=t=>String(t||'').split(/\n{2,}/).map(x=>x.trim()).filter(Boolean).map(x=>'<p>'+fmt(x).replace(/\n/g,'<br>')+'</p>').join('');
-  const img=(u,alt)=>u?'<img src="'+esc(abs(u))+'" alt="'+esc(alt)+'" loading="lazy" decoding="async">':'';
+  const img=(u,alt)=>u?'<img src="'+esc(CMS.opt(abs(u),1080))+'" data-o="'+esc(abs(u))+'" alt="'+esc(alt)+'" loading="lazy" decoding="async">':'';
   /* kepala halaman */
   const desc=K.intro||p.desc||'';
   document.title=p.title+' | '+(S.siteName||'Luthfi Nabil Ramadhan');

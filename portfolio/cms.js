@@ -262,5 +262,12 @@
 
   const slugify = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   const caseUrl = p => p && p.case && p.case.enabled ? '/work/' + (slugify(p.slug) || slugify(p.title)) : '';
-  window.CMS = { caseUrl, slugify, start, esc, fmt, plain, safeUrl, logoSrc, logoFallback, t, setLang, applyUi, langButton, pickLang, overlay, get lang(){ return lang; } };
+  /* gambar dari storage Supabase dikecilkan lewat Vercel Image Optimization (/_vercel/image).
+     Kalau gagal (mis. di localhost atau kuota habis), gambar asli dipakai otomatis. */
+  const OPT_W = [256, 640, 1080, 1920];
+  const optOk = u => /^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\//i.test(u || '') && !/^(localhost|127\.|\[::1\])/.test(location.hostname);
+  const opt = (u, w) => { if (!optOk(u)) return u; const k = OPT_W.find(x => x >= w) || 1920; return '/_vercel/image?url=' + encodeURIComponent(u) + '&w=' + k + '&q=75'; };
+  const optSet = (u, ws) => optOk(u) ? ws.map(w => opt(u, w) + ' ' + (OPT_W.find(x => x >= w) || 1920) + 'w').join(', ') : '';
+  document.addEventListener('error', e => { const i = e.target; if (i && i.tagName === 'IMG' && i.dataset && i.dataset.o && !i.dataset.f && i.getAttribute('src') !== i.dataset.o) { i.dataset.f = '1'; i.removeAttribute('srcset'); i.src = i.dataset.o; } }, true);
+  window.CMS = { opt, optSet, caseUrl, slugify, start, esc, fmt, plain, safeUrl, logoSrc, logoFallback, t, setLang, applyUi, langButton, pickLang, overlay, get lang(){ return lang; } };
 })();
