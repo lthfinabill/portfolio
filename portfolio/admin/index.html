@@ -16,23 +16,28 @@
 
 <div id="login" class="login">
   <form id="loginForm" class="login-card">
-    <h1>Admin Panel</h1>
-    <p class="muted">Log in to edit the website.</p>
+    <span class="mark big" aria-hidden="true">LN</span>
+    <h1>Welcome back</h1>
+    <p class="muted">Log in to edit your website.</p>
     <label>Username
       <input id="user" autocomplete="username" autocapitalize="none" spellcheck="false" required>
     </label>
     <label>Password
-      <input id="pass" type="password" autocomplete="current-password" required>
+      <span class="pw"><input id="pass" type="password" autocomplete="current-password" required><button type="button" id="showPass" class="pw-btn" aria-pressed="false">Show</button></span>
     </label>
+    <div class="opts">
+      <label class="check"><input id="keep" type="checkbox" checked> Keep me signed in on this device</label>
+      <label class="check"><input id="remUser" type="checkbox"> Remember my username</label>
+    </div>
     <p id="loginMsg" class="err" role="alert"></p>
-    <button class="btn primary" type="submit">Log in</button>
-    <a href="/" class="muted small">← Back to website</a>
+    <button class="btn primary big" type="submit">Log in</button>
+    <a href="/" class="muted small back">← Back to website</a>
   </form>
 </div>
 
 <div id="app" hidden>
   <header class="top">
-    <strong>Admin Panel</strong>
+    <strong class="brand"><span class="mark" aria-hidden="true">LN</span>Admin Panel</strong>
     <span id="status" class="status" role="status"></span>
     <div class="top-acts">
       <button class="btn" id="btnPreview" type="button">Preview</button>

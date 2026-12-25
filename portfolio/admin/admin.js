@@ -36,9 +36,18 @@ function toast(msg, bad){
 }
 
 /* ================= komunikasi dengan Supabase ================= */
+/* Login disimpan di perangkat ini (localStorage) kalau "Keep me signed in" dicentang,
+   kalau tidak hanya selama tab terbuka (sessionStorage). Yang disimpan hanya token, bukan password. */
+let persist = false;
+const PREF = 'cms_admin_pref';
+const readPref = () => { try { return JSON.parse(localStorage.getItem(PREF)) || {}; } catch (e) { return {}; } };
+const writePref = o => { try { localStorage.setItem(PREF, JSON.stringify(Object.assign(readPref(), o))); } catch (e) {} };
 function storeSession(s){
   session = s;
-  try { s ? sessionStorage.setItem(SKEY, JSON.stringify(s)) : sessionStorage.removeItem(SKEY); } catch (e) {}
+  try {
+    localStorage.removeItem(SKEY); sessionStorage.removeItem(SKEY);
+    if (s) (persist ? localStorage : sessionStorage).setItem(SKEY, JSON.stringify(s));
+  } catch (e) {}
 }
 async function raw(path, opt = {}){
   const headers = Object.assign({ apikey: KEY }, opt.headers);
@@ -101,6 +110,8 @@ $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault();
   const b = $('#loginForm button'); b.disabled = true; $('#loginMsg').textContent = 'Checking…';
   const u = $('#user').value.trim().toLowerCase();
+  persist = $('#keep').checked;
+  writePref({ keep: persist, user: $('#remUser').checked ? $('#user').value.trim() : '' });
   const email = u.includes('@') ? u : u + '@' + cfg.USERNAME_DOMAIN;
   try {
     const j = await raw('/auth/v1/token?grant_type=password', { method: 'POST', json: { email, password: $('#pass').value } });
@@ -550,6 +561,10 @@ function renderSettings(main){
   }, 'danger');
 
   main.append(
+    h('section', { class: 'card fields' }, h('h2', {}, 'This device'),
+      h('p', { class: 'muted' }, persist ? 'You stay signed in on this device. Only a login token is stored, never your password.' : 'You are signed in for this tab only. You will be asked to log in again after closing it.'),
+      h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: persist, onchange: e => { persist = e.target.checked; writePref({ keep: persist }); storeSession(session); toast(persist ? 'This device will stay signed in.' : 'This device will not stay signed in.'); } }), 'Keep me signed in on this device'),
+      h('div', {}, btn('Sign out everywhere else', async () => { try { await api('/auth/v1/logout?scope=others', { method: 'POST' }); toast('Other devices were signed out.'); } catch (e) { toast('Failed: ' + e.message, true); } }))),
     h('section', { class: 'card fields' }, h('h2', {}, 'Change password'), h('label', {}, 'New password', p1), h('label', {}, 'Repeat new password', p2), h('div', {}, change)),
     h('section', { class: 'card fields' }, h('h2', {}, 'Backup'), h('p', { class: 'muted' }, 'Download a backup before making big changes. A backup contains texts and image addresses, not the image files themselves.'), h('div', { class: 'acts' }, download, restore, reset)));
 }
@@ -599,8 +614,23 @@ function snippet(g){
 }
 
 /* ================= tampilan ================= */
+const ICONS = {
+  projects: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+  journey: 'M5 4v16M5 6h11l-2 3 2 3H5',
+  home: 'M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z',
+  site: 'M4 5h16v11H8l-4 4zM8 9h8M8 12h5',
+  seo: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5',
+  ui: 'M5 6h14M5 12h14M5 18h9',
+  media: 'M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4M9 9.5h.01',
+  settings: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19 12l2-1-2-4-2 .5-1.5-1L15 4h-4l-.5 2.5-1.5 1L7 7 5 11l2 1v0l-2 1 2 4 2-.5 1.5 1L11 20h4l.5-2.5 1.5-1 2 .5 2-4z'
+};
+function icon(id){
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'ic'); s.setAttribute('aria-hidden', 'true');
+  p.setAttribute('d', ICONS[id] || ICONS.ui); s.append(p); return s;
+}
 function render(){
-  $('#tabs').replaceChildren(...TABS.map(t => h('button', { type: 'button', class: t.id === tab ? 'on' : null, onclick: () => { tab = t.id; render(); scrollTo(0, 0); } }, t.label)));
+  $('#tabs').replaceChildren(...TABS.map(t => h('button', { type: 'button', class: t.id === tab ? 'on' : null, 'aria-current': t.id === tab ? 'page' : null, onclick: () => { tab = t.id; render(); scrollTo(0, 0); } }, icon(t.id), h('span', {}, t.label))));
   const main = $('#main'), t = TABS.find(x => x.id === tab);
   main.replaceChildren();
   if (!loadedAt) main.append(h('div', { class: 'banner' }, 'This is your website as it is now. Nothing has been saved to the database yet.'));
@@ -626,7 +656,7 @@ $('#btnPreview').onclick = () => {
 $('#btnLogout').onclick = async () => {
   if (isDirty() && !confirm('You have unsaved changes. Log out anyway?')) return;
   try { await api('/auth/v1/logout?scope=local', { method: 'POST' }); } catch (e) {}
-  storeSession(null); data = null;
+  storeSession(null); data = null; persist = false;
   try { localStorage.removeItem('cms_preview'); } catch (e) {}
   showLogin();
 };
@@ -636,7 +666,12 @@ addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLower
 ['dragover', 'drop'].forEach(n => addEventListener(n, e => e.preventDefault()));
 
 /* ================= mulai ================= */
-try { session = JSON.parse(sessionStorage.getItem(SKEY)); } catch (e) {}
+(function(){
+  const pref = readPref();
+  $('#keep').checked = pref.keep !== false; $('#remUser').checked = !!pref.user; if (pref.user) $('#user').value = pref.user;
+  try { const l = localStorage.getItem(SKEY); if (l) { session = JSON.parse(l); persist = true; } else session = JSON.parse(sessionStorage.getItem(SKEY)); } catch (e) {}
+})();
+$('#showPass').onclick = () => { const p = $('#pass'), on = p.type === 'password'; p.type = on ? 'text' : 'password'; $('#showPass').textContent = on ? 'Hide' : 'Show'; $('#showPass').setAttribute('aria-pressed', on); };
 if (session && BASE && KEY) enter().catch(e => showLogin(e.message));
 else showLogin();
 })();
