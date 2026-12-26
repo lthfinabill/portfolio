@@ -165,17 +165,6 @@
   const toast=$('#toast');let tt;
   window.say=m=>{if(!toast)return;toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2200)};
 
-  /* cursor (fine pointers only) */
-  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-    const cur=$('#cur');
-    if(cur){
-      let x=0,y=0,cx=0,cy=0;
-      addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;cur.style.opacity=1});
-      (function loop(){cx+=(x-cx)*.22;cy+=(y-cy)*.22;cur.style.transform=`translate(${cx-6}px,${cy-6}px)`;requestAnimationFrame(loop)})();
-      document.addEventListener('mouseover',e=>{cur.classList.toggle('big',!!e.target.closest('a,button,.chip,.svc,.slide,.logo-box,.pj-row'))});
-    }
-  }
-
   /* modal helpers */
   let lastFocus=null,openModalEl=null;
   window.openModal=id=>{

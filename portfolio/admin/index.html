@@ -6,6 +6,12 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Admin Panel | Luthfi Nabil Ramadhan</title>
 <link rel="icon" type="image/png" href="/assets/favicon.png">
+<script>
+  /* tema dipasang sebelum CSS supaya tidak berkedip; kuncinya sama dengan situs */
+  (function(){var t;try{t=localStorage.getItem("theme")}catch(e){}
+  if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+  document.documentElement.dataset.theme=t})();
+</script>
 <link rel="stylesheet" href="/admin/admin.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -15,6 +21,7 @@
 <body>
 
 <div id="login" class="login">
+  <button class="btn theme-btn" type="button">Light / Dark</button>
   <form id="loginForm" class="login-card">
     <span class="logo-mark" role="img" aria-label="Luthfi Nabil Ramadhan logo"></span>
     <h1>Welcome back</h1>
@@ -40,6 +47,7 @@
     <strong class="brand"><span class="logo-mark sm" aria-hidden="true"></span>Admin Panel</strong>
     <span id="status" class="status" role="status"></span>
     <div class="top-acts">
+      <button class="btn theme-btn" type="button">Light / Dark</button>
       <button class="btn" id="btnPreview" type="button">Preview</button>
       <a class="btn" href="/" target="_blank">View website</a>
       <button class="btn primary" id="btnSave" type="button">Save &amp; publish</button>
@@ -58,6 +66,12 @@
 </dialog>
 <div id="toast" class="toast" role="status"></div>
 
+<script>
+  document.querySelectorAll(".theme-btn").forEach(function(b){b.onclick=function(){
+    var r=document.documentElement,n=r.dataset.theme==="dark"?"light":"dark";
+    r.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}
+  }});
+</script>
 <script src="/config.js"></script>
 <script src="/content-default.js"></script>
 <script src="/admin/admin.js"></script>
