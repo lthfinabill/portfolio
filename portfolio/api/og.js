@@ -26,7 +26,7 @@ function setTag(html, attr, name, value){
   return re.test(html) ? html.replace(re, () => tag) : html.replace('</head>', () => tag + '\n</head>');
 }
 
-function inject(html, page, S, lang, site, extra){
+function inject(html, page, S, lang, site, extra, socials){
   const pg = extra ? { title: extra.title, description: extra.description } : S[page] || {}, path = extra ? extra.path : page === 'home' ? '/' : '/' + page;
   const url = site + path + (lang === 'id' ? '?lang=id' : '');
   const rawImg = (extra && extra.image) || S.ogImage;
@@ -45,6 +45,24 @@ function inject(html, page, S, lang, site, extra){
   if (img && extra && extra.image) html = html.replace(/<meta\s+[^>]*property=["']og:image:(width|height|type|alt)["'][^>]*>\s*/gi, '');  /* ukuran bawaan 1200x630 tidak berlaku untuk gambar proyek */
   if (img) { html = setTag(html, 'property', 'og:image', encodeURI(decodeURI(img))); html = setTag(html, 'name', 'twitter:image', img); html = setTag(html, 'name', 'twitter:card', 'summary_large_image'); }
   html = setTag(html, 'name', 'robots', S.noindex ? 'noindex, nofollow' : 'index, follow');
+  /* semua tag lain juga diambil dari admin (sama dengan cms.js), supaya mesin pencari yang tidak menjalankan JavaScript melihat isi yang sama */
+  if (S.keywords) html = setTag(html, 'name', 'keywords', S.keywords);
+  if (S.author) html = setTag(html, 'name', 'author', S.author);
+  if (S.verification) html = setTag(html, 'name', 'google-site-verification', S.verification);
+  html = setTag(html, 'property', 'og:type', page === 'home' ? 'website' : 'article');
+  if (!img) html = setTag(html, 'name', 'twitter:card', 'summary');
+  /* canonical + hreflang */
+  const base = site + path;
+  html = html.replace(/<link\s+[^>]*rel=["']canonical["'][^>]*>\s*/gi, '').replace(/<link\s+[^>]*rel=["']alternate["'][^>]*hreflang[^>]*>\s*/gi, '');
+  const links = '<link rel="canonical" href="' + esc(url) + '">\n' + [['en', base], ['id', base + '?lang=id'], ['x-default', base]].map(a => '<link rel="alternate" hreflang="' + a[0] + '" href="' + esc(a[1]) + '">').join('\n') + '\n';
+  /* data terstruktur: Person + WebSite (nama situs di hasil pencarian) */
+  const same = (socials || []).map(x => x && x.url).filter(u => /^https?:/i.test(u || '') && !/wa\.me/i.test(u));
+  const person = { '@type': 'Person', name: S.siteName || '', jobTitle: S.jobTitle, url: site + '/', sameAs: same, address: { '@type': 'PostalAddress', addressLocality: S.city, addressCountry: S.country }, inLanguage: lang };
+  if (img) person.image = img;
+  const website = { '@type': 'WebSite', name: S.siteName || '', url: site + '/', inLanguage: lang };
+  const ld = '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@graph': [person, website] }).replace(/</g, '\\u003c') + '</script>\n';
+  html = html.replace(/<script\s+type=["']application\/ld\+json["']>[\s\S]*?<\/script>\s*/gi, '');
+  html = html.replace('</head>', () => links + ld + '</head>');
   return html.replace(/<html lang="[^"]*"/i, '<html lang="' + lang + '"');
 }
 
@@ -86,7 +104,7 @@ module.exports = async (req, res) => {
           const text = String(p.case.intro || p.desc || '').replace(/\*/g, '').slice(0, 200);
           extra = { title: p.title + ' | ' + (S.siteName || ''), description: text, image: (p.case && p.case.hero) || p.cover, path: '/work/' + want };
         }
-        html = inject(html, page, S, lang, String(S.siteUrl || origin).replace(/\/+$/, ''), extra);
+        html = inject(html, page, S, lang, String(S.siteUrl || origin).replace(/\/+$/, ''), extra, d.site && d.site.socials);
       }
     }
   } catch (e) { /* pakai HTML asli */ }
