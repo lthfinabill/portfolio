@@ -7,10 +7,9 @@
 <title>Admin Panel | Luthfi Nabil Ramadhan</title>
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <script>
-  /* tema dipasang sebelum CSS supaya tidak berkedip; kuncinya sama dengan situs */
-  (function(){var t;try{t=localStorage.getItem("theme")}catch(e){}
-  if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
-  document.documentElement.dataset.theme=t})();
+  /* default cerah; pilihan admin disimpan terpisah dari tema situs */
+  (function(){var t;try{t=localStorage.getItem("admin-theme")}catch(e){}
+  document.documentElement.dataset.theme=t==="dark"?"dark":"light"})();
 </script>
 <link rel="stylesheet" href="/admin/admin.css">
 <script>
@@ -69,7 +68,7 @@
 <script>
   document.querySelectorAll(".theme-btn").forEach(function(b){b.onclick=function(){
     var r=document.documentElement,n=r.dataset.theme==="dark"?"light":"dark";
-    r.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}
+    r.dataset.theme=n;try{localStorage.setItem("admin-theme",n)}catch(e){}
   }});
 </script>
 <script src="/config.js"></script>
