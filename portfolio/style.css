@@ -250,9 +250,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:160;op
    .rv = satu elemen, .rvg = grup. Disembunyikan dulu hanya jika JS aktif (html.sd). */
 html.sd .rv,html.sd .rvg>*{opacity:0}
 html.sd .rv,html.sd .rvg>*{will-change:opacity,translate}
-.cur{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:180;transform:translate(-100px,-100px);transition:width .25s,height .25s,margin .25s,opacity .25s;opacity:0}
-.cur.big{width:56px;height:56px;margin:-22px 0 0 -22px;opacity:.28}
-@media(hover:none),(pointer:coarse){.cur{display:none}}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;opacity:0;transition:.4s;z-index:190;font-weight:600;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -563,3 +560,10 @@ html.pin .portrait img{scale:var(--pz,1)}
 .about-text p.sub,.contact .intro,.profile-t+.profile-t,.cs-text p,.cs-i p,.field input,.field textarea{font-size:var(--fs-body)}
 .nav ul a,.chip,.socials a,.filters button,.fnote{font-size:var(--fs-ui)}
 .mono,.cv-block h2,.cs-i .mono{font-size:var(--fs-label)}
+
+/* ---------- kursor panah hijau ---------- */
+@media(hover:hover) and (pointer:fine){
+  html,body{cursor:url(/assets/cursor.svg) 2 2,auto}
+  a,button,summary,select,label.check,[role=button],input[type=checkbox],.slide,.chip{cursor:url(/assets/cursor-hover.svg) 2 2,pointer}
+  button:disabled{cursor:default}
+}

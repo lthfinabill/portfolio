@@ -5,14 +5,15 @@
   --brand:#1B5352;--brand-2:#236d6b;--brand-soft:#E2D0BD;--cream:#ECDCCC;--dark:#171717;--danger:#a92f22;--warn:#b4540a;--ok:#1f7a55;
   --field:#FBF6EE;--shadow:0 1px 2px rgba(27,83,82,.08),0 8px 24px -12px rgba(23,23,23,.28);--r:14px
 }
-@media(prefers-color-scheme:dark){:root{
+:root[data-theme="dark"]{
   --bg:#171717;--card:#202020;--soft:#1F1F1F;--ink:#ECDCCC;--muted:#A8A094;--line:rgba(236,220,204,.2);
   --brand:#1B5352;--brand-2:#2a7573;--brand-soft:#243332;--cream:#ECDCCC;--danger:#ff8a78;--warn:#f0a35e;--ok:#5fd0a0;
   --field:#181818;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -12px rgba(0,0,0,.7)
-}}
+}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-html{color-scheme:light dark}
+html{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark}
 body{background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 h1{font-size:1.7rem;letter-spacing:-.02em;line-height:1.15}
@@ -51,7 +52,8 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--brand-2);outline-offs
 .login-card{background:var(--card);border-radius:22px;padding:34px 32px 28px;width:min(410px,100%);display:grid;gap:15px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
 /* logo situs (assets/logo.svg) diwarnai lewat mask, jadi mengikuti warna tema */
 .logo-mark{display:block;width:62px;aspect-ratio:1092/1591;background:var(--brand);-webkit-mask:url(/assets/logo.svg) center/contain no-repeat;mask:url(/assets/logo.svg) center/contain no-repeat;justify-self:start;margin-bottom:4px}
-@media(prefers-color-scheme:dark){.login-card .logo-mark{background:var(--cream)}}
+[data-theme="dark"] .login-card .logo-mark{background:var(--cream)}
+.login>.theme-btn{position:fixed;top:14px;right:14px;background:var(--card)}
 .logo-mark.sm{width:19px;background:var(--cream);margin:0}
 .status::before{background:#5fd0a0}
 .pw{position:relative;display:block}
@@ -155,3 +157,11 @@ dialog::backdrop{background:rgba(8,16,15,.6);backdrop-filter:blur(3px)}
   .login-card{padding:26px 22px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- kursor panah hijau ---------- */
+@media(hover:hover) and (pointer:fine){
+  html,body{cursor:url(/assets/cursor.svg) 2 2,auto}
+  a,button,summary,select,label.check,[role=button],input[type=checkbox],.slide,.chip{cursor:url(/assets/cursor-hover.svg) 2 2,pointer}
+  button:disabled{cursor:default}
+}
+[data-theme="dark"] .pw-btn{color:var(--cream)}
