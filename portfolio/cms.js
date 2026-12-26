@@ -198,9 +198,10 @@
     });
     /* data terstruktur (Person) */
     const same = ((C.site && C.site.socials) || []).map(s => s.url).filter(u => /^https?:/i.test(u) && !/wa\.me/i.test(u));
-    const ld = { '@context': 'https://schema.org', '@type': 'Person', name: S.siteName || 'Luthfi Nabil Ramadhan', jobTitle: S.jobTitle, url: site + '/', sameAs: same,
+    const person = { '@type': 'Person', name: S.siteName || 'Luthfi Nabil Ramadhan', jobTitle: S.jobTitle, url: site + '/', sameAs: same,
       address: { '@type': 'PostalAddress', addressLocality: S.city, addressCountry: S.country }, inLanguage: lang };
-    if (img) ld.image = img;
+    if (img) person.image = img;
+    const ld = { '@context': 'https://schema.org', '@graph': [person, { '@type': 'WebSite', name: S.siteName || 'Luthfi Nabil Ramadhan', url: site + '/', inLanguage: lang }] };
     let sc = document.head.querySelector('script[type="application/ld+json"]');
     if (!sc) { sc = document.createElement('script'); sc.type = 'application/ld+json'; document.head.appendChild(sc); }
     sc.textContent = JSON.stringify(ld);
