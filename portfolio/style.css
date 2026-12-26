@@ -1,5 +1,5 @@
 :root{
-  --bg:#ECDCCC; --bg2:#E2D0BD; --ink:#1B5352; --muted:#355B59; --line:rgba(27,83,82,.24);
+  --bg:#ECDCCC; --bg2:#E2D0BD; --ink:#1B5352; --muted:#3F6664; --line:rgba(27,83,82,.24);
   --accent:#171717; --accent-text:#171717; --accent-ink:#ECDCCC; --card:#E2D0BD; --paper:#E2D0BD; --box:#F6EEE3; --foot-bg:#171717; --foot-ink:#ECDCCC;
   --yellow:#1B5352; --blue:#1B5352; --pink:#ECDCCC; --green:var(--accent);
   --sans:'Outfit',system-ui,sans-serif; --display:'Special Gothic Condensed One','Arial Narrow',Impact,sans-serif; --serif:var(--display); --mono:'Outfit',system-ui,sans-serif;
@@ -7,7 +7,7 @@
 }
 [data-theme="dark"]{
   --bg:#171717; --bg2:#1F1F1F; --ink:#ECDCCC; --muted:#A8A094; --line:rgba(236,220,204,.2);
-  --accent:#1B5352; --accent-text:#33908B; --accent-ink:#ECDCCC; --card:#202020; --paper:#202020; --foot-bg:#1B5352; --foot-ink:#ECDCCC; --yellow:#ECDCCC;
+  --accent:#1B5352; --accent-text:#1B5352; --accent-ink:#ECDCCC; --card:#202020; --paper:#202020; --foot-bg:#1B5352; --foot-ink:#ECDCCC; --yellow:#ECDCCC;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
