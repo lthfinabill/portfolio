@@ -211,7 +211,7 @@
   const logoSrc = u => !u ? '' : hasExt(u) ? u : u + '.svg';
   function logoFallback(img, onFail){
     const base = img.dataset.base || '';
-    const list = !base ? [] : hasExt(base) ? [base] : [base + '.svg', base + '.png'];
+    const list = !base ? [] : hasExt(base) ? [base] : (img.dataset.pref === 'png' ? [base + '.png', base + '.svg'] : [base + '.svg', base + '.png']);
     let k = 0;
     if (!list.length) { onFail(); return; }
     img.addEventListener('error', () => { k++; if (k < list.length) img.src = list[k]; else onFail(); });
