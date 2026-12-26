@@ -563,7 +563,7 @@ html.pin .portrait img{scale:var(--pz,1)}
 
 /* ---------- kursor panah hijau ---------- */
 @media(hover:hover) and (pointer:fine){
-  html,body{cursor:url(/assets/cursor.svg) 2 2,auto}
+  html,body{cursor:url(/assets/cursor.svg) 1 1,auto}
   a,button,summary,select,label.check,[role=button],input[type=checkbox],.slide,.chip{cursor:url(/assets/cursor-hover.svg) 2 2,pointer}
   button:disabled{cursor:default}
 }

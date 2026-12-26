@@ -160,7 +160,7 @@ dialog::backdrop{background:rgba(8,16,15,.6);backdrop-filter:blur(3px)}
 
 /* ---------- kursor panah hijau ---------- */
 @media(hover:hover) and (pointer:fine){
-  html,body{cursor:url(/assets/cursor.svg) 2 2,auto}
+  html,body{cursor:url(/assets/cursor.svg) 1 1,auto}
   a,button,summary,select,label.check,[role=button],input[type=checkbox],.slide,.chip{cursor:url(/assets/cursor-hover.svg) 2 2,pointer}
   button:disabled{cursor:default}
 }
