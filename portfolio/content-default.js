@@ -2,7 +2,7 @@
    Setelah panel aktif, ubah konten lewat /admin, bukan di file ini. */
 window.CMS_DEFAULT = {
   "site": {
-    "logo": "assets/logobook.png",
+    "logo": "assets/logobook.webp",
     "email": "luthfinabilramadhan@gmail.com",
     "ccEmail": "pesscreasyworks@gmail.com",
     "footerWord": "Connect!",

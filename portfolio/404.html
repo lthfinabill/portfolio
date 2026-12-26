@@ -26,7 +26,7 @@
   .nf-face img{height:.82em;width:auto;opacity:0}
   @keyframes nf-look{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
   .nf h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(2.2rem,7vw,4.8rem);line-height:.95}
-  .nf h1 em{color:var(--accent)}
+  .nf h1 em{color:var(--accent-text,var(--accent))}
   .nf p{color:var(--muted);max-width:42ch;margin-top:16px;font-size:clamp(1rem,1.5vw,1.2rem)}
   .nf-acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:32px}
 </style>
@@ -34,7 +34,7 @@
 <body>
 <div class="progress" id="progress"></div>
 
-<div class="bookmark-wrap"><a class="bookmark" href="/" aria-label="Back to home" data-i18n-aria="aria.home"><img src="/assets/logobook.png" alt="Luthfi Nabil Ramadhan logo" onerror="this.onerror=null;this.src='/assets/favicon.png'"></a></div>
+<div class="bookmark-wrap"><a class="bookmark" href="/" aria-label="Back to home" data-i18n-aria="aria.home"><img src="/assets/logobook.webp" alt="Luthfi Nabil Ramadhan logo" onerror="this.onerror=null;this.src='/assets/favicon.png'"></a></div>
 
 <header class="nav" id="nav">
   <ul>
