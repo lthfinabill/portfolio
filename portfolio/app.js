@@ -409,3 +409,6 @@
   addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(u)},{passive:true});u();
   b.addEventListener('click',function(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 })();
+/* efek kata redup di About aktif setelah interaksi pertama */
+(function(){var r=document.documentElement;function on(){r.classList.add('dim');['scroll','wheel','touchstart','keydown','pointerdown'].forEach(function(e){removeEventListener(e,on)})}
+if(scrollY>0)on();else['scroll','wheel','touchstart','keydown','pointerdown'].forEach(function(e){addEventListener(e,on,{passive:true})})})();

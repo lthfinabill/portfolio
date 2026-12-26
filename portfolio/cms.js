@@ -81,7 +81,7 @@
     each('data-cms', (el, v) => { if (v != null) el.innerHTML = fmt(v); });
     each('data-cms-href', (el, v) => { if (v != null) link(el, v); });
     /* gambar hanya diganti kalau berbeda dari isi awal, supaya gambar cadangan di HTML tetap berfungsi */
-    each('data-cms-src', (el, v, path) => { if (!v) el.removeAttribute('src'); else if (v !== get(DEF, path)) el.setAttribute('src', v); el.hidden = !v; });
+    each('data-cms-src', (el, v, path) => { if (v === 'assets/logobook.png') v = 'assets/logobook.webp'; if (!v) el.removeAttribute('src'); else if (v !== get(DEF, path)) el.setAttribute('src', v); el.hidden = !v; });
     document.querySelectorAll('[data-cms-extra]').forEach(n => n.remove());
     each('data-cms-paras', (first, items) => {
       (items || []).forEach(t => {
@@ -211,7 +211,7 @@
   const logoSrc = u => !u ? '' : hasExt(u) ? u : u + '.svg';
   function logoFallback(img, onFail){
     const base = img.dataset.base || '';
-    const list = !base ? [] : hasExt(base) ? [base] : (img.dataset.pref === 'png' ? [base + '.png', base + '.svg'] : [base + '.svg', base + '.png']);
+    const list = !base ? [] : hasExt(base) ? [base] : (img.dataset.pref === 'png' ? [base + '.webp', base + '.png', base + '.svg'] : [base + '.svg', base + '.png']);
     let k = 0;
     if (!list.length) { onFail(); return; }
     img.addEventListener('error', () => { k++; if (k < list.length) img.src = list[k]; else onFail(); });
