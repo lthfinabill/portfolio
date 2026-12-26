@@ -183,24 +183,9 @@ const publicUrl = name => BASE + '/storage/v1/object/public/' + BUCKET + '/' + e
 const isImage = u => /\.(jpe?g|png|gif|webp|svg|avif)(\?.*)?$/i.test(u);
 const IMG_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/svg+xml'];
 
-/* foto besar diperkecil (maks. 2000px, WebP) agar website cepat; GIF/SVG/PDF dibiarkan */
-async function shrink(file){
-  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return file;
-  try {
-    const bmp = await createImageBitmap(file);
-    const scale = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
-    if (scale === 1 && file.size < 600 * 1024) return file;
-    const c = document.createElement('canvas');
-    c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
-    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-    const blob = await new Promise(r => c.toBlob(r, 'image/webp', 0.86));
-    if (!blob || blob.type !== 'image/webp' || blob.size >= file.size) return file;
-    return new File([blob], file.name.replace(/\.\w+$/, '') + '.webp', { type: 'image/webp' });
-  } catch (e) { return file; }
-}
 async function upload(original){
   if (![...IMG_TYPES, 'application/pdf'].includes(original.type)) throw new Error('Unsupported file type: ' + original.name + ' (use JPG, PNG, GIF, WebP, SVG or PDF).');
-  const file = await shrink(original);
+  const file = original; /* diunggah apa adanya, tanpa kompresi */
   if (file.size > 20 * 1024 * 1024) throw new Error(original.name + ' is larger than 20 MB.');
   const ext = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif', 'image/webp': 'webp', 'image/svg+xml': 'svg', 'application/pdf': 'pdf' })[file.type];
   const stem = file.name.replace(/\.\w+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50) || 'file';
@@ -513,7 +498,7 @@ function renderMedia(main){
     show();
   }
   const drop = h('div', { class: 'drop' }, h('strong', {}, 'Drag photos here'),
-    h('span', { class: 'hint' }, 'JPG, PNG, GIF, WebP, SVG or PDF. Max 20 MB. Large photos are shrunk automatically.'),
+    h('span', { class: 'hint' }, 'JPG, PNG, GIF, WebP, SVG or PDF. Max 20 MB. Files are uploaded at original size and quality.'),
     btn('Choose file', async () => send(await chooseFile([...IMG_TYPES, 'application/pdf'].join(','), true)), 'primary'));
   drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
   drop.addEventListener('dragleave', () => drop.classList.remove('over'));
