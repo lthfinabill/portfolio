@@ -567,3 +567,7 @@ html.pin .portrait img{scale:var(--pz,1)}
   a,button,summary,select,label.check,[role=button],input[type=checkbox],.slide,.chip{cursor:url(/assets/cursor-hover.svg) 2 2,pointer}
   button:disabled{cursor:default}
 }
+@media(hover:hover) and (pointer:fine){
+  .vp,.fan-vp{cursor:url(/assets/cursor-grab.svg) 14 14,grab}
+  .vp.drag,.vp.drag *,.fan-vp.drag,.fan-vp.drag *{cursor:url(/assets/cursor-grabbing.svg) 14 16,grabbing}
+}
