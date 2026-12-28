@@ -126,7 +126,8 @@ CMS.start(function(C){
   $('#csTitle').textContent=p.title;
   $('#csSub').innerHTML=para(K.intro);
   $('#csSub').hidden=!K.intro;
-  $('#csCover').innerHTML=img(K.hero||p.cover,p.title);
+  $('#csCover').innerHTML=img(K.hero||p.cover,p.title).replace('<img ','<img data-cv="1" ');
+  $('#csCover').classList.toggle('ph',!(K.hero||p.cover));
   const blocks=(K.blocks||[]).map(b=>{
     if(b.type==='text')return '<section class="cs-text rv">'+(b.heading?'<h2>'+fmt(b.heading)+'</h2>':'')+(b.body||[]).map(x=>'<p>'+fmt(x)+'</p>').join('')+'</section>';
     const ims=[b.img1,b.img2,b.img3].filter(Boolean);

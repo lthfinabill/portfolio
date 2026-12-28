@@ -266,6 +266,14 @@
   /* foto selalu ditampilkan dari file aslinya (GitHub atau Supabase): tanpa resize atau kompresi, termasuk untuk fitur baru */
   const opt = u => u;
   const optSet = () => '';
-  document.addEventListener('error', e => { const i = e.target; if (i && i.tagName === 'IMG' && i.dataset && i.dataset.o && !i.dataset.f && i.getAttribute('src') !== i.dataset.o) { i.dataset.f = '1'; i.removeAttribute('srcset'); i.src = i.dataset.o; } }, true);
-  window.CMS = { opt, optSet, caseUrl, slugify, start, esc, fmt, plain, safeUrl, logoSrc, logoFallback, t, setLang, applyUi, langButton, pickLang, overlay, get lang(){ return lang; } };
+  document.addEventListener('error', e => { const i = e.target; if (!i || i.tagName !== 'IMG' || !i.dataset) return; if (i.dataset.o && !i.dataset.f && i.getAttribute('src') !== i.dataset.o) { i.dataset.f = '1'; i.removeAttribute('srcset'); i.src = i.dataset.o; return; } if (i.dataset.cv) { const b = i.closest('.fan-card,.im,.pj-img,.cs-cover') || i.parentElement; if (b) b.classList.add('ph'); } }, true);
+  /* belum ada foto (atau foto gagal dimuat): wadahnya diberi class .ph, CSS menampilkan logo di tengah */
+  const phBox = i => i.closest('.fan-card,.im,.pj-img,.cs-cover') || i.parentElement;
+  function setCover(img, url, alt){
+    const box = phBox(img);
+    img.alt = alt || '';
+    if (!url) { img.removeAttribute('src'); box.classList.add('ph'); return; }
+    box.classList.remove('ph'); img.dataset.cv = '1'; img.src = url;
+  }
+  window.CMS = { opt, optSet, setCover, caseUrl, slugify, start, esc, fmt, plain, safeUrl, logoSrc, logoFallback, t, setLang, applyUi, langButton, pickLang, overlay, get lang(){ return lang; } };
 })();
