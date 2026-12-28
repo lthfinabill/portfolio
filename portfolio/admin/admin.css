@@ -166,3 +166,10 @@ dialog::backdrop{background:rgba(8,16,15,.6);backdrop-filter:blur(3px)}
   button:disabled{cursor:default}
 }
 [data-theme="dark"] .pw-btn{color:var(--cream)}
+
+.grip{cursor:grab;touch-action:none;user-select:none;color:var(--muted);font-weight:700;letter-spacing:-2px;padding:6px 8px;margin-left:-6px;border-radius:8px;line-height:1}
+.grip:hover{background:var(--line);color:var(--ink)}
+details.item.dragging{opacity:.5;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+details.item.drop-before{box-shadow:0 -3px 0 0 var(--ink)}
+details.item.drop-after{box-shadow:0 3px 0 0 var(--ink)}
+body.dnd,body.dnd *{cursor:grabbing!important;user-select:none}
