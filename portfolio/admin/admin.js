@@ -445,6 +445,7 @@ function mirror(list, op, i, j){
   if (!Array.isArray(a)) return;
   const pad = n => { while (a.length < n) a.push(null); };
   if (op === 'swap') { pad(Math.max(i, j) + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  else if (op === 'move') { pad(Math.max(i, j) + 1); a.splice(j, 0, a.splice(i, 1)[0]); }
   else if (op === 'del') { if (i < a.length) a.splice(i, 1); }
   else if (op === 'add') { if (i === 0) a.unshift(null); else if (i < a.length) a.splice(i, 0, null); }
 }
@@ -453,7 +454,28 @@ function listGroup(g){
   const arr = () => getAt(data, g.list);
   const redraw = () => { box.replaceChildren(...arr().map(row)); mark(); };
   function move(i, d){ const a = arr(), j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; mirror(g.list, 'swap', i, j); redraw(); }
+  function moveTo(i, j){ const a = arr(); if (i === j || j < 0 || j >= a.length) return; a.splice(j, 0, a.splice(i, 1)[0]); mirror(g.list, 'move', i, j); redraw(); }
+  /* drag-and-drop: tarik pegangan ⋮⋮ (mouse, sentuh, pena) */
+  function startDrag(e, i){
+    if (e.button > 0) return; e.preventDefault();
+    const rows = [...box.children], src = rows[i]; let to = i, moved = false;
+    const mark2 = t => { rows.forEach((r, k) => r.classList.toggle('drop-before', k === t && t <= i && t !== i)); rows.forEach((r, k) => r.classList.toggle('drop-after', k === t && t > i)); };
+    const mv = ev => {
+      moved = true; src.classList.add('dragging'); document.body.classList.add('dnd');
+      const y = ev.clientY; let t = rows.length - 1;
+      for (let k = 0; k < rows.length; k++) { const r = rows[k].getBoundingClientRect(); if (y < r.top + r.height / 2) { t = k; break; } }
+      to = t; mark2(t);
+      const bt = box.getBoundingClientRect(); if (ev.clientY < 70) scrollBy(0, -14); else if (ev.clientY > innerHeight - 70) scrollBy(0, 14);
+    };
+    const up = () => {
+      removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
+      document.body.classList.remove('dnd'); rows.forEach(r => r.classList.remove('dragging', 'drop-before', 'drop-after'));
+      if (moved) moveTo(i, to);
+    };
+    addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  }
   function row(item, i){
+    const grip = h('span', { class: 'grip', title: 'Drag to reorder', 'aria-hidden': 'true', onpointerdown: e => startDrag(e, i), onclick: e => e.preventDefault() }, '⋮⋮');
     const title = h('span', { class: 'item-title' }), pic = h('span', {});
     const label = () => {
       title.textContent = (item[g.titleKey] || '(untitled)') + (g.subKey && item[g.subKey] ? ' · ' + item[g.subKey] : '');
@@ -464,7 +486,7 @@ function listGroup(g){
     const body = h('div', { class: 'item-body' });
     const fill = () => { if (!body.children.length) body.append(...g.fields.map(d => field(d.type === 'sublist' ? Object.assign({}, d, { abs: g.list + '.' + i + '.' + d.key }) : d, item, key => { if (key === g.titleKey || key === g.subKey || key === g.thumb) label(); }))); };
     const el = h('details', { class: 'item', open: openItems.has(item), ontoggle: () => { if (el.open) { openItems.add(item); fill(); } else openItems.delete(item); } },
-      h('summary', {}, g.thumb && pic, title,
+      h('summary', {}, grip, g.thumb && pic, title,
         act('↑', 'Move up', () => move(i, -1)), act('↓', 'Move down', () => move(i, 1)),
         act('Delete', 'Delete', () => { if (confirm('Delete "' + (item[g.titleKey] || 'this item') + '"?')) { arr().splice(i, 1); mirror(g.list, 'del', i); redraw(); } }, 'danger')),
       body);
