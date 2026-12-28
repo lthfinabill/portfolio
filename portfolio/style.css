@@ -573,3 +573,8 @@ html.pin .portrait img{scale:var(--pz,1)}
   .vp,.fan-vp{cursor:url(/assets/cursor-grab.svg) 14 14,grab}
   .vp.drag,.vp.drag *,.fan-vp.drag,.fan-vp.drag *{cursor:url(/assets/cursor-grabbing.svg) 14 16,grabbing}
 }
+.ph{position:relative;background:var(--bg2)}
+.ph>img{display:none!important}
+.ph::after{content:"";position:absolute;inset:0;margin:auto;height:min(40%,170px);aspect-ratio:1092/1591;background:var(--ink);opacity:.9;-webkit-mask:url(/assets/logo.svg) center/contain no-repeat;mask:url(/assets/logo.svg) center/contain no-repeat;pointer-events:none}
+.cs-cover.ph{aspect-ratio:16/9}
+.fan-card.ph{border:1px solid var(--line)}

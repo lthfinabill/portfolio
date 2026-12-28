@@ -255,8 +255,8 @@ CMS.start(function(C){
   /* ====== SELECTED WORKS: kipas kartu, berputar tanpa ujung (geser, tarik, atau pakai panah) ====== */
   const stage=$('#fanStage'),vp=$('#fanVp'),info=$('#fanInfo');
   stage.innerHTML=works.map((w,i)=>`
-    <article class="fan-card" data-i="${i}" aria-label="${esc(w.title)}">
-      <img src="${esc(CMS.opt(w.cover,1080))}" data-o="${esc(w.cover)}" alt="${esc(w.title)} — ${esc(w.tags)}" draggable="false" decoding="async"${i<3?'':' loading="lazy"'}>
+    <article class="fan-card${w.cover?'':' ph'}" data-i="${i}" aria-label="${esc(w.title)}">
+      ${w.cover?`<img src="${esc(CMS.opt(w.cover,1080))}" data-o="${esc(w.cover)}" data-cv="1" alt="${esc(w.title)} — ${esc(w.tags)}" draggable="false" decoding="async"${i<3?'':' loading="lazy"'}>`:''}
       <span class="fan-num" aria-hidden="true">${pad(i+1)}</span>
     </article>`).join('')+`
     <article class="fan-card cta" data-i="${works.length}" data-cta="1" aria-label="${CMS.t('seeAll')}">
@@ -360,7 +360,7 @@ CMS.start(function(C){
   function fillProject(i){
     if(!works.length)return;
     cur=(i+works.length)%works.length;const w=works[cur];
-    $('#pjImg').src=w.cover;$('#pjImg').alt=w.title;
+    CMS.setCover($('#pjImg'),w.cover,w.title);
     $('#pjIdx').textContent=`${pad(cur+1)} / ${pad(works.length)}`;
     $('#pjTitle').textContent=w.title;
     $('#pjTags').innerHTML=String(w.tags).split(',').map(t=>t.trim()).filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('');

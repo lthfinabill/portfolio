@@ -128,7 +128,7 @@ CMS.start(function(C){
   const grid=$('#grid'),filters=$('#filters');
   grid.innerHTML=works.map((w,i)=>`
     <button class="wcard rv" data-i="${i}" data-tags="${esc(tagsOf(w).join('|'))}" aria-label="${esc(CMS.t('open',{t:w.title}))}">
-      <div class="im"><img src="${esc(CMS.opt(w.cover,640))}"${CMS.optSet(w.cover,[640,1080])?' srcset="'+esc(CMS.optSet(w.cover,[640,1080]))+'" sizes="(max-width:700px) 100vw, 50vw"':''} data-o="${esc(w.cover)}" alt="${esc(w.title)} — ${esc(w.tags)}" loading="lazy" decoding="async"><span class="view">${CMS.t('view').replace(' ','<br>')}</span></div>
+      <div class="im${w.cover?'':' ph'}">${w.cover?`<img data-cv="1" src="${esc(CMS.opt(w.cover,640))}"${CMS.optSet(w.cover,[640,1080])?' srcset="'+esc(CMS.optSet(w.cover,[640,1080]))+'" sizes="(max-width:700px) 100vw, 50vw"':''} data-o="${esc(w.cover)}" alt="${esc(w.title)} — ${esc(w.tags)}" loading="lazy" decoding="async">`:''}<span class="view">${CMS.t('view').replace(' ','<br>')}</span></div>
       <div class="meta"><h3 role="heading" aria-level="2"><span class="no mono">${pad(i+1)}</span>${esc(w.title)}</h3><span class="mono">${esc(w.tags)}</span></div>
     </button>`).join('');
 
@@ -157,7 +157,7 @@ CMS.start(function(C){
   function visible(){return $$('.wcard:not(.hide)').map(c=>+c.dataset.i)}
   function fill(i){
     cur=i;const w=works[i];
-    $('#pjImg').src=w.cover;$('#pjImg').alt=w.title;
+    CMS.setCover($('#pjImg'),w.cover,w.title);
     $('#pjIdx').textContent=`${pad(i+1)} / ${pad(works.length)}`;
     $('#pjTitle').textContent=w.title;
     $('#pjTags').innerHTML=tagsOf(w).map(t=>`<span>${esc(t)}</span>`).join('');
