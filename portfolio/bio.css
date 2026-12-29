@@ -3,7 +3,7 @@
 .bio-tools{position:fixed;top:14px;right:14px;z-index:100;display:flex;gap:8px}
 .bio-tools .icon-btn{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .bio{max-width:520px;margin-inline:auto;min-height:100vh;position:relative;padding-bottom:36px}
-@media(min-width:700px){
+@media(min-width:700px) and (max-width:899px){
   body.bio-page{background:radial-gradient(900px 500px at 50% -10%,color-mix(in srgb,var(--accent) 38%,transparent),transparent 70%),var(--bg)}
   .bio{border-inline:1px solid var(--line);background:var(--bg)}
 }
@@ -16,7 +16,7 @@
 .bio-photo.ph::after{content:"";position:absolute;inset:0;margin:auto;height:46%;aspect-ratio:1092/1591;background:var(--ink);opacity:.9;-webkit-mask:url(/assets/logo.svg) center/contain no-repeat;mask:url(/assets/logo.svg) center/contain no-repeat}
 .bio-photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,transparent 30%,color-mix(in srgb,var(--bg) 70%,transparent) 72%,var(--bg) 100%);pointer-events:none}
 .bio-id{position:relative;z-index:2;margin-top:-64px;padding:0 22px;text-align:center;display:grid;justify-items:center;gap:10px}
-.bio-id h1{font-family:var(--display);font-weight:400;font-size:var(--fs-page,clamp(2.4rem,9vw,3.2rem));line-height:.95;text-transform:uppercase;letter-spacing:.005em}
+.bio-id h1{font-family:var(--display);font-weight:400;font-size:clamp(2.3rem,9.5vw,3.4rem);line-height:.95;text-transform:uppercase;letter-spacing:.005em}
 .bio-role{color:var(--muted)}
 .bio-tag{color:var(--muted);font-size:var(--fs-body,.95rem);max-width:34ch}
 .bio-soc{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px}
@@ -77,3 +77,26 @@
 .bio-foot a{font-weight:700;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:2px}
 .bio-foot a[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.bio-photo{transform:none!important;opacity:1!important}}
+
+/* ---------- desktop: profil menempel di kiri, konten di kanan ---------- */
+@media(min-width:900px){
+  body.bio-page{background:radial-gradient(1100px 620px at 18% 0%,color-mix(in srgb,var(--accent) 34%,transparent),transparent 70%),var(--bg)}
+  .bio{max-width:1160px;min-height:100vh;display:grid;grid-template-columns:minmax(340px,430px) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:start;padding:56px clamp(28px,4vw,56px) 64px;border:0;background:none}
+  .bio-hero{position:sticky;top:48px;border-radius:30px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);padding-bottom:30px}
+  .bio-photo{height:clamp(340px,52vh,500px);transform:none!important;opacity:1!important}
+  .bio-photo::before{background:linear-gradient(to bottom,transparent 40%,color-mix(in srgb,var(--bg2) 75%,transparent) 78%,var(--bg2) 100%)}
+  .bio-id{margin-top:-72px}
+  .bio-id h1{font-size:clamp(2.6rem,4vw,3.6rem)}
+  .bio-main{padding-top:6px;max-width:660px}
+  .bio-sec{padding:0 0 38px}
+  .bio-sec+.bio-sec{padding-top:0}
+  .bio-h{font-size:1.15rem}
+  .bio-feat-img{aspect-ratio:16/9}
+  .bio-feat-body b{font-size:1.8rem}
+  .bio-link{padding:14px 20px 14px 14px}
+  .bio-ico{width:54px;height:54px;border-radius:16px}
+  .bio-lt b{font-size:1.05rem}
+  .bio-mail{padding:28px 28px}
+  .bio-foot{padding:6px 0 0;justify-items:start;text-align:left}
+  .bio-tools{top:20px;right:24px}
+}
