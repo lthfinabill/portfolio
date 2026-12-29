@@ -496,13 +496,29 @@ window.CMS_DEFAULT = {
     "journey": {
       "title": "Journey | Luthfi Nabil Ramadhan — Graphic Designer",
       "description": "Journey and experience of Luthfi Nabil Ramadhan, Graphic Designer & Branding Specialist based in Bogor, Indonesia."
+    },
+    "bio": {
+      "title": "Luthfi Nabil Ramadhan | Links",
+      "description": "All the important links of Luthfi Nabil Ramadhan, Graphic Designer & Branding Specialist: portfolio, Behance, social media and contact."
     }
   },
   "id": {
+    "bio": {
+      "role": "Desainer Grafis · Bogor, Indonesia",
+      "tagline": "Logo, identitas brand, dan visual media sosial.",
+      "featured": { "label": "Unggulan", "title": "Portofolio Desain Grafis 2026", "button": "Lihat portofolio" },
+      "linksTitle": "Tautan",
+      "mail": { "title": "Mailing list", "text": "Berlangganan untuk kabar proyek baru, freebies, dan catatan desain.", "button": "Berlangganan", "success": "Terima kasih! Kamu sudah masuk daftar." },
+      "back": "Kembali ke portofolio"
+    },
     "site": { "footerWord": "Hubungi!", "copyright": "Luthfi Nabil Ramadhan. Hak cipta dilindungi." },
     "seo": {
       "jobTitle": "Desainer Grafis & Spesialis Branding",
       "keywords": "desainer grafis Bogor, Luthfi Nabil Ramadhan, spesialis branding, desain logo, ilustrasi digital, desain grafis Indonesia",
+      "bio": {
+        "title": "Luthfi Nabil Ramadhan | Tautan",
+        "description": "Semua tautan penting Luthfi Nabil Ramadhan, Desainer Grafis & Spesialis Branding: portofolio, Behance, media sosial, dan kontak."
+      },
       "home": {
         "title": "Desainer Grafis | Luthfi Nabil Ramadhan",
         "description": "Portofolio Luthfi Nabil Ramadhan - Desainer Grafis & Spesialis Branding di Bogor, Indonesia. Lihat karya desain logo, ilustrasi digital, dan branding."
@@ -605,6 +621,42 @@ window.CMS_DEFAULT = {
       ]
     }
   },
+  "bio": {
+    "photo": "assets/personalphoto.jpg",
+    "name": "Luthfi Nabil Ramadhan",
+    "role": "Graphic Designer · Bogor, Indonesia",
+    "tagline": "Logos, brand identities and social media visuals.",
+    "socials": [
+      { "label": "Instagram", "url": "https://www.instagram.com/lthfinabill/" },
+      { "label": "Behance", "url": "https://www.behance.net/lthfinabill" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/luthfinabilramadhan/" },
+      { "label": "WhatsApp", "url": "https://wa.me/6281362685290" }
+    ],
+    "featured": {
+      "label": "Featured",
+      "title": "Graphic Design Portfolio 2026",
+      "image": "",
+      "button": "View portfolio",
+      "url": "https://www.behance.net/gallery/251208569/Luthfi-Nabil-Ramadhan-2026-Graphic-Design-Portofolio"
+    },
+    "linksTitle": "Links",
+    "links": [
+      { "label": "Portfolio website", "desc": "Selected works and case studies", "url": "/", "image": "" },
+      { "label": "Journey & CV", "desc": "Experience, education and skills", "url": "/journey", "image": "" },
+      { "label": "Behance", "desc": "Full project galleries", "url": "https://www.behance.net/lthfinabill", "image": "" },
+      { "label": "Chat on WhatsApp", "desc": "Let's talk about your project", "url": "https://wa.me/6281362685290", "image": "" },
+      { "label": "Send an email", "desc": "luthfinabilramadhan@gmail.com", "url": "mailto:luthfinabilramadhan@gmail.com", "image": "" }
+    ],
+    "mail": {
+      "enabled": true,
+      "title": "Mailing list",
+      "text": "Subscribe to get updates about new projects, freebies and design notes.",
+      "placeholder": "name@email.com",
+      "button": "Subscribe",
+      "success": "Thanks! You are on the list."
+    },
+    "back": "Back to portfolio"
+  },
   "ui": {
     "en": {
       "nav.home": "Home",
@@ -650,6 +702,9 @@ window.CMS_DEFAULT = {
       "csMissing": "Project not found",
       "csShare": "Share",
       "csCopied": "Link copied",
+      "bioBad": "Please enter a valid email address.",
+      "bioFail": "Could not subscribe right now. Please try again later.",
+      "bioSending": "Sending…",
       "mailSubject": "Your name - Short purpose",
       "mailBody": "Hi Luthfi! (write your purpose here)",
       "waText": "Hi Luthfi! (write your purpose here)"
@@ -698,6 +753,9 @@ window.CMS_DEFAULT = {
       "csMissing": "Proyek tidak ditemukan",
       "csShare": "Bagikan",
       "csCopied": "Tautan disalin",
+      "bioBad": "Masukkan alamat email yang valid.",
+      "bioFail": "Belum bisa berlangganan sekarang. Coba lagi nanti.",
+      "bioSending": "Mengirim…",
       "mailSubject": "Nama kamu - Tujuan singkat",
       "mailBody": "Hi Luthfi! (tulis tujuanmu di sini)",
       "waText": "Hi Luthfi! (tulis tujuanmu di sini)"

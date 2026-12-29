@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="preloader.js"></script>
+<title>Luthfi Nabil Ramadhan | Links</title>
+<meta name="description" content="All the important links of Luthfi Nabil Ramadhan, Graphic Designer & Branding Specialist: portfolio, Behance, social media and contact.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="canonical" href="https://www.luthfinabilramadhan.my.id/bio">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Luthfi Nabil Ramadhan | Links">
+<meta property="og:description" content="All the important links of Luthfi Nabil Ramadhan, Graphic Designer & Branding Specialist: portfolio, Behance, social media and contact.">
+<meta property="og:url" content="https://www.luthfinabilramadhan.my.id/bio">
+<meta property="og:image" content="https://www.luthfinabilramadhan.my.id/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.luthfinabilramadhan.my.id/og-image.jpg">
+<link rel="preconnect" href="https://ykwxagtrrxdzfcfxbajl.supabase.co" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&family=Outfit:wght@300..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&family=Outfit:wght@300..800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="bio.css">
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script src="config.js"></script>
+<script src="content-default.js"></script>
+<script src="cms.js"></script>
+</head>
+<body class="bio-page">
+<div class="progress" id="progress"></div>
+
+<div class="bio-tools">
+  <button class="icon-btn" id="theme" aria-label="Toggle dark mode" data-i18n-aria="aria.theme">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+</div>
+
+<main class="bio">
+  <header class="bio-hero" id="hero">
+    <div class="bio-photo"><img id="bPhoto" alt="" decoding="async" fetchpriority="high"></div>
+    <div class="bio-id">
+      <h1 id="bName"></h1>
+      <p class="bio-role mono" id="bRole"></p>
+      <p class="bio-tag" id="bTag"></p>
+      <ul class="bio-soc" id="bSoc"></ul>
+    </div>
+  </header>
+
+  <section class="bio-sec" id="bFeat" hidden>
+    <h2 class="bio-h rv" id="bFeatLabel"></h2>
+    <a class="bio-feat rv" id="bFeatCard" href="#"><span class="bio-feat-img" id="bFeatImg"></span><span class="bio-feat-body"><b id="bFeatTitle"></b><span class="bio-pill" id="bFeatBtn"></span></span></a>
+  </section>
+
+  <section class="bio-sec" id="bLinksSec" hidden>
+    <h2 class="bio-h rv" id="bLinksTitle"></h2>
+    <div class="bio-links rvg" id="bLinks"></div>
+  </section>
+
+  <section class="bio-sec" id="bMail" hidden>
+    <div class="bio-mail rv">
+      <h2 class="bio-h" id="bMailTitle"></h2>
+      <p id="bMailText"></p>
+      <form id="bForm" novalidate>
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="email" id="bEmail" name="email" autocomplete="email" inputmode="email" required aria-label="Email">
+        <button type="submit" id="bSend"></button>
+      </form>
+      <p class="bio-msg" id="bMsg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <footer class="bio-foot">
+    <a href="/" id="bBack"></a>
+    <p>© <span data-year>2026</span> <span data-cms="site.copyright">Luthfi Nabil Ramadhan. All rights reserved.</span></p>
+  </footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+<script>
+CMS.start(function(C){
+  const B=C.bio, esc=CMS.esc, t=CMS.t, S=CMS.safeUrl;
+  const ext=u=>/^https?:/i.test(u)?' target="_blank" rel="noopener"':'';
+  const ic=(p,fill)=>`<svg width="20" height="20" viewBox="0 0 24 24" ${fill?'fill="currentColor"':'fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"'} aria-hidden="true">${p}</svg>`;
+  const ICONS={
+    instagram:ic('<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>'),
+    behance:ic('<path d="M3 6.5h5.2a2.7 2.7 0 0 1 0 5.4H3zM3 11.9h5.8a2.8 2.8 0 0 1 0 5.6H3zM15 8h6M14.5 14.2h6.2a3 3 0 1 0-1 2.4"/>'),
+    linkedin:ic('<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6V16"/>'),
+    whatsapp:ic('<path d="M4 20l1.2-4.1A8 8 0 1 1 8.2 19z"/><path d="M9.2 8.8c.3 2.6 2.6 5 5.4 5.6l1-1.1-1.7-1-.8.6a4 4 0 0 1-1.8-1.8l.6-.8-1-1.7z" fill="currentColor" stroke="none"/>'),
+    tiktok:ic('<path d="M14 3.5v11.2a3.7 3.7 0 1 1-3.7-3.7M14 3.5c.3 2.3 1.9 3.8 4.2 4"/>'),
+    youtube:ic('<rect x="2.8" y="5.5" width="18.4" height="13" rx="4"/><path d="M10 9.3v5.4l4.6-2.7z" fill="currentColor" stroke="none"/>'),
+    x:ic('<path d="M4.5 4.5l15 15M19.5 4.5l-15 15"/>'),
+    facebook:ic('<path d="M14 8.5h2.5V5.2H14c-2 0-3.3 1.4-3.3 3.4V11H8.5v3.2h2.2V20h3.2v-5.8h2.5l.5-3.2h-3V8.9c0-.3.2-.4.4-.4z"/>'),
+    github:ic('<path d="M9 19c-4 1.2-4-2-5.5-2.5M14.5 21v-3a2.6 2.6 0 0 0-.7-2c2.8-.3 5.700-1.400 5.700-6.100a4.800 4.800 0 0 0-1.300-3.300 4.500 4.500 0 0 0-.1-3.300s-1.100-.3-3.500 1.300a12 12 0 0 0-6.200 0C6.300 2.600 5.200 2.900 5.200 2.900a4.500 4.500 0 0 0-.1 3.300A4.800 4.800 0 0 0 3.800 9.500c0 4.700 2.900 5.800 5.700 6.100a2.600 2.600 0 0 0-.7 2V21"/>'),
+    mail:ic('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.500 6 8.500-6"/>'),
+    globe:ic('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.600 2.600 3.800 5.600 3.800 9s-1.200 6.400-3.800 9c-2.600-2.600-3.800-5.600-3.800-9S9.400 5.600 12 3z"/>'),
+    link:ic('<path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/>')
+  };
+  const kind=u=>{u=String(u||'').toLowerCase();
+    if(/^mailto:/.test(u))return'mail';
+    const m=u.match(/(instagram|behance|linkedin|wa\.me|whatsapp|tiktok|youtu|twitter\.com|x\.com|facebook|fb\.com|github)/);
+    if(!m)return'globe';
+    return({'wa.me':'whatsapp',youtu:'youtube','twitter.com':'x','x.com':'x','fb.com':'facebook'})[m[1]]||m[1]};
+
+  /* profile */
+  const ph=$('#bPhoto');
+  if(B.photo){ph.src=B.photo;ph.alt=B.name||''}else $('.bio-photo').classList.add('ph');
+  ph.addEventListener('error',()=>$('.bio-photo').classList.add('ph'));
+  $('#bName').textContent=B.name||'';
+  $('#bRole').textContent=B.role||'';
+  $('#bTag').textContent=B.tagline||'';$('#bTag').hidden=!B.tagline;
+  $('#bSoc').innerHTML=(B.socials||[]).filter(s=>S(s.url)).map(s=>{const u=S(s.url);
+    return`<li><a href="${esc(u)}"${ext(u)} aria-label="${esc(s.label)}" title="${esc(s.label)}">${ICONS[kind(u)]}</a></li>`}).join('');
+
+  /* featured card */
+  const F=B.featured||{}, fu=S(F.url);
+  $('#bFeat').hidden=!(fu&&F.title);
+  if(fu&&F.title){
+    $('#bFeatLabel').textContent=F.label||'';$('#bFeatLabel').hidden=!F.label;
+    const a=$('#bFeatCard');a.href=fu;if(/^https?:/i.test(fu)){a.target='_blank';a.rel='noopener'}
+    $('#bFeatTitle').textContent=F.title;$('#bFeatBtn').textContent=F.button||'Open';
+    const fi=$('#bFeatImg');
+    if(F.image){fi.innerHTML=`<img src="${esc(F.image)}" alt="" loading="lazy" decoding="async">`;fi.querySelector('img').addEventListener('error',()=>fi.classList.add('ph'))}
+    else fi.classList.add('ph');
+  }
+
+  /* link buttons */
+  const L=(B.links||[]).filter(l=>l&&l.label&&S(l.url));
+  $('#bLinksSec').hidden=!L.length;
+  $('#bLinksTitle').textContent=B.linksTitle||'';$('#bLinksTitle').hidden=!B.linksTitle;
+  $('#bLinks').innerHTML=L.map(l=>{const u=S(l.url);
+    const lead=l.image?`<span class="bio-ico img"><img src="${esc(l.image)}" alt="" loading="lazy" decoding="async"></span>`:`<span class="bio-ico">${ICONS[kind(u)]}</span>`;
+    return`<a class="bio-link" href="${esc(u)}"${ext(u)}>${lead}<span class="bio-lt"><b>${esc(l.label)}</b>${l.desc?`<small>${esc(l.desc)}</small>`:''}</span><svg class="bio-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>`}).join('');
+
+  /* mailing list */
+  const M=B.mail||{};
+  $('#bMail').hidden=!M.enabled;
+  $('#bMailTitle').textContent=M.title||'';$('#bMailText').textContent=M.text||'';
+  $('#bEmail').placeholder=M.placeholder||'';$('#bSend').textContent=M.button||'Subscribe';
+  $('#bBack').textContent=B.back||'';$('#bBack').hidden=!B.back;
+  const form=$('#bForm'),msg=$('#bMsg'),send=$('#bSend');
+  const say2=(m,bad)=>{msg.textContent=m;msg.classList.toggle('bad',!!bad)};
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    const em=$('#bEmail').value.trim().toLowerCase();
+    if(form.website.value)return;                       /* jebakan bot */
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)||em.length>254){say2(t('bioBad'),1);return}
+    send.disabled=true;say2(t('bioSending'));
+    try{
+      if(new URLSearchParams(location.search).get('preview')==='1'){await new Promise(r=>setTimeout(r,500))}   /* pratinjau: tidak menyimpan */
+      else{
+        const cfg=window.CMS_CONFIG||{};
+        const r=await fetch(cfg.SUPABASE_URL+'/rest/v1/subscribers',{method:'POST',headers:{apikey:cfg.SUPABASE_KEY,Authorization:'Bearer '+cfg.SUPABASE_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},
+          body:JSON.stringify({email:em,lang:CMS.lang})});
+        if(!r.ok&&r.status!==409)throw new Error(r.status);   /* 409 = sudah terdaftar, tetap dianggap berhasil */
+      }
+      form.reset();say2(M.success||'');
+    }catch(err){say2(t('bioFail'),1)}
+    send.disabled=false;
+  };
+
+  /* efek scroll: foto menjauh pelan dan memudar */
+  const hero=$('#hero'),photo=$('.bio-photo'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!calm){let tk=0;const tick=()=>{tk=0;const y=Math.min(scrollY,900);photo.style.transform=`translate3d(0,${y*.22}px,0) scale(${1+y/2600})`;photo.style.opacity=Math.max(.15,1-y/900)};
+    addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:true});tick()}
+  $$('[data-year]').forEach(n=>n.textContent=new Date().getFullYear());
+  observeReveal();
+});
+</script>
+</body>
+</html>

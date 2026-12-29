@@ -2,7 +2,7 @@
    Crawler mereka tidak menjalankan JavaScript, jadi tag <meta> harus sudah benar di HTML.
    vercel.json mengarahkan hanya permintaan dari crawler ke fungsi ini; pengunjung biasa tetap
    dilayani file statis. Kalau ada yang gagal, HTML aslinya dikirim apa adanya. */
-const FILES = { home: '/index.html', project: '/project.html', journey: '/journey.html', case: '/case.html' };
+const FILES = { home: '/index.html', project: '/project.html', journey: '/journey.html', bio: '/bio.html', case: '/case.html' };
 const slugify = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const isObj = v => v && typeof v === 'object' && !Array.isArray(v);

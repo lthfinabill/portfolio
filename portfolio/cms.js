@@ -161,7 +161,7 @@
   }
 
   /* ---------- SEO ---------- */
-  const PAGES = { '': 'home', 'index': 'home', 'index.html': 'home', 'project': 'project', 'project.html': 'project', 'journey': 'journey', 'journey.html': 'journey' };
+  const PAGES = { '': 'home', 'index': 'home', 'index.html': 'home', 'project': 'project', 'project.html': 'project', 'journey': 'journey', 'journey.html': 'journey', 'bio': 'bio', 'bio.html': 'bio' };
   const pageKey = () => PAGES[location.pathname.replace(/^\/+|\/+$/g, '')];
   function meta(sel, create, val){
     let el = document.head.querySelector(sel);

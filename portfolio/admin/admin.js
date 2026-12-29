@@ -325,6 +325,20 @@ const TABS = [
     { title: 'General', fields: [f('site.email', 'Email', 'text', { notr: true }), f('site.ccEmail', 'CC email (every email sent from the website is copied here)', 'text', { notr: true }), f('site.footerWord', 'Big word in the footer'), f('site.copyright', 'Copyright text'), f('site.logo', 'Logo in the top-left corner', 'image')] },
     { title: 'Social media links (footer)', notr: true, list: 'site.socials', add: 'Add link', titleKey: 'label', make: () => ({ label: 'New link', url: 'https://' }), fields: LINK }
   ] },
+  { id: 'bio', label: 'Bio Link', groups: [
+    { title: 'Link-in-bio page (/bio)', hint: 'This page is not in the menu. Share its address: your-domain/bio', fields: [
+      f('bio.photo', 'Top photo', 'image', { hint: 'Portrait or half-body photo works best.' }), f('bio.name', 'Name', 'text', { notr: true }), f('bio.role', 'Line under the name'),
+      f('bio.tagline', 'Short description (optional)', 'textarea'), f('bio.back', 'Text of the link back to the portfolio (empty = hide)')] },
+    { title: 'Social icons', notr: true, list: 'bio.socials', add: 'Add icon', titleKey: 'label', make: () => ({ label: 'New link', url: 'https://' }), fields: LINK,
+      hint: 'The icon is chosen automatically from the address (Instagram, Behance, LinkedIn, WhatsApp, TikTok, YouTube, X, Facebook, GitHub, email).' },
+    { title: 'Featured card (big card)', hint: 'Leave the link or the title empty to hide it.', fields: [f('bio.featured.label', 'Small heading'), f('bio.featured.title', 'Title'), f('bio.featured.image', 'Image', 'image'), f('bio.featured.button', 'Button text'), f('bio.featured.url', 'Link (URL)', 'url')] },
+    { title: 'Link buttons', list: 'bio.links', add: 'Add button', titleKey: 'label', subKey: 'desc', thumb: 'image', make: () => ({ label: 'New link', desc: '', url: 'https://', image: '' }),
+      hint: 'Drag the ⋮⋮ handle to reorder. Use https://… for websites, mailto:you@email.com for email, or /journey for pages on this website.',
+      fields: [f('label', 'Button text'), f('desc', 'Small text under it (optional)'), f('url', 'Link (URL)', 'url'), f('image', 'Small picture (optional, empty = automatic icon)', 'image')] },
+    { title: 'Section title', fields: [f('bio.linksTitle', 'Title above the link buttons (empty = hide)')] },
+    { title: 'Mailing list', hint: 'Emails are collected in the Subscribers tab.', fields: [f('bio.mail.enabled', 'Show the mailing list box', 'bool'), f('bio.mail.title', 'Title'), f('bio.mail.text', 'Text', 'textarea'),
+      f('bio.mail.placeholder', 'Placeholder in the email box', 'text', { notr: true }), f('bio.mail.button', 'Button text'), f('bio.mail.success', 'Message after subscribing')] }
+  ] },
   { id: 'seo', label: 'SEO', groups: [
     { title: 'General SEO settings', fields: [
       f('seo.siteUrl', 'Website address', 'url', { hint: 'Main address without a trailing slash, e.g. https://www.yourname.com', notr: true }),
@@ -337,8 +351,10 @@ const TABS = [
     { title: 'Home page', seoPage: 'home', fields: [f('seo.home.title', 'Title on Google', 'text', { max: 60 }), f('seo.home.description', 'Description on Google', 'textarea', { max: 160 })] },
     { title: 'Project page', seoPage: 'project', fields: [f('seo.project.title', 'Title on Google', 'text', { max: 60 }), f('seo.project.description', 'Description on Google', 'textarea', { max: 160 })] },
     { title: 'Journey page', seoPage: 'journey', fields: [f('seo.journey.title', 'Title on Google', 'text', { max: 60 }), f('seo.journey.description', 'Description on Google', 'textarea', { max: 160 })] },
+    { title: 'Bio Link page (/bio)', seoPage: 'bio', fields: [f('seo.bio.title', 'Title on Google', 'text', { max: 60 }), f('seo.bio.description', 'Description on Google', 'textarea', { max: 160 })] },
     { title: 'Data for Google (person profile)', fields: [f('seo.jobTitle', 'Job title'), f('seo.city', 'City', 'text', { notr: true }), f('seo.country', 'Country code', 'text', { hint: 'Two letters, e.g. ID.', notr: true })] }
   ] },
+  { id: 'subs', label: 'Subscribers', render: renderSubs },
   { id: 'ui', label: 'Fixed texts', render: renderUi },
   { id: 'media', label: 'Media', render: renderMedia },
   { id: 'settings', label: 'Settings', render: renderSettings }
@@ -504,6 +520,30 @@ function listGroup(g){
 }
 
 /* ================= tab Media & Pengaturan ================= */
+/* ================= daftar email mailing list ================= */
+function renderSubs(main){
+  const box = h('div', {}), card = h('section', { class: 'card' }, h('h2', {}, 'Mailing list subscribers'), box);
+  let rows = [];
+  const csv = () => 'email,language,date\n' + rows.map(r => [r.email, r.lang || '', r.created_at || ''].join(',')).join('\n');
+  const draw = () => {
+    if (!rows.length) { box.replaceChildren(h('p', { class: 'hint' }, 'No subscribers yet. Emails from the box on /bio appear here.')); return; }
+    box.replaceChildren(
+      h('p', {}, h('strong', {}, rows.length + ' subscriber' + (rows.length > 1 ? 's' : ''))),
+      h('div', { class: 'acts' },
+        btn('Copy all emails', () => navigator.clipboard.writeText(rows.map(r => r.email).join(', ')).then(() => toast('Emails copied.')).catch(() => prompt('Copy:', rows.map(r => r.email).join(', ')))),
+        btn('Download CSV', () => { const a = h('a', { href: URL.createObjectURL(new Blob([csv()], { type: 'text/csv' })), download: 'subscribers.csv' }); document.body.append(a); a.click(); a.remove(); })),
+      h('div', { class: 'list' }, ...rows.map(r => h('div', { class: 'item' }, h('div', { class: 'acts', style: 'padding:10px 14px;align-items:center' },
+        h('span', { class: 'item-title' }, r.email), h('span', { class: 'hint' }, (r.lang || '').toUpperCase() + ' · ' + String(r.created_at || '').slice(0, 10)),
+        btn('Delete', async () => { if (!confirm('Delete ' + r.email + '?')) return; try { await api('/rest/v1/subscribers?id=eq.' + r.id, { method: 'DELETE' }); rows = rows.filter(x => x !== r); draw(); } catch (e) { toast('Failed: ' + e.message, true); } }, 'danger'))))));
+  };
+  main.append(card);
+  box.append(h('p', { class: 'hint' }, 'Loading…'));
+  api('/rest/v1/subscribers?select=id,email,lang,created_at&order=created_at.desc&limit=5000').then(r => { rows = r || []; draw(); })
+    .catch(e => box.replaceChildren(h('p', { class: 'hint' }, e.status === 404 || /relation|schema cache/i.test(e.message)
+      ? 'The subscribers table is not set up yet. Open Supabase → SQL Editor and run the file supabase/mailing-list.sql from the project, then reload this tab.'
+      : 'Could not load: ' + e.message)));
+}
+
 function renderMedia(main){
   const grid = h('div', {});
   const show = () => mediaGrid(grid, () => true, (url, file) => h('div', { class: 'acts' },
