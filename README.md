@@ -11,6 +11,8 @@ Personal portfolio website of **Luthfi Nabil Ramadhan**, Graphic Designer & Bran
 | Home | Introduction, about, services, selected works, and clients |
 | Project | Project gallery with category filters and detail pop-ups |
 | Journey | Work experience, education, skills, and downloadable PDF |
+| Case study (`/work/<slug>`) | Full page for a single project (see [Project case study pages](#project-case-study-pages)) |
+| Bio (`/bio`) | Link-in-bio page: profile, social icons, link buttons, mailing list. Not in the menu or sitemap (see [Link-in-bio page](#link-in-bio-page-bio)) |
 | 404 | Custom "page not found" screen |
 
 ## Features
@@ -19,8 +21,11 @@ Personal portfolio website of **Luthfi Nabil Ramadhan**, Graphic Designer & Bran
 - Light and dark mode
 - Animated skill and client marquees
 - Logo loading animation that follows light and dark mode (see [Loading animation](#loading-animation))
-- Clean URLs without `.html` (`/project`, `/journey`)
-- Private admin panel for updating text, projects, journey entries, and media without editing code
+- Clean URLs without `.html` (`/project`, `/journey`, `/bio`)
+- English / Indonesian switch, with translations edited in the admin
+- SEO controlled from the admin (titles, descriptions, link previews, structured data)
+- Projects without a photo show the logo on a theme-matching background (see [Projects without a photo](#projects-without-a-photo))
+- Private admin panel for updating text, projects, journey entries, the link-in-bio page, mailing list subscribers, and media without editing code (see [Admin panel](#admin-panel))
 
 ## Built with
 
@@ -31,24 +36,45 @@ Personal portfolio website of **Luthfi Nabil Ramadhan**, Graphic Designer & Bran
 ## Structure
 
 ```
-portfolio/
-├── index.html           Home page
-├── project.html         Project page
-├── journey.html         Journey page
-├── 404.html             Not found page
-├── style.css            Styles
-├── app.js               Shared interactions
-├── preloader.js         Logo loading animation
-├── cms.js               Loads published content
-├── content-default.js   Fallback content
-├── config.js            Public connection settings
-├── vercel.json          Hosting settings (clean URLs)
-├── sitemap.xml          Sitemap for search engines
-├── robots.txt           Crawler rules
-├── og-image.jpg         Preview image for shared links
-├── admin/               Admin panel
-└── assets/              Images, logos, and PDF
+portfolio/                 (Vercel Root Directory)
+├── index.html             Home page
+├── project.html           Project page
+├── journey.html           Journey page
+├── case.html              Case study template (/work/<slug>)
+├── bio.html, bio.css      Link-in-bio page (/bio)
+├── 404.html               Not found page
+├── style.css              Styles and design tokens (colors, font sizes)
+├── app.js                 Shared interactions (theme, scroll effects, pop-ups)
+├── preloader.js           Logo loading animation
+├── cms.js                 Loads published content, language, SEO tags
+├── content-default.js     Fallback content and default texts (EN + ID)
+├── config.js              Public connection settings
+├── middleware.js          Sends link-preview and search crawlers to api/og
+├── vercel.json            Hosting settings (clean URLs, rewrites)
+├── api/og.js              Fills meta tags from admin data for crawlers
+├── api/sitemap.js         Generates /sitemap.xml
+├── robots.txt             Crawler rules
+├── og-image.jpg           Default preview image for shared links
+├── admin/                 Admin panel
+└── assets/                Images, logos, and PDF
+supabase/
+└── mailing-list.sql       Run once to create the subscribers table
 ```
+
+## Admin panel
+
+Open `/admin` and sign in. Everything on the website is edited here; nothing needs a code change.
+
+- **Tabs:** Project, Journey, Home, Contact & Footer, Bio Link, SEO, Subscribers, Fixed texts, Media, Settings.
+- **Save & publish** writes the content to Supabase. **Preview** shows unpublished changes on the real pages (`?preview=1`).
+- **Reordering:** every list (projects, experience, links, ...) can be reordered by dragging the `⋮⋮` handle (mouse, touch or pen), or with the ↑ / ↓ buttons. The Indonesian translation moves along with the English item.
+- **Sign-in:** "Keep me signed in on this device" and "Remember my username" are optional. Settings → This device shows the current session and can sign out every other device.
+- **Appearance:** the admin uses the site colors (cream `#ECDCCC`, dark `#171717`, green `#1B5352`) and has its own dark mode.
+- **Images are never compressed or resized.** Uploads keep their original size and quality, and the website serves the original files.
+
+## Projects without a photo
+
+If a project has no cover photo (or the photo fails to load), its card shows the logo centered on a background that follows the theme: dark in dark mode, cream in light mode. This applies to the Home slider, the Project grid, the pop-up and the case study cover. Adding a photo in the admin replaces it automatically.
 
 ## Project case study pages
 
@@ -60,7 +86,7 @@ Every project can have its own page at `/work/<slug>` (template: `case.html`). I
 - **Details list** (The work, Design notes, Client, Scope, ...) is free: add as many label + text rows as you need.
 - The address comes from the "Page address" field, or the project title when empty. The page also gets its own title, description, preview image and a "Next project" link.
 - Fully bilingual: switch the admin to "Indonesia" to translate the intro, text blocks and details.
-- `vercel.json` rewrites `/work/:slug` to `case.html` (and gives link-preview crawlers the right tags through `api/og.js`). `/sitemap.xml` is generated automatically by `api/sitemap.js` (home, Project, Journey and every enabled case study, with EN/ID alternates), so new case studies are listed without editing any file.
+- `vercel.json` rewrites `/work/:slug` to `case.html` (and gives link-preview crawlers the right tags through `api/og.js`). `/sitemap.xml` is generated automatically by `api/sitemap.js` (home, Project, Journey and every enabled case study, with EN/ID alternates; `/bio` is intentionally left out), so new case studies are listed without editing any file.
 
 ## Contact links
 
@@ -143,8 +169,11 @@ This is not an open-source project. See [LICENSE.md](LICENSE.md).
 
 All text sizes come from tokens at the end of `portfolio/style.css` (`--fs-hero`, `--fs-page`, `--fs-title`, `--fs-h2`, `--fs-h3`, `--fs-lead`, `--fs-intro`, `--fs-body`, `--fs-ui`, `--fs-label`). Change a value in `:root` and every page follows. New components should use these tokens instead of writing a new `font-size`.
 
-## Halaman link-in-bio (`/bio`)
+## Link-in-bio page (`/bio`)
 
-- Alamat: `https://www.luthfinabilramadhan.my.id/bio` (tidak ada di menu dan tidak ada di sitemap).
-- Semua isi diatur di admin: tab **Bio Link** (foto, ikon sosial, kartu unggulan, tombol link, kotak mailing list) dan tab **SEO**.
-- Mailing list: jalankan sekali `supabase/mailing-list.sql` di Supabase → SQL Editor. Email masuk terlihat di tab **Subscribers** di admin (bisa salin semua / unduh CSV / hapus).
+A mobile-first page of buttons for Instagram bios and similar places: `https://www.luthfinabilramadhan.my.id/bio`. It is not in the menu or the sitemap. On desktop the profile card stays on the left and the links scroll on the right.
+
+- **Everything is edited in admin → Bio Link:** top photo, name, role and description, social icons, a featured card, link buttons (text, small description, address, optional picture), and the mailing list box. Icons are picked automatically from the address (Instagram, Behance, LinkedIn, WhatsApp, TikTok, YouTube, X, Facebook, GitHub, email). Use `https://…` for websites, `mailto:name@email.com` for email, or `/journey` for pages on this site.
+- **Bilingual and themed:** follows the EN / ID switch and the light / dark mode, and uses the same loading animation and scroll effects as the other pages.
+- **SEO:** its own title and description in admin → SEO → Bio Link page.
+- **Mailing list:** run `supabase/mailing-list.sql` once in Supabase → SQL Editor. Visitors can only add their email (a duplicate counts as already subscribed; there is a hidden field to catch bots). Only the admin can read or delete them: admin → Subscribers lets you copy all emails, download a CSV, or delete one.
