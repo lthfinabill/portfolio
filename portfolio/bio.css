@@ -1,0 +1,79 @@
+/* Halaman /bio (link-in-bio). Memakai token warna & font dari style.css, jadi otomatis ikut tema terang/gelap. */
+.bio-page .progress{display:none}
+.bio-tools{position:fixed;top:14px;right:14px;z-index:100;display:flex;gap:8px}
+.bio-tools .icon-btn{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.bio{max-width:520px;margin-inline:auto;min-height:100vh;position:relative;padding-bottom:36px}
+@media(min-width:700px){
+  body.bio-page{background:radial-gradient(900px 500px at 50% -10%,color-mix(in srgb,var(--accent) 38%,transparent),transparent 70%),var(--bg)}
+  .bio{border-inline:1px solid var(--line);background:var(--bg)}
+}
+
+/* hero */
+.bio-hero{position:relative}
+.bio-photo{height:min(78vw,430px);overflow:hidden;position:relative;background:var(--bg2);will-change:transform,opacity;transform-origin:50% 0}
+.bio-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.bio-photo.ph img{display:none}
+.bio-photo.ph::after{content:"";position:absolute;inset:0;margin:auto;height:46%;aspect-ratio:1092/1591;background:var(--ink);opacity:.9;-webkit-mask:url(/assets/logo.svg) center/contain no-repeat;mask:url(/assets/logo.svg) center/contain no-repeat}
+.bio-photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,transparent 30%,color-mix(in srgb,var(--bg) 70%,transparent) 72%,var(--bg) 100%);pointer-events:none}
+.bio-id{position:relative;z-index:2;margin-top:-64px;padding:0 22px;text-align:center;display:grid;justify-items:center;gap:10px}
+.bio-id h1{font-family:var(--display);font-weight:400;font-size:var(--fs-page,clamp(2.4rem,9vw,3.2rem));line-height:.95;text-transform:uppercase;letter-spacing:.005em}
+.bio-role{color:var(--muted)}
+.bio-tag{color:var(--muted);font-size:var(--fs-body,.95rem);max-width:34ch}
+.bio-soc{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px}
+.bio-soc a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);transition:.25s}
+.bio-soc a:hover{background:var(--ink);color:var(--bg);border-color:var(--ink);transform:translateY(-3px)}
+
+/* sections */
+.bio-sec{padding:34px 20px 0}
+.bio-sec[hidden]{display:none}
+.bio-h{font-family:var(--sans);font-weight:700;font-size:1.05rem;margin-bottom:14px}
+.bio-h[hidden]{display:none}
+
+/* featured card */
+.bio-feat{display:block;border-radius:22px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.bio-feat:hover{transform:translateY(-4px)}
+.bio-feat-img{display:block;aspect-ratio:4/3;position:relative;overflow:hidden;background:var(--bg2)}
+.bio-feat-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.bio-feat:hover .bio-feat-img img{transform:scale(1.04)}
+.bio-feat-img.ph{aspect-ratio:16/9}
+.bio-feat-img.ph::after{content:"";position:absolute;inset:0;margin:auto;height:52%;aspect-ratio:1092/1591;background:var(--ink);opacity:.9;-webkit-mask:url(/assets/logo.svg) center/contain no-repeat;mask:url(/assets/logo.svg) center/contain no-repeat}
+.bio-feat-body{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px}
+.bio-feat-body b{font-family:var(--display);font-weight:400;font-size:1.45rem;line-height:1.05;text-transform:uppercase}
+.bio-pill{flex:none;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:.85rem}
+
+/* link buttons */
+.bio-links{display:grid;gap:12px}
+.bio-link{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:18px;border:1px solid var(--line);background:var(--bg2);position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,color .3s}
+.bio-link::before{content:"";position:absolute;inset:0;background:var(--accent);transform:translateX(-101%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.bio-link:hover::before,.bio-link:focus-visible::before{transform:none}
+.bio-link:hover,.bio-link:focus-visible{transform:translateY(-2px);color:var(--accent-ink);border-color:var(--accent)}
+.bio-link>*{position:relative}
+.bio-ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--bg);overflow:hidden}
+.bio-ico.img{padding:0}.bio-ico img{width:100%;height:100%;object-fit:cover}
+.bio-lt{flex:1;min-width:0;display:grid}
+.bio-lt b{font-size:1rem;font-weight:700;line-height:1.25}
+.bio-lt small{color:var(--muted);font-size:.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .3s}
+.bio-link:hover .bio-lt small,.bio-link:focus-visible .bio-lt small{color:inherit;opacity:.8}
+.bio-arr{flex:none;opacity:.6;transition:transform .3s}
+.bio-link:hover .bio-arr{transform:translate(3px,-3px);opacity:1}
+
+/* mailing list */
+.bio-mail{border:1px solid var(--line);border-radius:22px;padding:22px 20px;background:var(--bg2)}
+.bio-mail .bio-h{font-family:var(--display);font-weight:400;font-size:1.7rem;text-transform:uppercase;line-height:1;margin-bottom:8px}
+.bio-mail p{color:var(--muted);font-size:.92rem;margin-bottom:14px}
+.bio-mail form{display:flex;gap:8px}
+.bio-mail input[type=email]{flex:1;min-width:0;padding:14px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:.95rem}
+.bio-mail input[type=email]:focus{outline:2px solid var(--ink);outline-offset:2px}
+.bio-mail button{flex:none;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:.9rem;transition:.25s}
+.bio-mail button:hover:not(:disabled){background:var(--accent);color:var(--accent-ink)}
+.bio-mail button:disabled{opacity:.6;cursor:wait}
+.bio-mail .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.bio-msg{min-height:1.4em;margin:10px 4px 0!important;font-weight:600;color:var(--ink)!important}
+.bio-msg.bad{color:#b4540a!important}
+@media(max-width:380px){.bio-mail form{flex-direction:column}.bio-mail button{padding:14px}}
+
+/* footer */
+.bio-foot{padding:36px 20px 0;display:grid;gap:10px;justify-items:center;text-align:center;color:var(--muted);font-size:.8rem}
+.bio-foot a{font-weight:700;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:2px}
+.bio-foot a[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.bio-photo{transform:none!important;opacity:1!important}}

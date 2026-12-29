@@ -39,6 +39,17 @@
       "destination": "/api/og?page=project"
     },
     {
+      "source": "/bio",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|WhatsApp|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|Pinterest|SkypeUriPreview|Embedly|redditbot|Googlebot|Google-InspectionTool|GoogleOther|AdsBot-Google|Storebot-Google|bingbot|BingPreview|DuckDuckBot|YandexBot|Baiduspider|Applebot|PetalBot).*"
+        }
+      ],
+      "destination": "/api/og?page=bio"
+    },
+    {
       "source": "/journey",
       "has": [
         {

@@ -1,9 +1,9 @@
 /* Googlebot, Bingbot, dan bot pratinjau tautan menerima HTML yang meta-nya sudah diisi dari panel admin.
    Middleware berjalan sebelum file statis; pengunjung biasa tidak terpengaruh. */
 const BOTS = /googlebot|google-inspectiontool|bingbot|facebookexternalhit|facebot|whatsapp|twitterbot|telegrambot|linkedinbot|slackbot|discordbot|pinterest|skypeuripreview|embedly|redditbot/i;
-const PAGES = { '/': 'home', '/project': 'project', '/journey': 'journey' };
+const PAGES = { '/': 'home', '/project': 'project', '/journey': 'journey', '/bio': 'bio' };
 
-export const config = { matcher: ['/', '/project', '/journey', '/work/:slug'] };
+export const config = { matcher: ['/', '/project', '/journey', '/bio', '/work/:slug'] };
 
 export default function middleware(req) {
   if (!BOTS.test(req.headers.get('user-agent') || '')) return;

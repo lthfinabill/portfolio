@@ -142,3 +142,9 @@ This is not an open-source project. See [LICENSE.md](LICENSE.md).
 ## Font size guideline
 
 All text sizes come from tokens at the end of `portfolio/style.css` (`--fs-hero`, `--fs-page`, `--fs-title`, `--fs-h2`, `--fs-h3`, `--fs-lead`, `--fs-intro`, `--fs-body`, `--fs-ui`, `--fs-label`). Change a value in `:root` and every page follows. New components should use these tokens instead of writing a new `font-size`.
+
+## Halaman link-in-bio (`/bio`)
+
+- Alamat: `https://www.luthfinabilramadhan.my.id/bio` (tidak ada di menu dan tidak ada di sitemap).
+- Semua isi diatur di admin: tab **Bio Link** (foto, ikon sosial, kartu unggulan, tombol link, kotak mailing list) dan tab **SEO**.
+- Mailing list: jalankan sekali `supabase/mailing-list.sql` di Supabase → SQL Editor. Email masuk terlihat di tab **Subscribers** di admin (bisa salin semua / unduh CSV / hapus).
