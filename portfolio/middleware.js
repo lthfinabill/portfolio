@@ -14,7 +14,7 @@ export default function middleware(req) {
   if (!page) return;
   const to = new URL('/api/og', url);
   to.searchParams.set('page', page);
-  if (work) to.searchParams.set('slug', decodeURIComponent(work[1]));
+  if (work) { let slug = work[1]; try { slug = decodeURIComponent(slug); } catch (e) { /* URL rusak: pakai apa adanya */ } to.searchParams.set('slug', slug); }
   if (lang) to.searchParams.set('lang', lang);
   return new Response(null, { headers: { 'x-middleware-rewrite': to.toString() } });
 }
