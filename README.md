@@ -2,18 +2,9 @@
 
 Personal portfolio website of **Luthfi Nabil Ramadhan**, Graphic Designer & Branding Specialist based in Bogor, Indonesia.
 
-**Live site:** [luthfinabilramadhan.my.id](https://www.luthfinabilramadhan.my.id/)
+**Live site:** <https://luthfinabilramadhan.my.id>
 
-## Pages
-
-| Page | Content |
-|---|---|
-| Home | Introduction, about, services, selected works, and clients |
-| Project | Project gallery with category filters and detail pop-ups |
-| Journey | Work experience, education, skills, and downloadable PDF |
-| Case study (`/work/<slug>`) | Full page for a single project (see [Project case study pages](#project-case-study-pages)) |
-| Bio (`/bio`) | Link-in-bio page: profile, social icons, link buttons, mailing list. Not in the menu or sitemap (see [Link-in-bio page](#link-in-bio-page-bio)) |
-| 404 | Custom "page not found" screen |
+> **License:** proprietary, all rights reserved. See [LICENSE.md](LICENSE.md).
 
 ## Features
 
@@ -33,7 +24,7 @@ Personal portfolio website of **Luthfi Nabil Ramadhan**, Graphic Designer & Bran
 - [Supabase](https://supabase.com) for authentication, content, and media storage
 - [Vercel](https://vercel.com) for hosting
 
-## Structure
+## Project structure
 
 ```
 portfolio/                 (Vercel Root Directory)
@@ -60,6 +51,17 @@ portfolio/                 (Vercel Root Directory)
 supabase/
 └── mailing-list.sql       Run once to create the subscribers table
 ```
+
+## Pages
+
+| Page | Content |
+|---|---|
+| Home | Introduction, about, services, selected works, and clients |
+| Project | Project gallery with category filters and detail pop-ups |
+| Journey | Work experience, education, skills, and downloadable PDF |
+| Case study (`/work/<slug>`) | Full page for a single project (see [Project case study pages](#project-case-study-pages)) |
+| Bio (`/bio`) | Link-in-bio page: profile, social icons, link buttons, mailing list. Not in the menu or sitemap (see [Link-in-bio page](#link-in-bio-page-bio)) |
+| 404 | Custom "page not found" screen |
 
 ## Admin panel
 
@@ -149,6 +151,19 @@ Other details:
 - **Project page:** two staggered columns of cards with number, title and category under each image.
 - **Reduced motion:** all of this is skipped for visitors who turn on "reduce motion" on their device.
 
+## Font size guideline
+
+All text sizes come from tokens at the end of `portfolio/style.css` (`--fs-hero`, `--fs-page`, `--fs-title`, `--fs-h2`, `--fs-h3`, `--fs-lead`, `--fs-intro`, `--fs-body`, `--fs-ui`, `--fs-label`). Change a value in `:root` and every page follows. New components should use these tokens instead of writing a new `font-size`.
+
+## Link-in-bio page (`/bio`)
+
+A mobile-first page of buttons for Instagram bios and similar places: `https://www.luthfinabilramadhan.my.id/bio`. It is not in the menu or the sitemap. On desktop the profile card stays on the left and the links scroll on the right.
+
+- **Everything is edited in admin → Bio Link:** top photo, name, role and description, social icons, a featured card, link buttons (text, small description, address, optional picture), and the mailing list box. Icons are picked automatically from the address (Instagram, Behance, LinkedIn, WhatsApp, TikTok, YouTube, X, Facebook, GitHub, email). Use `https://…` for websites, `mailto:name@email.com` for email, or `/journey` for pages on this site.
+- **Bilingual and themed:** follows the EN / ID switch and the light / dark mode, and uses the same loading animation and scroll effects as the other pages.
+- **SEO:** its own title and description in admin → SEO → Bio Link page.
+- **Mailing list:** run `supabase/mailing-list.sql` once in Supabase → SQL Editor. Visitors can only add their email (a duplicate counts as already subscribed; there is a hidden field to catch bots). Only the admin can read or delete them: admin → Subscribers lets you copy all emails, download a CSV, or delete one.
+
 ## Deployment
 
 The site is hosted on Vercel with the `portfolio/` folder as the project's Root Directory. `vercel.json` turns on clean URLs, so `/project.html` redirects to `/project` and `/index.html` redirects to `/`. Internal links to `.html` files keep working.
@@ -164,16 +179,3 @@ This is not an open-source project. See [LICENSE.md](LICENSE.md).
 - Behance: [lthfinabill](https://www.behance.net/lthfinabill)
 - LinkedIn: [luthfinabilramadhan](https://www.linkedin.com/in/luthfinabilramadhan/)
 - Instagram: [@lthfinabill](https://www.instagram.com/lthfinabill/)
-
-## Font size guideline
-
-All text sizes come from tokens at the end of `portfolio/style.css` (`--fs-hero`, `--fs-page`, `--fs-title`, `--fs-h2`, `--fs-h3`, `--fs-lead`, `--fs-intro`, `--fs-body`, `--fs-ui`, `--fs-label`). Change a value in `:root` and every page follows. New components should use these tokens instead of writing a new `font-size`.
-
-## Link-in-bio page (`/bio`)
-
-A mobile-first page of buttons for Instagram bios and similar places: `https://www.luthfinabilramadhan.my.id/bio`. It is not in the menu or the sitemap. On desktop the profile card stays on the left and the links scroll on the right.
-
-- **Everything is edited in admin → Bio Link:** top photo, name, role and description, social icons, a featured card, link buttons (text, small description, address, optional picture), and the mailing list box. Icons are picked automatically from the address (Instagram, Behance, LinkedIn, WhatsApp, TikTok, YouTube, X, Facebook, GitHub, email). Use `https://…` for websites, `mailto:name@email.com` for email, or `/journey` for pages on this site.
-- **Bilingual and themed:** follows the EN / ID switch and the light / dark mode, and uses the same loading animation and scroll effects as the other pages.
-- **SEO:** its own title and description in admin → SEO → Bio Link page.
-- **Mailing list:** run `supabase/mailing-list.sql` once in Supabase → SQL Editor. Visitors can only add their email (a duplicate counts as already subscribed; there is a hidden field to catch bots). Only the admin can read or delete them: admin → Subscribers lets you copy all emails, download a CSV, or delete one.
